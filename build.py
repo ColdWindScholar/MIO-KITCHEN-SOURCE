@@ -96,7 +96,15 @@ class Builder:
             name_list = i.rsplit('-')
             name_list.insert(2, ver)
             name = '-'.join(name_list)
-            os.rename(f'{i}/{i}.zip', f'{name}.zip')
+            archive_name = f'{i}.zip'
+            source_candidates = [
+                os.path.join(self.local, archive_name),
+                os.path.join(self.local, i, archive_name),
+            ]
+            source = next((path for path in source_candidates if os.path.isfile(path)), None)
+            if source is None:
+                raise FileNotFoundError(f'Build artifact not found: {archive_name}')
+            os.replace(source, os.path.join(self.local, f'{name}.zip'))
         # write ver to github env
         with open(os.getenv('GITHUB_ENV'), 'a', encoding='utf-8') as f:
             f.write(f'ver={ver}\n')
