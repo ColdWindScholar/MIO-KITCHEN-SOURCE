@@ -183,3 +183,18 @@ Quality Tools, presented here!
 Brought you by the MIO-KITCHEN-TEAM
 ```
 #### ColdWindScholar (3590361911@qq.com) All Rights Reserved. ####
+
+## Linux: instalação e inicialização
+
+Na raiz do projeto, instale as dependências em um ambiente virtual e inicie o aplicativo:
+
+```sh
+sudo apt install python3-venv python3-dev build-essential liblzo2-dev
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+./run-linux.sh
+```
+
+Em distribuições que exigem os cabeçalhos do LZO, instale também o pacote de desenvolvimento correspondente antes do `pip install` (por exemplo, `liblzo2-dev` no Debian/Ubuntu). O inicializador muda para a pasta do projeto antes de abrir o programa, preservando os caminhos relativos de `bin/`.
+
+Em sessões Wayland, o Qt agora escolhe o plugin de plataforma disponível; o programa não força mais o backend X11 `xcb`.

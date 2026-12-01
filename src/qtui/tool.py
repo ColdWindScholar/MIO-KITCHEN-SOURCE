@@ -54,10 +54,6 @@ if platform.system() != 'Darwin':
         pyi_splash_available = True
     except ModuleNotFoundError:
         ...
-if sys.platform == "linux" or sys.platform == "linux2":
-    if os.environ.get("XDG_SESSION_TYPE") == "wayland":
-        os.environ["QT_QPA_PLATFORM"] = "xcb"
-
 class MainWindow(FluentWindow):
     def __init__(self):
         super().__init__()

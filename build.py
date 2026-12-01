@@ -43,10 +43,11 @@ class Builder:
         self.local = os.getcwd()
         self.ostype = ostype
 
-    def build(self):
+    def build(self, run_tests: bool = True):
         print('Building...')
         self.install_package()
-        self.unit_test()
+        if run_tests:
+            self.unit_test()
         self.patch_libs()
         self.pyinstaller_build()
         self.config_folder()
@@ -95,7 +96,15 @@ class Builder:
             name_list = i.rsplit('-')
             name_list.insert(2, ver)
             name = '-'.join(name_list)
-            os.rename(f'{i}/{i}.zip', f'{name}.zip')
+            archive_name = f'{i}.zip'
+            source_candidates = [
+                os.path.join(self.local, archive_name),
+                os.path.join(self.local, i, archive_name),
+            ]
+            source = next((path for path in source_candidates if os.path.isfile(path)), None)
+            if source is None:
+                raise FileNotFoundError(f'Build artifact not found: {archive_name}')
+            os.replace(source, os.path.join(self.local, f'{name}.zip'))
         # write ver to github env
         with open(os.getenv('GITHUB_ENV'), 'a', encoding='utf-8') as f:
             f.write(f'ver={ver}\n')
@@ -158,14 +167,6 @@ class Builder:
                 'icon.ico',
                 '--collect-data',
                 'androguard',
-                "--hidden-import",
-                "pywin32",
-                '--collect-all', 'pywin32',
-                '--collect-all', 'win32',
-                '--collect-all', 'win32api',
-                "--hidden-import", "win32api",
-                "--hidden-import", "win32com",
-                "--hidden-import", "win32",
                 '--splash',
                 'splash.png'
             ])
@@ -195,13 +196,33 @@ class Builder:
                     shutil.rmtree(f'{self.local}/dist/bin/Linux/x86_64')
                 except Exception as e:
                     print(e)
-            for root, dirs, files in os.walk(f'{self.local}/dist/bin', topdown=True):
-                for i in files:
-                    print(f"Chmod {os.path.join(root, i)}")
-                    os.chmod(os.path.join(root, i), 0o7777, follow_symlinks=False)
         os.rename(f'{self.local}/dist/tool', f'{self.local}/dist/tool_built')
         shutil.copytree(f'{self.local}/dist/tool_built', f'{self.local}/dist', dirs_exist_ok=True)
         shutil.rmtree(f'{self.local}/dist/tool_built')
+
+        # Keep personal paths and transient logs out of portable builds.
+        settings_path = os.path.join(self.local, 'dist', 'bin', 'settings.json')
+        if os.path.isfile(settings_path):
+            with open(settings_path, 'r', encoding='utf-8') as settings_file:
+                settings = json.load(settings_file)
+            settings.setdefault('Tool', {})['WorkingFolder'] = '.'
+            settings['Tool']['currentProjectName'] = ''
+            with open(settings_path, 'w', encoding='utf-8') as settings_file:
+                json.dump(settings, settings_file, ensure_ascii=False, indent=4)
+
+        temp_path = os.path.join(self.local, 'dist', 'bin', 'temp')
+        if os.path.isdir(temp_path):
+            shutil.rmtree(temp_path)
+        os.makedirs(temp_path, exist_ok=True)
+
+        # Make the self-contained Linux distribution directly runnable.
+        if self.ostype == 'Linux':
+            launcher = os.path.join(self.local, 'run-linux-binary.sh')
+            if os.path.isfile(launcher):
+                shutil.copy2(launcher, os.path.join(self.local, 'dist', 'run-linux.sh'))
+            readme = os.path.join(self.local, 'LEIA-ME-LINUX.txt')
+            if os.path.isfile(readme):
+                shutil.copy2(readme, os.path.join(self.local, 'dist', 'LEIA-ME.txt'))
 
     def pack_zip(self, source, name):
         abs_folder_path = os.path.abspath(source)
