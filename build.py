@@ -159,14 +159,6 @@ class Builder:
                 'icon.ico',
                 '--collect-data',
                 'androguard',
-                "--hidden-import",
-                "pywin32",
-                '--collect-all', 'pywin32',
-                '--collect-all', 'win32',
-                '--collect-all', 'win32api',
-                "--hidden-import", "win32api",
-                "--hidden-import", "win32com",
-                "--hidden-import", "win32",
                 '--splash',
                 'splash.png'
             ])
