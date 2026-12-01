@@ -1,0 +1,7 @@
+MIO Kitchen para Linux x86-64
+
+Execute ./run-linux.sh nesta pasta. Mantenha a pasta _internal e a pasta bin
+junto com o executável tool; elas contêm bibliotecas e recursos necessários.
+
+Este pacote foi compilado para Linux x86-64. O código-fonte e avisos de
+licença estão disponíveis no repositório MIO-KITCHEN-SOURCE.
