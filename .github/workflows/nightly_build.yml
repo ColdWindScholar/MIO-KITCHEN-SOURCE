@@ -85,8 +85,8 @@ jobs:
           python-version: "3.13"
       - name: Install Linux build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y liblzo2-dev build-essential
+          sudo apt-get -o Acquire::Retries=5 update
+          sudo apt-get -o Acquire::Retries=5 install -y liblzo2-dev build-essential
       - name: Build Linux package
         run: python build.py
       - uses: actions/upload-artifact@v4
