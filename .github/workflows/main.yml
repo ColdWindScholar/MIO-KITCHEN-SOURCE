@@ -42,6 +42,13 @@ jobs:
           tag: CI_BUILD_${{ github.run_number }}
           bodyFile: body.md
           artifacts: "*.zip"
+      - name: Share release link
+        env:
+          RELEASE_TAG: CI_BUILD_${{ github.run_number }}
+          RELEASE_KIND: Stable
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python .github/scripts/notify-release.py
 
   build-win:
     runs-on: windows-latest
