@@ -71,8 +71,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Pin the amd64 build to ubuntu-22.04 (glibc 2.35, baseline x86-64 libs).
+          # Building on ubuntu-latest bundles amd64v3 (AVX2/BMI2) system libs and
+          # requires glibc >=2.38, which breaks on older CPUs/distros.
           - arch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-22.04
           - arch: arm64
             runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.runner }}
