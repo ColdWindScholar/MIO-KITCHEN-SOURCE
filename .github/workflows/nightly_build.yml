@@ -43,7 +43,7 @@ jobs:
           name: MIO-KITCHEN-${{ env.ver }}-Nightly
           tag: NIGHTLY_BUILD_${{ github.run_number }}
           bodyFile: body.md
-          artifacts: "*.zip"
+          artifacts: "*.zip,*.deb"
       - name: Share release link
         env:
           RELEASE_TAG: NIGHTLY_BUILD_${{ github.run_number }}
@@ -92,10 +92,14 @@ jobs:
           sudo apt-get -o Acquire::Retries=5 install -y liblzo2-dev build-essential
       - name: Build Linux package
         run: python build.py
+      - name: Build Debian package (.deb)
+        run: python build.py deb
       - uses: actions/upload-artifact@v4
         with:
           name: MIO-KITCHEN-linux-${{ matrix.arch }}
-          path: MIO-KITCHEN-linux*.zip
+          path: |
+            MIO-KITCHEN-linux*.zip
+            MIO-KITCHEN-*-linux-*.deb
           if-no-files-found: error
 
   build-macos:
