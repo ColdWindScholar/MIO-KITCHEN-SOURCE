@@ -1,6 +1,9 @@
 name: Build Tool
 
 on:
+  schedule:
+    # Nightly build: every day at 02:00 UTC (inherited from the old nightly workflow)
+    - cron: "0 2 * * *"
   push:
     paths:
       - "bin/update.json"
