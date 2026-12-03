@@ -17,7 +17,7 @@ class Config(QConfig):
     module_dir = os.path.join(prog_path, "bin", "module")
     workingFolder = ConfigItem("Tool", "WorkingFolder", prog_path)
     activeCode = ConfigItem("Tool", "activeCode", "")
-    Version = ConfigItem("Tool", "Version", "5.0.1-preview")
+    Version = ConfigItem("Tool", "Version", "V5.0.3 R1")
     pluginRepo = ConfigItem("Tool", "pluginRepo", "https://raw.githubusercontent.com/ColdWindScholar/MPK_Plugins/main/")
     updateURL = ConfigItem("Tool", "updateURL",
                            "https://api.github.com/repos/ColdWindScholar/MIO-KITCHEN-SOURCE/releases/latest")
