@@ -41,7 +41,7 @@ jobs:
           name: MIO-KITCHEN-${{ env.ver }}
           tag: CI_BUILD_${{ github.run_number }}
           bodyFile: body.md
-          artifacts: "*.zip"
+          artifacts: "*.zip,*.deb"
       - name: Share release link
         env:
           RELEASE_TAG: CI_BUILD_${{ github.run_number }}
@@ -71,8 +71,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Pin the amd64 build to ubuntu-22.04 (glibc 2.35, baseline x86-64 libs).
+          # Building on ubuntu-latest bundles amd64v3 (AVX2/BMI2) system libs and
+          # requires glibc >=2.38, which breaks on older CPUs/distros.
           - arch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-22.04
           - arch: arm64
             runner: ubuntu-26.04-arm
     runs-on: ${{ matrix.runner }}
@@ -87,10 +90,14 @@ jobs:
           sudo apt-get -o Acquire::Retries=5 install -y liblzo2-dev build-essential
       - name: Build Linux package
         run: python build.py
+      - name: Build Debian package (.deb)
+        run: python build.py deb
       - uses: actions/upload-artifact@v4
         with:
           name: MIO-KITCHEN-linux-${{ matrix.arch }}
-          path: MIO-KITCHEN-linux*.zip
+          path: |
+            MIO-KITCHEN-linux*.zip
+            MIO-KITCHEN-*-linux-*.deb
           if-no-files-found: error
 
   build-macos:

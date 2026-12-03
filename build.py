@@ -109,6 +109,143 @@ class Builder:
         with open(os.getenv('GITHUB_ENV'), 'a', encoding='utf-8') as f:
             f.write(f'ver={ver}\n')
 
+    def _deb_version(self, display: bool = False) -> str:
+        with open('bin/settings.json', 'r', encoding='utf-8') as f:
+            ver = json.load(f)['Tool']['Version']
+        if display:
+            return ver
+        # Debian version: lowercase, no spaces ("V5.0.3 R1" -> "5.0.3-r1").
+        return ver.strip().lower().lstrip('v').replace(' ', '-')
+
+    def _deb_arch(self) -> str:
+        machine = platform.machine().lower()
+        return {'x86_64': 'amd64', 'amd64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64'}.get(machine, machine)
+
+    def build_deb(self):
+        if self.ostype != 'Linux':
+            raise SystemExit('O pacote .deb so pode ser gerado no Linux.')
+        dist = os.environ.get('MIO_DIST_DIR') or os.path.join(self.local, 'dist')
+        if not os.path.isfile(os.path.join(dist, 'tool')):
+            raise SystemExit('Build nao encontrada em dist/. Execute "python build.py" primeiro.')
+
+        deb_ver = self._deb_version()
+        disp_ver = self._deb_version(display=True)
+        arch = self._deb_arch()
+
+        stage_root = os.environ.get('MIO_DEB_STAGE') or os.path.join(self.local, 'build')
+        pkgroot = os.path.join(stage_root, f'deb-{arch}')
+        app_dir = os.path.join(pkgroot, 'opt', 'mio-kitchen')
+        debian_dir = os.path.join(pkgroot, 'DEBIAN')
+        shutil.rmtree(pkgroot, ignore_errors=True)
+        os.makedirs(app_dir, exist_ok=True)
+        os.makedirs(debian_dir, exist_ok=True)
+        print('Staging application files...')
+        shutil.copytree(dist, app_dir, dirs_exist_ok=True)
+
+        def write(path: str, content: str, mode: int = 0o644):
+            target = os.path.join(pkgroot, path)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(content)
+            os.chmod(target, mode)
+
+        # CLI launcher
+        write('usr/bin/mio-kitchen',
+              '#!/bin/sh\n'
+              'APP_DIR=/opt/mio-kitchen\n'
+              'cd "$APP_DIR" || exit 1\n'
+              'exec "$APP_DIR/tool" "$@"\n',
+              mode=0o755)
+
+        # Desktop entry
+        write('usr/share/applications/mio-kitchen.desktop',
+              '[Desktop Entry]\n'
+              'Type=Application\n'
+              'Name=MIO-KITCHEN\n'
+              'Comment=Android ROM kitchen\n'
+              'Exec=mio-kitchen\n'
+              'Icon=mio-kitchen\n'
+              'Terminal=false\n'
+              'Categories=Development;Utility;\n'
+              'StartupWMClass=MIO-KITCHEN\n')
+
+        # Icon (converted from the bundled icon.ico)
+        try:
+            from PIL import Image
+            icon_src = os.path.join(self.local, 'icon.ico')
+            icon_dst = os.path.join(pkgroot, 'usr/share/icons/hicolor/256x256/apps/mio-kitchen.png')
+            os.makedirs(os.path.dirname(icon_dst), exist_ok=True)
+            image = Image.open(icon_src).convert('RGBA')
+            image.thumbnail((256, 256))
+            image.save(icon_dst)
+        except Exception as error:  # noqa: BLE001
+            print(f'Aviso: nao foi possivel gerar o icone: {error}')
+
+        # Runtime dependencies (self-contained bundle, so only system libs).
+        deps = ', '.join([
+            'libc6 (>= 2.35)', 'liblzo2-2', 'zlib1g', 'libgl1', 'libegl1', 'libgbm1',
+            'libxkbcommon0', 'libxkbcommon-x11-0', 'libdbus-1-3', 'libfontconfig1', 'libfreetype6',
+            'libx11-6', 'libx11-xcb1', 'libxi6', 'libxext6', 'libxrender1',
+            'libgtk-3-0 | libgtk-3-0t64', 'libwayland-client0', 'libwayland-cursor0',
+            'libwayland-egl1', 'libxcb1', 'libxcb-cursor0', 'libxcb-icccm4', 'libxcb-image0',
+            'libxcb-keysyms1', 'libxcb-randr0', 'libxcb-render0', 'libxcb-render-util0',
+            'libxcb-shape0', 'libxcb-shm0', 'libxcb-sync1', 'libxcb-util1', 'libxcb-xfixes0',
+            'libxcb-xkb1', 'libxcb-glx0', 'liblzma5', 'libzstd1', 'liblz4-1', 'libbz2-1.0',
+            'libpng16-16', 'libexpat1', 'libsqlite3-0', 'libssl3 | libssl3t64',
+        ])
+        installed_size = 0
+        for root, _, files in os.walk(app_dir):
+            for name in files:
+                installed_size += os.path.getsize(os.path.join(root, name))
+        installed_size = max(1, installed_size // 1024)
+
+        write('DEBIAN/control',
+              f'Package: mio-kitchen\n'
+              f'Version: {deb_ver}\n'
+              f'Architecture: {arch}\n'
+              f'Maintainer: SaneHyuke <assanelupin2027@gmail.com>\n'
+              f'Installed-Size: {installed_size}\n'
+              f'Depends: {deps}\n'
+              f'Section: utils\n'
+              f'Priority: optional\n'
+              f'Homepage: https://github.com/ColdWindScholar/MIO-KITCHEN-SOURCE\n'
+              f'Description: MIO-KITCHEN - Android ROM kitchen\n'
+              f' A multi-functional Android ROM unpacking and repacking toolbox.\n')
+
+        write('DEBIAN/postinst',
+              '#!/bin/sh\n'
+              'set -e\n'
+              '# Let any user write runtime config/temp inside the installation.\n'
+              'chmod -R a+rwX /opt/mio-kitchen/bin 2>/dev/null || true\n'
+              'if command -v update-desktop-database >/dev/null 2>&1; then\n'
+              '    update-desktop-database -q /usr/share/applications || true\n'
+              'fi\n'
+              'if command -v gtk-update-icon-cache >/dev/null 2>&1; then\n'
+              '    gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true\n'
+              'fi\n'
+              'exit 0\n',
+              mode=0o755)
+
+        write('DEBIAN/postrm',
+              '#!/bin/sh\n'
+              'set -e\n'
+              'if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then\n'
+              '    rm -rf /opt/mio-kitchen 2>/dev/null || true\n'
+              'fi\n'
+              'if command -v update-desktop-database >/dev/null 2>&1; then\n'
+              '    update-desktop-database -q /usr/share/applications || true\n'
+              'fi\n'
+              'exit 0\n',
+              mode=0o755)
+
+        output = os.path.join(self.local, f'MIO-KITCHEN-{disp_ver.replace(" ", ".")}-linux-{arch}.deb')
+        print(f'Building {output} ...')
+        self.run_command(['dpkg-deb', '--root-owner-group', '--build', pkgroot, output])
+        if not os.path.isfile(output):
+            raise SystemExit('Falha ao gerar o pacote .deb (dpkg-deb).')
+        print(f'Deb package ready: {output}')
+        return output
+
     def unit_test(self):
         from src.tool_tester import test_main, Test
 
@@ -252,6 +389,9 @@ if __name__ == '__main__':
         elif sys.argv[1] == 'ma':
             builder = Builder()
             builder.move_artifacts()
+        elif sys.argv[1] == 'deb':
+            builder = Builder()
+            builder.build_deb()
         else:
             print('Usage:')
             print('To Build Binary and Pack')
@@ -260,3 +400,5 @@ if __name__ == '__main__':
             print('\tpython build.py ma')
             print('To Generate Release Body')
             print('\tpython build.py grb')
+            print('To Build a Debian package (.deb) from dist/')
+            print('\tpython build.py deb')

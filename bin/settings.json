@@ -1,6 +1,6 @@
 {
     "Tool": {
-        "Version": "5.0.1-preview",
+        "Version": "V5.0.3 R1",
         "activeCode": "",
         "AiEngine": false,
         "autoUnpack": false,
@@ -20,7 +20,7 @@
             "Microsoft YaHei",
             "PingFang SC"
         ],
-        "ThemeColor": "#ff0078d4",
+        "ThemeColor": "#ff00b894",
         "ThemeMode": "Dark"
     }
 }

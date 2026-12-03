@@ -60,7 +60,7 @@ from src.core.payload_extract import extract_partitions_from_payload
 from src.core.pygpt.gpt_reader import GPTReader
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
-    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker
+    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MakeErofsMessageBox
 from src.core.romfs_parse import RomfsParse
 from src.core.splash_editor.src.logo_gen_decoder import process_splashimg
 from src.core.utils import gettype, call
@@ -1467,6 +1467,31 @@ class ProjectsPage(QFrame):
             self.format_task = GenericTaskWorker(self.conversion, src, dst, files)
             self.start_job(self.format_task)
 
+    def make_erofs(self):
+        dialog = MakeErofsMessageBox(self)
+        if dialog.exec_():
+            input_dir, output_path, algo, level, old_kernel = dialog.get_result()
+            self.make_erofs_task = GenericTaskWorker(
+                self.make_erofs_exec, input_dir, output_path, algo, level, old_kernel)
+            self.start_job(self.make_erofs_task)
+
+    def make_erofs_exec(self, input_dir: str, output_path: str, format_: str, level: int,
+                        old_kernel: bool = False, UTC: int = None) -> int:
+        if not UTC:
+            UTC = int(time.time())
+        name = os.path.basename(os.path.normpath(input_dir)) or 'erofs'
+        # mkfs.erofs usa -z<algoritmo>[,<nível>]; o algoritmo lz4 não aceita nível.
+        extra_ = f'{format_},{level}' if format_ != 'lz4' else format_
+        other_ = ['-E', 'legacy-compress'] if old_kernel else []
+        cmd = ['mkfs.erofs', *other_, f'-z{extra_}', '-T', f'{UTC}',
+               f'--mount-point=/{name}', output_path, input_dir]
+        if call(cmd, out=True) == 0 and os.access(output_path, os.F_OK):
+            self.show_info_bar(self.tr("Success"),
+                               self.tr("Pack Done！Output：%s") % output_path, 3, 3000)
+        else:
+            self.show_info_bar(self.tr("Error"), self.tr("Failed to pack EROFS!"), 1, 3000)
+        return 1
+
     def pack_super(self):
         if not project_manger.exist(cfg.currentProjectName.value):
             self.show_info_bar(self.tr("Warning"), self.tr("project's not exist"), 2)
@@ -1508,6 +1533,25 @@ class ProjectsPage(QFrame):
                     os.rename(f'{work}/{part}_a.img', f'{work}/{part}.img')
                 except:
                     logging.exception('Bugs')
+        # O lpmake exige:
+        #  - que o tamanho do block device seja múltiplo do block size lógico (4096),
+        #    senão falha com "Block device super size must be a multiple of its block size";
+        #  - que o início de cada partição esteja alinhado a 1 MiB (o liblp arredonda a
+        #    região de metadados para 1 MiB antes de posicionar a primeira partição);
+        #  - que o device (e o grupo) tenham espaço para todas as partições, senão falha
+        #    com "Not enough space on device for partition ...".
+        # Calcula o tamanho mínimo necessário e nunca usa um valor menor que ele.
+        block, align = 4096, 1024 * 1024
+        part_sizes = [os.path.getsize(f'{work}/{part}.img') for part in part_list]
+        if super_type != 1:
+            part_sizes += [os.path.getsize(f'{work}/{part}_b.img')
+                           for part in part_list if os.path.exists(f'{work}/{part}_b.img')]
+        required = align
+        for part_size in part_sizes:
+            required += (part_size + align - 1) // align * align
+        required = (required + block - 1) // block * block
+        size = max(int(size), required)
+        size = (size + block - 1) // block * block
         command = ['lpmake', '--metadata-size', '65536', '-super-name', block_device_name, '-metadata-slots']
         if super_type == 1:
             command += ['2', '-device', f'{block_device_name}:{size}', "--group", f"{group_name}:{size}"]
@@ -1584,8 +1628,10 @@ class ProjectsPage(QFrame):
         self.super_btn.clicked.connect(self.pack_super)
         self.format_conv_btn = PushButton(self.tr("Format convertion"), container, FIF.EMBED)
         self.format_conv_btn.clicked.connect(self.convert_image)
+        self.make_erofs_btn = PushButton(self.tr("Make EROFS"), container, FIF.FOLDER)
+        self.make_erofs_btn.clicked.connect(self.make_erofs)
 
-        for btn in [self.super_btn, self.format_conv_btn]:
+        for btn in [self.super_btn, self.format_conv_btn, self.make_erofs_btn]:
             btn.setMinimumWidth(105)
             tools_layout.addWidget(btn)
 
