@@ -106,7 +106,8 @@ class ReleaseMessageBox(MessageBoxBase):
         self.download_worker = None
 
         release_name = release.get("name") or release.get("tag_name", "")
-        self.has_update = not release_name.endswith(cfg.Version.value)
+        current_version = cfg.Version.value.rstrip("+")
+        self.has_update = not release_name.endswith(current_version)
         self.titleLabel = BodyLabel(self.tr("Check update"), self)
         self.titleLabel.setStyleSheet("font-size: 18px; font-weight: bold;")
         self.viewLayout.addWidget(self.titleLabel)
