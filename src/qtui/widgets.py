@@ -444,10 +444,14 @@ class PackSettingsDialog(MessageBoxBase):
         self.sw_convert.setOnText('')
         self.lbl_convert = BodyLabel(self.tr("Fs Convert"), other_card)
         self.src_fs_combo = ComboBox(other_card)
-        self.src_fs_combo.addItems(["ext", "f2fs", "erofs"])
+        for label, fs_type in (("ext4", "ext"), ("f2fs", "f2fs"), ("erofs", "erofs")):
+            self.src_fs_combo.addItem(label)
+            self.src_fs_combo.setItemData(self.src_fs_combo.count() - 1, fs_type)
         self.src_fs_combo.setFixedWidth(90)
         self.dest_fs_combo = ComboBox(other_card)
-        self.dest_fs_combo.addItems(["ext", "f2fs", "erofs"])
+        for label, fs_type in (("ext4", "ext"), ("f2fs", "f2fs"), ("erofs", "erofs")):
+            self.dest_fs_combo.addItem(label)
+            self.dest_fs_combo.setItemData(self.dest_fs_combo.count() - 1, fs_type)
         self.dest_fs_combo.setFixedWidth(90)
         self.src_fs_combo.hide()
         self.dest_fs_combo.hide()
