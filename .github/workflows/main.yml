@@ -1,9 +1,6 @@
 name: Build Tool
 
 on:
-  schedule:
-    # Nightly build: every day at 02:00 UTC (inherited from the old nightly workflow)
-    - cron: "0 2 * * *"
   push:
     paths:
       - "bin/update.json"
@@ -110,9 +107,10 @@ jobs:
         include:
           - runner: macos-latest
             artifact: MIO-KITCHEN-macos
-          - runner: macos-26-intel
+          - runner: macos-13
             artifact: MIO-KITCHEN-macos-intel
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v6
