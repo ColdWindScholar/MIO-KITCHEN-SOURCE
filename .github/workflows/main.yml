@@ -1,15 +1,13 @@
 name: Build Tool
 
 on:
+  schedule:
+    # Nightly build: every day at 02:00 UTC (inherited from the old nightly workflow)
+    - cron: "0 2 * * *"
   push:
     paths:
       - "bin/update.json"
   workflow_dispatch:
-
-# Adiciona controle de concorrência para evitar filas desnecessárias
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -106,9 +104,15 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    # Removida a matrix para evitar travamento em runners indisponíveis
-    runs-on: macos-latest
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            artifact: MIO-KITCHEN-macos
+          - runner: macos-26-intel
+            artifact: MIO-KITCHEN-macos-intel
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v6
@@ -118,6 +122,6 @@ jobs:
         run: python build.py
       - uses: actions/upload-artifact@v4
         with:
-          name: MIO-KITCHEN-macos
+          name: ${{ matrix.artifact }}
           path: MIO-KITCHEN-macos*.zip
           if-no-files-found: error
