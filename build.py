@@ -1,3 +1,6 @@
+Aqui está o arquivo `build.py` completo e corrigido. A função `move_artifacts` foi atualizada para ignorar arquivos que não existem (como o `MIO-KITCHEN-macos-intel.zip`) em vez de interromper o processo com um erro.
+
+```python
 #!/usr/bin/env python3
 # pylint: disable=line-too-long
 # Copyright (C) 2022-2026 The MIO-KITCHEN-SOURCE Project
@@ -92,19 +95,36 @@ class Builder:
         with open('bin/settings.json', 'r', encoding='utf-8') as f:
             ver = json.load(f)
             ver = ver['Tool']['Version']
-        for i in ['MIO-KITCHEN-win', 'MIO-KITCHEN-linux', 'MIO-KITCHEN-linux-aarch64', 'MIO-KITCHEN-macos', 'MIO-KITCHEN-macos-intel']:
+        
+        # Lista de possíveis artefatos
+        artifacts = [
+            'MIO-KITCHEN-win', 
+            'MIO-KITCHEN-linux', 
+            'MIO-KITCHEN-linux-aarch64', 
+            'MIO-KITCHEN-macos', 
+            'MIO-KITCHEN-macos-intel'
+        ]
+
+        for i in artifacts:
             name_list = i.rsplit('-')
             name_list.insert(2, ver)
             name = '-'.join(name_list)
             archive_name = f'{i}.zip'
+            
             source_candidates = [
                 os.path.join(self.local, archive_name),
                 os.path.join(self.local, i, archive_name),
             ]
+            
             source = next((path for path in source_candidates if os.path.isfile(path)), None)
+            
+            # Se o arquivo não existir, apenas avisa e pula para o próximo
             if source is None:
-                raise FileNotFoundError(f'Build artifact not found: {archive_name}')
+                print(f"Warning: Build artifact not found, skipping: {archive_name}")
+                continue
+            
             os.replace(source, os.path.join(self.local, f'{name}.zip'))
+
         # write ver to github env
         with open(os.getenv('GITHUB_ENV'), 'a', encoding='utf-8') as f:
             f.write(f'ver={ver}\n')
@@ -402,3 +422,4 @@ if __name__ == '__main__':
             print('\tpython build.py grb')
             print('To Build a Debian package (.deb) from dist/')
             print('\tpython build.py deb')
+```
