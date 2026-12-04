@@ -6,6 +6,11 @@ on:
       - "bin/update.json"
   workflow_dispatch:
 
+# Adiciona controle de concorrência para evitar filas desnecessárias
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -101,15 +106,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-latest
-            artifact: MIO-KITCHEN-macos
-          - runner: macos-13
-            artifact: MIO-KITCHEN-macos-intel
-    runs-on: ${{ matrix.runner }}
+    # Removida a matrix para evitar travamento em runners indisponíveis
+    runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -120,6 +118,6 @@ jobs:
         run: python build.py
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
+          name: MIO-KITCHEN-macos
           path: MIO-KITCHEN-macos*.zip
           if-no-files-found: error
