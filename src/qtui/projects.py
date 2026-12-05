@@ -657,25 +657,6 @@ class ProjectsPage(QFrame):
             child.setAcceptDrops(True)
             child.installEventFilter(self)
 
-    def eventFilter(self, watched, event):
-        event_type = event.type()
-        if event_type in (QEvent.Type.DragEnter, QEvent.Type.DragMove, QEvent.Type.Drop) \
-                and not event.mimeData().hasUrls():
-            return False
-        if event_type == QEvent.Type.DragEnter:
-            self.dragEnterEvent(event)
-            return event.isAccepted()
-        if event_type == QEvent.Type.DragMove:
-            self.dragMoveEvent(event)
-            return event.isAccepted()
-        if event_type == QEvent.Type.DragLeave:
-            self.dragLeaveEvent(event)
-            return event.isAccepted()
-        if event_type == QEvent.Type.Drop:
-            self.dropEvent(event)
-            return event.isAccepted()
-        return super().eventFilter(watched, event)
-
     def resizeEvent(self, event):
         """Ensures the drop overlay always scales to cover the exact canvas area."""
         super().resizeEvent(event)
