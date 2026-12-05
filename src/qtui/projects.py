@@ -60,7 +60,7 @@ from src.core.payload_extract import extract_partitions_from_payload
 from src.core.pygpt.gpt_reader import GPTReader
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
-    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MakeErofsMessageBox
+    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker
 from src.core.romfs_parse import RomfsParse
 from src.core.splash_editor.src.logo_gen_decoder import process_splashimg
 from src.core.utils import gettype, call
@@ -659,6 +659,9 @@ class ProjectsPage(QFrame):
 
     def eventFilter(self, watched, event):
         event_type = event.type()
+        if event_type in (QEvent.Type.DragEnter, QEvent.Type.DragMove, QEvent.Type.Drop) \
+                and not event.mimeData().hasUrls():
+            return False
         if event_type == QEvent.Type.DragEnter:
             self.dragEnterEvent(event)
             return event.isAccepted()
@@ -1661,10 +1664,9 @@ class ProjectsPage(QFrame):
         self.super_btn.clicked.connect(self.pack_super)
         self.format_conv_btn = PushButton(self.tr("Format convertion"), container, FIF.EMBED)
         self.format_conv_btn.clicked.connect(self.convert_image)
-        self.make_erofs_btn = PushButton(self.tr("Make EROFS"), container, FIF.FOLDER)
-        self.make_erofs_btn.clicked.connect(self.make_erofs)
 
-        for btn in [self.super_btn, self.format_conv_btn, self.make_erofs_btn]:
+
+        for btn in [self.super_btn, self.format_conv_btn]:
             btn.setMinimumWidth(105)
             tools_layout.addWidget(btn)
 
