@@ -105,7 +105,9 @@ class MainWindow(FluentWindow):
     def eventFilter(self, watched, event):
         if (
             not sys.platform.startswith("linux")
-            or event.type() not in (QEvent.Type.MouseMove, QEvent.Type.MouseButtonPress)
+            or QGuiApplication.platformName() != "wayland"
+            or event.type()
+            not in (QEvent.Type.MouseMove, QEvent.Type.MouseButtonPress)
         ):
             return super().eventFilter(watched, event)
 
