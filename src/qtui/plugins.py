@@ -20,6 +20,7 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout
 from PySide6.QtWidgets import QSizePolicy
 from PySide6.QtWidgets import QWidget, QFileDialog, QStackedWidget
+from shiboken6 import isValid
 from qfluentwidgets import IconWidget, CardWidget, BodyLabel, FluentIcon, ScrollArea, \
     SearchLineEdit, TitleLabel, TransparentDropDownToolButton, RoundMenu, Action, InfoBar, InfoBarPosition, \
     GroupHeaderCardWidget, LineEdit, SwitchButton, RadioButton, SegmentedWidget, InfoBarIcon
@@ -1984,8 +1985,9 @@ class PluginPage(QWidget):
                 run_log.seek(0)
                 run_log.truncate()
                 run_log.write(content)
-            running_bar.contentLabel.setText(content or self.tr("Plugin is running..."))
-            running_bar.repaint()
+            if isValid(running_bar):
+                running_bar.contentLabel.setText(content or self.tr("Plugin is running..."))
+                running_bar.repaint()
 
         success = True
         result_text = ""
@@ -2028,7 +2030,8 @@ class PluginPage(QWidget):
         self._finish_plugin_run(running_bar, name, run_log, success, result_text)
 
     def _finish_plugin_run(self, running_bar, name: str, run_log: StringIO, success: bool, result: str):
-        running_bar.close()
+        if isValid(running_bar):
+            running_bar.close()
         content = run_log.getvalue().strip()
         if result:
             content = "\n".join(part for part in (content, result) if part)
@@ -2051,8 +2054,9 @@ class PluginPage(QWidget):
             log.seek(0)
             log.truncate()
             log.write(content)
-        state["bar"].contentLabel.setText(content or self.tr("Plugin is running..."))
-        state["bar"].repaint()
+        if isValid(state["bar"]):
+            state["bar"].contentLabel.setText(content or self.tr("Plugin is running..."))
+            state["bar"].repaint()
 
     def _complete_plugin_run(self, run_id: str, success: bool, result: str):
         state = self.plugin_runs.get(run_id)
