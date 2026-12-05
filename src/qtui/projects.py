@@ -43,7 +43,7 @@ from shutil import rmtree
 from src.core.cpio import extract as cpio_extract
 from src.core.rsceutil import unpack as rsceutil_unpack
 
-from PySide6.QtCore import Qt, Signal, QObject, QPoint, QThread
+from PySide6.QtCore import Qt, Signal, QObject, QPoint, QThread, QEvent
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout, QWidget, QTableWidgetItem, QLabel, \
     QHeaderView, QFrame, QAbstractItemView
 from qfluentwidgets import CheckBox, ComboBox, RadioButton, PushButton, ScrollArea, \
@@ -62,7 +62,7 @@ from src.core.pygpt.gpt_reader import GPTReader
 from src.qtui.material_theme import material_palette
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
-    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MkfsErofsMessageBox
+    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker
 from src.core.romfs_parse import RomfsParse
 from src.core.splash_editor.src.logo_gen_decoder import process_splashimg
 from src.core.utils import gettype, call
@@ -624,8 +624,8 @@ class ProjectsPage(QFrame):
         self.scroll_layout.addStretch(1)
         self.setAcceptDrops(True)
         self.initDropOverlay()
-        self._apply_material_style()
-        cfg.themeChanged.connect(self._apply_material_style)
+        self._installDropTargets(self)
+        self.setStyleSheet("background: transparent")
         # set events
         events.refresh_projects.connect(self.refresh_projects)
         events.refresh_list.connect(self.refresh_list)
@@ -654,7 +654,29 @@ class ProjectsPage(QFrame):
         """Creates a hidden, full-window overlay that alerts 'Drop Here' on drag move."""
         self.drop_overlay = QLabel(self.tr("Drop Here"), self)
         self.drop_overlay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.drop_overlay.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.drop_overlay.setGeometry(self.rect())
+
+        # Modern semi-transparent dark tint design with a high-contrast accent border
+        self.drop_overlay.setStyleSheet("""
+            QLabel {
+                background-color: rgba(28, 28, 28, 217);
+                color: #0078d4;
+                font-size: 24px;
+                font-weight: bold;
+                border: 2px dashed #0078d4;
+                border-radius: 12px;
+            }
+        """)
         self.drop_overlay.hide()
+
+    def _installDropTargets(self, widget):
+        """Route file drops from child widgets through the page's drop handlers."""
+        widget.setAcceptDrops(True)
+        widget.installEventFilter(self)
+        for child in widget.findChildren(QWidget):
+            child.setAcceptDrops(True)
+            child.installEventFilter(self)
 
     def resizeEvent(self, event):
         """Ensures the drop overlay always scales to cover the exact canvas area."""
@@ -665,9 +687,15 @@ class ProjectsPage(QFrame):
         """Triggers immediately when a file boundary crosses over the window application edge."""
         # Validate that the object being dragged actually contains external file paths
         if event.mimeData().hasUrls():
-            event.acceptProposedAction()  # Acknowledge copy/move acceptance
-            self.drop_overlay.show()  # Flash the visual 'Drop Here' target overlay
-            self.drop_overlay.raise_()  # Bring to front layer
+            event.acceptProposedAction()
+            self.drop_overlay.show()
+            self.drop_overlay.raise_()
+        else:
+            event.ignore()
+
+    def dragMoveEvent(self, event):
+        if event.mimeData().hasUrls():
+            event.acceptProposedAction()
         else:
             event.ignore()
 
@@ -1477,91 +1505,6 @@ class ProjectsPage(QFrame):
             self.format_task = GenericTaskWorker(self.conversion, src, dst, files)
             self.start_job(self.format_task)
 
-    def mkfs_erofs(self):
-        dialog = MkfsErofsMessageBox(self)
-        if dialog.exec_():
-            options = dialog.get_result()
-            self.mkfs_erofs_task = GenericTaskWorker(self.mkfs_erofs_exec, **options)
-            self.start_job(self.mkfs_erofs_task)
-
-    def mkfs_erofs_exec(self, input_dir: str, output_path: str, algorithm: str,
-                        level: int, mount_point: str = "", label: str = "",
-                        old_kernel: bool = False, all_root: bool = True,
-                        compact_inodes: bool = False, fs_config: str = "",
-                        file_contexts: str = "", block_size: int = 4096,
-                        UTC: int | None = None) -> int:
-        if not UTC:
-            UTC = int(time.time())
-        if not os.path.isdir(input_dir):
-            self.show_info_bar(self.tr("Error"), self.tr("Input folder is invalid."), 1, 3000)
-            return 1
-        if erofs_output_inside_source(input_dir, output_path):
-            self.show_info_bar(
-                self.tr("Error"),
-                self.tr("The output image cannot be inside the input folder."),
-                1,
-                4000,
-            )
-            return 1
-        for optional_file in (fs_config, file_contexts):
-            if optional_file and not os.path.isfile(optional_file):
-                self.show_info_bar(
-                    self.tr("Error"),
-                    self.tr("Android metadata file not found: {}").format(optional_file),
-                    1,
-                    4000,
-                )
-                return 1
-
-        try:
-            repaired = repair_erofs_symlinks(input_dir)
-        except (OSError, ValueError) as error:
-            events.append_log.emit("ERROR", f'[erofs] Cannot pack {input_dir}: {error}')
-            return 1
-        if repaired:
-            print(f'[erofs] Restored {repaired} Windows symlink markers in {input_dir}', flush=True)
-
-        # Remove stale output first so a failed run cannot be reported as a
-        # success just because an older image is still present.
-        if os.path.exists(output_path):
-            try:
-                os.remove(output_path)
-            except OSError as error:
-                self.show_info_bar(
-                    self.tr("Error"),
-                    self.tr("Cannot overwrite the output image: {}").format(error),
-                    1,
-                    4000,
-                )
-                return 1
-
-        try:
-            cmd = build_mkfs_erofs_command(
-                input_dir,
-                output_path,
-                algorithm=algorithm,
-                level=level,
-                mount_point=mount_point or None,
-                label=label or None,
-                old_kernel=old_kernel,
-                all_root=all_root and not fs_config,
-                compact_inodes=compact_inodes,
-                fs_config=fs_config or None,
-                file_contexts=file_contexts or None,
-                timestamp=UTC,
-                block_size=block_size,
-            )
-        except (ValueError, OSError) as error:
-            self.show_info_bar(self.tr("Error"), str(error), 1, 4000)
-            return 1
-
-        if call(cmd, out=True) == 0 and os.access(output_path, os.F_OK):
-            self.show_info_bar(self.tr("Success"),
-                               self.tr("Pack Done！Output：%s") % output_path, 3, 3000)
-        else:
-            self.show_info_bar(self.tr("Error"), self.tr("Failed to pack EROFS!"), 1, 3000)
-        return 1
-
     def pack_super(self):
         if not project_manger.exist(cfg.currentProjectName.value):
             self.show_info_bar(self.tr("Warning"), self.tr("project's not exist"), 2)
@@ -1698,13 +1641,10 @@ class ProjectsPage(QFrame):
         self.super_btn.clicked.connect(self.pack_super)
         self.format_conv_btn = PushButton(self.tr("Format convertion"), container, FIF.EMBED)
         self.format_conv_btn.clicked.connect(self.convert_image)
-        self.mkfs_erofs_btn = PushButton(self.tr("MKFS_EROFS"), container, FIF.ZIP_FOLDER)
-        self.mkfs_erofs_btn.setToolTip(
-            self.tr("Pack a folder into an Android-compatible EROFS image with mkfs.erofs"))
-        self.mkfs_erofs_btn.clicked.connect(self.mkfs_erofs)
 
-        for btn in [self.super_btn, self.format_conv_btn, self.mkfs_erofs_btn]:
-            btn.setMinimumWidth(115)
+
+        for btn in [self.super_btn, self.format_conv_btn]:
+            btn.setMinimumWidth(105)
             tools_layout.addWidget(btn)
 
         tools_layout.addStretch(1)
