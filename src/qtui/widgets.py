@@ -23,6 +23,14 @@ from qfluentwidgets import (SwitchButton, Slider,
                             CaptionLabel)
 
 from src.core import utils
+from src.core.erofs import (
+    EROF_DEFAULT_LEVELS,
+    EROF_SLIDER_RANGES,
+    SUPPORTED_BLOCK_SIZES,
+    available_erofs_compressors,
+    erofs_level_text,
+    erofs_output_inside_source,
+)
 from src.core.utils import gettype
 
 
@@ -371,8 +379,11 @@ class PackSettingsDialog(MessageBoxBase):
         erofs_form.setColumnStretch(1, 1)
         self.compress_algo_label = BodyLabel(self.tr("Compression Method:"), erofs_card)
         self.compress_algo_combo = ComboBox(erofs_card)
-        self.compress_algo_combo.addItems(["lz4", "lz4hc", "lzma", "deflate", "zstd"])
-        self.compress_algo_combo.setText("lz4hc")
+        compressors = list(available_erofs_compressors())
+        self.compress_algo_combo.addItems(compressors)
+        if "lz4hc" in compressors:
+            self.compress_algo_combo.setCurrentText("lz4hc")
+        self.compress_algo_combo.currentTextChanged.connect(self._on_erofs_algorithm_changed)
         self.support_old_kernel_switch = SwitchButton(parent=erofs_card)
         self.support_old_kernel_switch.setOffText("")
         self.support_old_kernel_switch.setOnText("")
@@ -380,18 +391,15 @@ class PackSettingsDialog(MessageBoxBase):
         erofs_form.addWidget(self.compress_algo_label, 0, 0)
         erofs_form.addWidget(self.compress_algo_combo, 0, 1, 1, 2)
 
-        self.erofs_level_label = BodyLabel(self.tr("EROFS Level: 8"), erofs_card)
+        self.erofs_level_label = BodyLabel(self.tr("Compression Level:"), erofs_card)
         self.erofs_slider = Slider(Qt.Orientation.Horizontal, erofs_card)
-        self.erofs_slider.setRange(0, 20)
-        self.erofs_slider.setValue(8)
-        self.erofs_slider.valueChanged.connect(
-            lambda value: self.erofs_level_label.setText(
-                self.tr("EROFS Level: {}").format(value)))
+        self.erofs_slider.valueChanged.connect(self._refresh_erofs_level_label)
         erofs_form.addWidget(self.erofs_level_label, 1, 0)
         erofs_form.addWidget(self.erofs_slider, 1, 1, 1, 2)
         erofs_form.addWidget(self.support_old_kernel_switch, 2, 0)
         erofs_form.addWidget(self.support_old_kernel_label, 2, 1, 1, 2)
         erofs_layout.addLayout(erofs_form)
+        self._on_erofs_algorithm_changed(self.compress_algo_combo.currentText())
 
         f2fs_card, f2fs_layout = self._create_section(self.tr("F2FS Settings"))
         f2fs_options = QGridLayout()
@@ -497,24 +505,44 @@ class PackSettingsDialog(MessageBoxBase):
         self.fs_conversion_arrow.setVisible(is_checked)
         self.dest_fs_combo.setVisible(is_checked)
 
+    def _on_erofs_algorithm_changed(self, algorithm: str):
+        low, high = EROF_SLIDER_RANGES.get(algorithm, (0, 22))
+        self.erofs_slider.setRange(low, high)
+        self.erofs_slider.setValue(EROF_DEFAULT_LEVELS.get(algorithm, low))
+        self.erofs_slider.setEnabled(algorithm != "lz4")
+        self._refresh_erofs_level_label()
 
-class MakeErofsMessageBox(MessageBoxBase):
-    """Empacota uma pasta escolhida em uma imagem EROFS usando mkfs.erofs."""
+    def _refresh_erofs_level_label(self, *_args):
+        algorithm = self.compress_algo_combo.currentText()
+        if algorithm == "lz4":
+            self.erofs_level_label.setText(self.tr("Compression Level: default"))
+        else:
+            level = erofs_level_text(algorithm, self.erofs_slider.value())
+            self.erofs_level_label.setText(self.tr("Compression Level: {}").format(level))
+
+
+class MkfsErofsMessageBox(MessageBoxBase):
+    """Pack a folder into an Android-compatible EROFS image with mkfs.erofs."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
 
-        self.titleLabel = SubtitleLabel(self.tr("Make EROFS"), self)
-        self.yesButton.setText(self.tr("Pack"))
+        self.titleLabel = SubtitleLabel(self.tr("MKFS_EROFS"), self)
+        self.yesButton.setText(self.tr("Pack EROFS"))
         self.cancelButton.setText(self.tr("Cancel"))
 
-        # Pasta de entrada e imagem de saida
+        self.hint_label = CaptionLabel(
+            self.tr("Uses mkfs.erofs with Android-friendly compression, "
+                    "ownership and timestamp options."), self)
+        self.hint_label.setWordWrap(True)
+
+        # Source / destination
         self.input_label = BodyLabel(self.tr("Input Folder:"), self)
         self.input_edit = LineEdit(self)
         self.input_edit.setPlaceholderText(self.tr("Choose a folder to pack"))
         self.input_edit.setClearButtonEnabled(True)
         self.input_browse_btn = PushButton(self.tr("Browse"), self)
-        self.input_browse_btn.setFixedWidth(90)
+        self.input_browse_btn.setFixedWidth(96)
         self.input_browse_btn.clicked.connect(self.browse_input)
 
         self.output_label = BodyLabel(self.tr("Output Image:"), self)
@@ -522,27 +550,71 @@ class MakeErofsMessageBox(MessageBoxBase):
         self.output_edit.setPlaceholderText(self.tr("Output .img path"))
         self.output_edit.setClearButtonEnabled(True)
         self.output_browse_btn = PushButton(self.tr("Browse"), self)
-        self.output_browse_btn.setFixedWidth(90)
+        self.output_browse_btn.setFixedWidth(96)
         self.output_browse_btn.clicked.connect(self.browse_output)
 
-        # Configuracoes EROFS
+        # Image identity
+        self.mount_label = BodyLabel(self.tr("Mount point:"), self)
+        self.mount_edit = LineEdit(self)
+        self.mount_edit.setPlaceholderText("/system")
+        self.mount_edit.setClearButtonEnabled(True)
+
+        self.volume_label = BodyLabel(self.tr("Volume label:"), self)
+        self.volume_edit = LineEdit(self)
+        self.volume_edit.setPlaceholderText(self.tr("Auto"))
+        self.volume_edit.setMaxLength(15)
+        self.volume_edit.setClearButtonEnabled(True)
+
+        # Compression
         self.compress_algo_label = BodyLabel(self.tr("Compression Method:"), self)
         self.compress_algo_combo = ComboBox(self)
-        self.compress_algo_combo.addItems(["lz4", "lz4hc", "lzma", "deflate", "zstd"])
-        self.compress_algo_combo.setCurrentText("lz4hc")
+        compressors = list(available_erofs_compressors())
+        self.compress_algo_combo.addItems(compressors)
+        if "lz4hc" in compressors:
+            self.compress_algo_combo.setCurrentText("lz4hc")
+        self.compress_algo_combo.currentTextChanged.connect(self._on_algorithm_changed)
 
-        self.erofs_level_label = BodyLabel(self.tr("EROFS Level: 8"), self)
+        self.erofs_level_label = BodyLabel(self.tr("Compression Level:"), self)
         self.erofs_slider = Slider(Qt.Orientation.Horizontal, self)
-        self.erofs_slider.setRange(0, 20)
-        self.erofs_slider.setValue(8)
-        self.erofs_slider.valueChanged.connect(
-            lambda value: self.erofs_level_label.setText(
-                self.tr("EROFS Level: {}").format(value)))
+        self.erofs_slider.valueChanged.connect(self._refresh_level_label)
 
+        self.block_label = BodyLabel(self.tr("Block size:"), self)
+        self.block_combo = ComboBox(self)
+        self.block_combo.addItems([str(size) for size in SUPPORTED_BLOCK_SIZES])
+        self.block_combo.setCurrentText("4096")
+
+        # Android metadata / compatibility switches
         self.support_old_kernel_switch = SwitchButton(parent=self)
         self.support_old_kernel_switch.setOffText("")
         self.support_old_kernel_switch.setOnText("")
-        self.support_old_kernel_label = BodyLabel(self.tr("Support old kernel"), self)
+        self.support_old_kernel_label = BodyLabel(self.tr("Legacy kernel compatibility"), self)
+
+        self.all_root_switch = SwitchButton(parent=self)
+        self.all_root_switch.setOffText("")
+        self.all_root_switch.setOnText("")
+        self.all_root_switch.setChecked(True)
+        self.all_root_label = BodyLabel(self.tr("Own all files as root"), self)
+
+        self.compact_inodes_switch = SwitchButton(parent=self)
+        self.compact_inodes_switch.setOffText("")
+        self.compact_inodes_switch.setOnText("")
+        self.compact_inodes_label = BodyLabel(self.tr("Compact inodes (advanced)"), self)
+
+        self.fs_config_label = BodyLabel(self.tr("FS config:"), self)
+        self.fs_config_edit = LineEdit(self)
+        self.fs_config_edit.setPlaceholderText(self.tr("Optional fs_config file"))
+        self.fs_config_edit.setClearButtonEnabled(True)
+        self.fs_config_browse_btn = PushButton(self.tr("Browse"), self)
+        self.fs_config_browse_btn.setFixedWidth(96)
+        self.fs_config_browse_btn.clicked.connect(self.browse_fs_config)
+
+        self.file_contexts_label = BodyLabel(self.tr("File contexts:"), self)
+        self.file_contexts_edit = LineEdit(self)
+        self.file_contexts_edit.setPlaceholderText(self.tr("Optional SELinux file_contexts"))
+        self.file_contexts_edit.setClearButtonEnabled(True)
+        self.file_contexts_browse_btn = PushButton(self.tr("Browse"), self)
+        self.file_contexts_browse_btn.setFixedWidth(96)
+        self.file_contexts_browse_btn.clicked.connect(self.browse_file_contexts)
 
         self.errorLabel = CaptionLabel(self.tr("Invalid input"), self)
         self.errorLabel.setTextColor("#cf1010", QColor(255, 28, 32))
@@ -552,40 +624,118 @@ class MakeErofsMessageBox(MessageBoxBase):
         form.setHorizontalSpacing(10)
         form.setVerticalSpacing(10)
         form.setColumnStretch(1, 1)
+        form.setColumnStretch(4, 1)
         form.addWidget(self.input_label, 0, 0)
-        form.addWidget(self.input_edit, 0, 1)
-        form.addWidget(self.input_browse_btn, 0, 2)
+        form.addWidget(self.input_edit, 0, 1, 1, 4)
+        form.addWidget(self.input_browse_btn, 0, 5)
         form.addWidget(self.output_label, 1, 0)
-        form.addWidget(self.output_edit, 1, 1)
-        form.addWidget(self.output_browse_btn, 1, 2)
-        form.addWidget(self.compress_algo_label, 2, 0)
-        form.addWidget(self.compress_algo_combo, 2, 1, 1, 2)
-        form.addWidget(self.erofs_level_label, 3, 0)
-        form.addWidget(self.erofs_slider, 3, 1, 1, 2)
-        form.addWidget(self.support_old_kernel_switch, 4, 0)
-        form.addWidget(self.support_old_kernel_label, 4, 1, 1, 2)
+        form.addWidget(self.output_edit, 1, 1, 1, 4)
+        form.addWidget(self.output_browse_btn, 1, 5)
+        form.addWidget(self.mount_label, 2, 0)
+        form.addWidget(self.mount_edit, 2, 1, 1, 1)
+        form.addWidget(self.volume_label, 2, 3)
+        form.addWidget(self.volume_edit, 2, 4, 1, 2)
+        form.addWidget(self.compress_algo_label, 3, 0)
+        form.addWidget(self.compress_algo_combo, 3, 1, 1, 1)
+        form.addWidget(self.block_label, 3, 3)
+        form.addWidget(self.block_combo, 3, 4, 1, 2)
+        form.addWidget(self.erofs_level_label, 4, 0)
+        form.addWidget(self.erofs_slider, 4, 1, 1, 5)
+        form.addWidget(self.fs_config_label, 5, 0)
+        form.addWidget(self.fs_config_edit, 5, 1, 1, 4)
+        form.addWidget(self.fs_config_browse_btn, 5, 5)
+        form.addWidget(self.file_contexts_label, 6, 0)
+        form.addWidget(self.file_contexts_edit, 6, 1, 1, 4)
+        form.addWidget(self.file_contexts_browse_btn, 6, 5)
+
+        switches = QHBoxLayout()
+        switches.setSpacing(8)
+        switches.addWidget(self.support_old_kernel_switch)
+        switches.addWidget(self.support_old_kernel_label)
+        switches.addSpacing(18)
+        switches.addWidget(self.all_root_switch)
+        switches.addWidget(self.all_root_label)
+        switches.addSpacing(18)
+        switches.addWidget(self.compact_inodes_switch)
+        switches.addWidget(self.compact_inodes_label)
+        switches.addStretch(1)
+        form.addLayout(switches, 7, 0, 1, 6)
 
         self.viewLayout.addWidget(self.titleLabel)
+        self.viewLayout.addWidget(self.hint_label)
         self.viewLayout.addLayout(form)
         self.viewLayout.addWidget(self.errorLabel)
-        self.widget.setMinimumWidth(540)
+        self.widget.setMinimumWidth(720)
+
+        self._on_algorithm_changed(self.compress_algo_combo.currentText())
+
+    def _on_algorithm_changed(self, algorithm: str):
+        low, high = EROF_SLIDER_RANGES.get(algorithm, (0, 22))
+        self.erofs_slider.setRange(low, high)
+        self.erofs_slider.setValue(EROF_DEFAULT_LEVELS.get(algorithm, low))
+        self.erofs_slider.setEnabled(algorithm != "lz4")
+        self._refresh_level_label()
+
+    def _refresh_level_label(self, *_args):
+        algorithm = self.compress_algo_combo.currentText()
+        if algorithm == "lz4":
+            self.erofs_level_label.setText(self.tr("Compression Level: default"))
+        else:
+            level = erofs_level_text(algorithm, self.erofs_slider.value())
+            self.erofs_level_label.setText(
+                self.tr("Compression Level: {}").format(level))
+
+    def _fill_android_metadata(self, folder: str):
+        name = os.path.basename(os.path.normpath(folder))
+        parent = os.path.dirname(os.path.normpath(folder))
+        config_dir = os.path.join(parent, "config")
+        fs_config = os.path.join(config_dir, f"{name}_fs_config")
+        file_contexts = os.path.join(config_dir, f"{name}_file_contexts")
+        if os.path.isfile(fs_config):
+            self.fs_config_edit.setText(fs_config)
+            self.all_root_switch.setChecked(False)
+        if os.path.isfile(file_contexts):
+            self.file_contexts_edit.setText(file_contexts)
 
     def browse_input(self):
         folder = QFileDialog.getExistingDirectory(self, self.tr("Select Input Folder"), "")
-        if folder:
-            self.input_edit.setText(folder)
-            if not self.output_edit.text():
-                name = os.path.basename(os.path.normpath(folder)) or "image"
-                self.output_edit.setText(os.path.join(folder, f"{name}.img"))
+        if not folder:
+            return
+        self.input_edit.setText(folder)
+        name = os.path.basename(os.path.normpath(folder)) or "image"
+        if not self.output_edit.text():
+            # Keep the image next to the source tree, never inside it, so it
+            # cannot be packed into itself.
+            parent = os.path.dirname(os.path.normpath(folder)) or "."
+            self.output_edit.setText(os.path.join(parent, f"{name}.img"))
+        if not self.mount_edit.text():
+            self.mount_edit.setText(f"/{name}")
+        if not self.volume_edit.text():
+            self.volume_edit.setText(name[:15])
+        self._fill_android_metadata(folder)
 
     def browse_output(self):
         start_dir = self.input_edit.text().strip()
         name = os.path.basename(os.path.normpath(start_dir)) if start_dir else "image"
-        default_path = os.path.join(start_dir, f"{name or 'image'}.img") if start_dir else f"{name}.img"
+        parent = os.path.dirname(os.path.normpath(start_dir)) if start_dir else ""
+        default_path = os.path.join(parent, f"{name or 'image'}.img") if parent else f"{name}.img"
         path, _ = QFileDialog.getSaveFileName(
             self, self.tr("Select Output Image"), default_path, "IMG (*.img);;All Files (*)")
         if path:
             self.output_edit.setText(path)
+
+    def browse_fs_config(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.tr("Select fs_config"), "", "All Files (*)")
+        if path:
+            self.fs_config_edit.setText(path)
+            self.all_root_switch.setChecked(False)
+
+    def browse_file_contexts(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.tr("Select file_contexts"), "", "All Files (*)")
+        if path:
+            self.file_contexts_edit.setText(path)
 
     def _show_error(self, message: str):
         self.errorLabel.setText(message)
@@ -600,19 +750,38 @@ class MakeErofsMessageBox(MessageBoxBase):
         if not output_path:
             self._show_error(self.tr("Output image path is required."))
             return False
+        if erofs_output_inside_source(input_dir, output_path):
+            self._show_error(self.tr("The output image cannot be inside the input folder."))
+            return False
         output_dir = os.path.dirname(os.path.abspath(output_path))
         if not os.path.isdir(output_dir):
             self._show_error(self.tr("Output folder does not exist."))
             return False
+        for label, path in (
+                (self.tr("FS config"), self.fs_config_edit.text().strip()),
+                (self.tr("File contexts"), self.file_contexts_edit.text().strip())):
+            if path and not os.path.isfile(path):
+                self._show_error(self.tr("{} file does not exist: {}").format(label, path))
+                return False
         self.errorLabel.hide()
         return True
 
     def get_result(self):
-        return (self.input_edit.text().strip(),
-                self.output_edit.text().strip(),
-                self.compress_algo_combo.currentText(),
-                self.erofs_slider.value(),
-                self.support_old_kernel_switch.isChecked())
+        return {
+            "input_dir": self.input_edit.text().strip(),
+            "output_path": self.output_edit.text().strip(),
+            "algorithm": self.compress_algo_combo.currentText(),
+            "level": self.erofs_slider.value(),
+            "mount_point": self.mount_edit.text().strip(),
+            "label": self.volume_edit.text().strip(),
+            "old_kernel": self.support_old_kernel_switch.isChecked(),
+            "all_root": self.all_root_switch.isChecked(),
+            "compact_inodes": self.compact_inodes_switch.isChecked(),
+            "fs_config": self.fs_config_edit.text().strip(),
+            "file_contexts": self.file_contexts_edit.text().strip(),
+            "block_size": int(self.block_combo.currentText()),
+            "UTC": int(time.time()),
+        }
 
 
 class ClickableLabel(QLabel):

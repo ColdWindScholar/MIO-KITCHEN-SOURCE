@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Syntax check
+        run: |
+          python -m py_compile \
+            build.py \
+            tool.py \
+            src/tool_tester.py \
+            src/core/erofs.py \
+            src/qtui/material_theme.py \
+            src/qtui/tool.py \
+            src/qtui/settings.py \
+            src/qtui/home.py \
+            src/qtui/widgets.py \
+            src/qtui/projects.py
+
+      - name: EROFS command smoke test
+        env:
+          PYTHONPATH: .
+        run: |
+          python - <<'PY'
+          import os
+          import tempfile
+
+          from src.core.erofs import (
+              build_mkfs_erofs_command,
+              erofs_compress_argument,
+              erofs_output_inside_source,
+              resolve_erofs_level,
+          )
+
+          assert resolve_erofs_level('lz4', 9) is None
+          assert resolve_erofs_level('lz4hc', 12) == 12
+          assert resolve_erofs_level('lzma', 15) == 105
+          assert resolve_erofs_level('lzma', 19) == 109
+          assert resolve_erofs_level('deflate', 9) == 9
+          assert resolve_erofs_level('zstd', 22) == 22
+
+          assert erofs_compress_argument('lz4', 0) == 'lz4'
+          assert erofs_compress_argument('lz4hc', 9) == 'lz4hc,9'
+          assert erofs_compress_argument('lzma', 19) == 'lzma,109'
+          assert erofs_compress_argument('zstd', 22) == 'zstd,22'
+
+          with tempfile.TemporaryDirectory() as tmp:
+              src = os.path.join(tmp, 'system')
+              out = os.path.join(tmp, 'system.img')
+              os.makedirs(src)
+              cmd = build_mkfs_erofs_command(
+                  src,
+                  out,
+                  algorithm='lz4hc',
+                  level=9,
+                  mount_point='/system',
+                  label='system',
+                  old_kernel=True,
+                  fs_config=None,
+                  file_contexts=None,
+                  timestamp=1234567890,
+              )
+              assert cmd[0] == 'mkfs.erofs'
+              assert '-zlz4hc,9' in cmd
+              assert '-b4096' in cmd
+              assert '-T' in cmd and '1234567890' in cmd
+              assert '--all-time' in cmd
+              assert '--all-root' in cmd
+              assert '--mount-point=/system' in cmd
+              assert '-L' in cmd and 'system' in cmd
+              assert '-E' in cmd and 'legacy-compress' in cmd
+              assert cmd[-2:] == [os.path.abspath(out), os.path.abspath(src)]
+              assert not erofs_output_inside_source(src, out)
+
+          print('EROFs smoke test passed')
+          PY

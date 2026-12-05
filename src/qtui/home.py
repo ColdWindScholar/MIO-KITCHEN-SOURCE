@@ -29,11 +29,12 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from qfluentwidgets import FluentIcon, IconWidget, isDarkTheme, setThemeColor
+from qfluentwidgets import FluentIcon, IconWidget, Theme, isDarkTheme
 from shiboken6 import isValid
 
 from src.core import utils
 from src.core.utils import prog_path
+from src.qtui.material_theme import material_palette
 from src.qtui.settings_cfg import cfg
 from src.qtui.widgets import ClickableLabel
 
@@ -180,7 +181,6 @@ class HomePage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("HomePage")
-        setThemeColor("#00B894")
         self._summary_threads = set()
         self._theme_styled_widgets = []
         self._init_ui()
@@ -191,6 +191,8 @@ class HomePage(QWidget):
         self._on_project_changed()
 
     def _init_ui(self):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(22, 16, 22, 16)
         main_layout.setSpacing(10)
@@ -200,9 +202,13 @@ class HomePage(QWidget):
         folder_icon = IconWidget(FluentIcon.FOLDER, self)
         folder_icon.setFixedSize(20, 20)
         title = QLabel(self.tr("Workspace"))
-        self._set_theme_style(title, "color: #F1F4F8;", "color: #20242C;", "font-size: 18px; font-weight: 700;")
+        self._set_theme_style(
+            title, f"color: {dark.on_surface};", f"color: {light.on_surface};",
+            "font-size: 22px; font-weight: 700;")
         subtitle = QLabel(self.tr("summary"))
-        self._set_theme_style(subtitle, "color: #93A0B1;", "color: #42566B;", "font-size: 15px;")
+        self._set_theme_style(
+            subtitle, f"color: {dark.on_surface_variant};", f"color: {light.on_surface_variant};",
+            "font-size: 15px;")
         header.addWidget(folder_icon)
         header.addWidget(title)
         header.addWidget(subtitle)
@@ -228,9 +234,11 @@ class HomePage(QWidget):
         self.lbl_msg.setObjectName("CompanionMessage")
         self._set_theme_style(
             self.lbl_msg,
-            "color: #DCC2F2; background-color: #222731; border: 1px solid #343B48;",
-            "color: #674C83; background-color: #FFFFFF; border: 1px solid #D9DDE6;",
-            "border-radius: 12px; padding: 12px; font-size: 13px;",
+            f"color: {dark.on_primary_container}; background-color: {dark.primary_container}; "
+            f"border: 1px solid {dark.outline_variant};",
+            f"color: {light.on_primary_container}; background-color: {light.primary_container}; "
+            f"border: 1px solid {light.outline_variant};",
+            "border-radius: 22px; padding: 14px 16px; font-size: 13px;",
         )
         companion.addWidget(self.lbl_msg)
         avatar = ClickableLabel()
@@ -248,7 +256,7 @@ class HomePage(QWidget):
         companion_name = QLabel("KeMiaoJiang")
         companion_name.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._set_theme_style(
-            companion_name, "color: #77C7F4;", "color: #1674AD;",
+            companion_name, f"color: {dark.primary};", f"color: {light.primary};",
             "font-size: 18px; font-weight: 700;",
         )
         companion.addWidget(companion_name)
@@ -268,27 +276,31 @@ class HomePage(QWidget):
         stats = QGridLayout()
         stats.setHorizontalSpacing(12)
         self.summary_values = {}
-        for index, (key, label, icon, accent) in enumerate((
-            ("project_count", self.tr("Projects"), FluentIcon.FOLDER, "#F1F4F8"),
-            ("project_size", self.tr("Project size"), FluentIcon.DOCUMENT, "#F1F4F8"),
-            ("free_space", self.tr("Disk space left"), FluentIcon.SAVE, "#77D6A8"),
+        for index, (key, label, icon, dark_accent, light_accent) in enumerate((
+            ("project_count", self.tr("Projects"), FluentIcon.FOLDER, dark.primary, light.primary),
+            ("project_size", self.tr("Project size"), FluentIcon.DOCUMENT, dark.on_surface, light.on_surface),
+            ("free_space", self.tr("Disk space left"), FluentIcon.SAVE, dark.tertiary, light.tertiary),
         )):
             card = QFrame()
             card.setObjectName("Card")
             card_layout = QVBoxLayout(card)
-            card_layout.setContentsMargins(17, 13, 17, 13)
-            card_layout.setSpacing(7)
+            card_layout.setContentsMargins(18, 14, 18, 14)
+            card_layout.setSpacing(8)
             label_row = QHBoxLayout()
             label_row.setSpacing(9)
             icon_widget = IconWidget(icon, card)
             icon_widget.setFixedSize(18, 18)
             label_widget = QLabel(label)
-            self._set_theme_style(label_widget, "color: #98A7B8;", "color: #30465C;", "font-size: 14px;")
+            self._set_theme_style(
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 14px;")
             label_row.addWidget(icon_widget)
             label_row.addWidget(label_widget)
             label_row.addStretch()
             value_widget = QLabel("—")
-            self._set_theme_style(value_widget, f"color: {accent};", f"color: {accent};", "font-size: 21px; font-weight: 700;")
+            self._set_theme_style(
+                value_widget, f"color: {dark_accent};", f"color: {light_accent};",
+                "font-size: 22px; font-weight: 700;")
             value_widget.setWordWrap(True)
             card_layout.addLayout(label_row)
             card_layout.addWidget(value_widget)
@@ -309,11 +321,15 @@ class HomePage(QWidget):
 
         self.partitions_card = self._create_info_card(self.tr("Partitions"), FluentIcon.TILES)
         self.partition_count_label = QLabel("—")
-        self._set_theme_style(self.partition_count_label, "color: #F1F4F8;", "color: #20242C;", "font-size: 17px; font-weight: 700;")
+        self._set_theme_style(
+            self.partition_count_label, f"color: {dark.on_surface};",
+            f"color: {light.on_surface};", "font-size: 18px; font-weight: 700;")
         self.partitions_card.layout().addWidget(self.partition_count_label)
         self.partition_names_label = QLabel("—")
         self.partition_names_label.setWordWrap(True)
-        self._set_theme_style(self.partition_names_label, "color: #E7EBF1;", "color: #343B46;", "font-size: 13px;")
+        self._set_theme_style(
+            self.partition_names_label, f"color: {dark.on_surface_variant};",
+            f"color: {light.on_surface_variant};", "font-size: 13px;")
         self.partitions_card.layout().addWidget(self.partition_names_label)
         dashboard.addWidget(self.partitions_card)
 
@@ -333,48 +349,53 @@ class HomePage(QWidget):
         widget.setStyleSheet(f"{dark_colors} {common}")
 
     def _apply_theme(self, *_args):
-        dark = isDarkTheme()
-        background = "#171A24" if dark else "#F4F6FA"
-        foreground = "#F1F4F8" if dark else "#252A33"
-        card_background = "#222731" if dark else "#FFFFFF"
-        card_border = "#292F3B" if dark else "#DFE4EC"
+        dark_mode = isDarkTheme()
+        palette = material_palette()
         self.setStyleSheet(f"""
             #HomePage {{
-                background-color: {background};
-                color: {foreground};
-                font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+                background-color: {palette.surface};
+                color: {palette.on_surface};
+                font-family: 'Google Sans', 'Roboto', 'Noto Sans', 'Segoe UI', sans-serif;
             }}
             #HomePage QFrame#Card {{
-                background-color: {card_background};
-                border: 1px solid {card_border};
-                border-radius: 14px;
+                background-color: {palette.surface_container_low};
+                border: 1px solid {palette.outline_variant};
+                border-radius: 24px;
             }}
             #HomePage QLabel {{
                 border: none;
                 background: transparent;
+            }}
+            #HomePage #CompanionPanel {{
+                background-color: {palette.surface_container_low};
+                border: 1px solid {palette.outline_variant};
+                border-radius: 30px;
             }}
         """)
         valid_styles = []
         for widget, dark_colors, light_colors, common in self._theme_styled_widgets:
             if not isValid(widget):
                 continue
-            colors = dark_colors if dark else light_colors
+            colors = dark_colors if dark_mode else light_colors
             widget.setStyleSheet(f"{colors} {common}")
             valid_styles.append((widget, dark_colors, light_colors, common))
         self._theme_styled_widgets = valid_styles
 
     def _create_info_card(self, title, icon):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
         card = QFrame()
         card.setObjectName("Card")
         card_layout = QVBoxLayout(card)
-        card_layout.setContentsMargins(16, 12, 16, 14)
+        card_layout.setContentsMargins(18, 14, 18, 16)
         card_layout.setSpacing(10)
         header = QHBoxLayout()
         icon_widget = IconWidget(icon, card)
         icon_widget.setFixedSize(16, 16)
         heading = QLabel(title)
         self._set_theme_style(
-            heading, "color: #91AFC2;", "color: #547184;",
+            heading, f"color: {dark.on_surface_variant};",
+            f"color: {light.on_surface_variant};",
             "font-size: 14px; font-weight: 600;",
         )
         header.addWidget(icon_widget)
@@ -466,6 +487,8 @@ class HomePage(QWidget):
             )
 
     def _set_detail_rows(self, rows):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
         while self.details_grid.count():
             item = self.details_grid.takeAt(0)
             if item.widget():
@@ -474,10 +497,14 @@ class HomePage(QWidget):
         for index, (label, value) in enumerate(rows):
             row, pair = divmod(index, 2)
             label_widget = QLabel(label)
-            self._set_theme_style(label_widget, "color: #91A6B5;", "color: #30465C;", "font-size: 13px;")
+            self._set_theme_style(
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 13px;")
             value_widget = QLabel(value)
             value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self._set_theme_style(value_widget, "color: #F1F4F8;", "color: #252A33;", "font-size: 13px; font-weight: 600;")
+            self._set_theme_style(
+                value_widget, f"color: {dark.on_surface};",
+                f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
             value_widget.setWordWrap(True)
             self.details_grid.addWidget(label_widget, row, pair * 2)
             self.details_grid.addWidget(value_widget, row, pair * 2 + 1)
@@ -503,6 +530,8 @@ class HomePage(QWidget):
         )
 
     def _set_grid_rows(self, grid, rows):
+        light = material_palette(Theme.LIGHT)
+        dark = material_palette(Theme.DARK)
         while grid.count():
             item = grid.takeAt(0)
             if item.widget():
@@ -511,10 +540,14 @@ class HomePage(QWidget):
         for index, (label, value) in enumerate(rows):
             row, pair = divmod(index, 2)
             label_widget = QLabel(label)
-            self._set_theme_style(label_widget, "color: #91A6B5;", "color: #30465C;", "font-size: 13px;")
+            self._set_theme_style(
+                label_widget, f"color: {dark.on_surface_variant};",
+                f"color: {light.on_surface_variant};", "font-size: 13px;")
             value_widget = QLabel(value)
             value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-            self._set_theme_style(value_widget, "color: #F1F4F8;", "color: #252A33;", "font-size: 13px; font-weight: 600;")
+            self._set_theme_style(
+                value_widget, f"color: {dark.on_surface};",
+                f"color: {light.on_surface};", "font-size: 13px; font-weight: 600;")
             value_widget.setWordWrap(True)
             grid.addWidget(label_widget, row, pair * 2)
             grid.addWidget(value_widget, row, pair * 2 + 1)

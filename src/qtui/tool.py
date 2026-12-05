@@ -30,6 +30,7 @@ from src.qtui.about import AboutPage
 from src.qtui.apk_manager import ApkManagerPage
 from src.qtui.connect import ConnectPage
 from src.qtui.home import HomePage
+from src.qtui.material_theme import apply_material_theme
 from src.qtui.plugins import PluginPage
 from src.qtui.projects import ProjectsPage
 from src.qtui.settings import SettingsPage
@@ -178,7 +179,12 @@ def __init__qt(args):
     translator = QTranslator()
     if translator.load(cfg.language.value, os.path.join(prog_path, 'bin', 'languages')):
         app.installTranslator(translator)
-    
+
+    # Material 3 Expressive (Android 17) is the default visual language and
+    # stays in sync whenever the user switches between light and dark mode.
+    apply_material_theme()
+    cfg.themeChanged.connect(apply_material_theme)
+
     os.makedirs(os.path.dirname(tool_log), exist_ok=True)
     logging.basicConfig(level=logging.DEBUG, format='%(levelname)s:%(asctime)s:%(filename)s:%(name)s:%(message)s',
                         filename=tool_log, filemode='w')

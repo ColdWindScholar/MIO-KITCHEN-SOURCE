@@ -61,6 +61,13 @@ jobs:
         with:
           python-version: "3.13"
           architecture: x64
+      - name: Smoke test (syntax + EROFS)
+        shell: bash
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m py_compile src/core/erofs.py src/qtui/material_theme.py src/qtui/widgets.py src/qtui/projects.py
+          python -c "from src.core.erofs import build_mkfs_erofs_command; cmd=build_mkfs_erofs_command('/tmp/in','/tmp/out.img',algorithm='lz4hc',level=9); assert '-zlz4hc,9' in cmd; print('ok')"
       - name: Build Windows package
         run: python build.py
       - uses: actions/upload-artifact@v4
@@ -91,6 +98,12 @@ jobs:
         run: |
           sudo apt-get -o Acquire::Retries=5 update
           sudo apt-get -o Acquire::Retries=5 install -y liblzo2-dev build-essential
+      - name: Smoke test (syntax + EROFS)
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m py_compile src/core/erofs.py src/qtui/material_theme.py src/qtui/widgets.py src/qtui/projects.py
+          python -c "from src.core.erofs import build_mkfs_erofs_command; cmd=build_mkfs_erofs_command('/tmp/in','/tmp/out.img',algorithm='lz4hc',level=9); assert '-zlz4hc,9' in cmd; print('ok')"
       - name: Build Linux package
         run: python build.py
       - name: Build Debian package (.deb)
@@ -118,6 +131,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Smoke test (syntax + EROFS)
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m py_compile src/core/erofs.py src/qtui/material_theme.py src/qtui/widgets.py src/qtui/projects.py
+          python -c "from src.core.erofs import build_mkfs_erofs_command; cmd=build_mkfs_erofs_command('/tmp/in','/tmp/out.img',algorithm='lz4hc',level=9); assert '-zlz4hc,9' in cmd; print('ok')"
       - name: Build macOS package
         run: python build.py
       - uses: actions/upload-artifact@v4

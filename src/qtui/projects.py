@@ -55,12 +55,14 @@ from src.core import ext4
 from src.core import imgextractor
 from src.core import lpunpack
 from src.core import splituapp
+from src.core.erofs import build_mkfs_erofs_command, erofs_output_inside_source
 from src.core import utils
 from src.core.payload_extract import extract_partitions_from_payload
 from src.core.pygpt.gpt_reader import GPTReader
+from src.qtui.material_theme import material_palette
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
-    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MakeErofsMessageBox
+    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MkfsErofsMessageBox
 from src.core.romfs_parse import RomfsParse
 from src.core.splash_editor.src.logo_gen_decoder import process_splashimg
 from src.core.utils import gettype, call
@@ -622,28 +624,36 @@ class ProjectsPage(QFrame):
         self.scroll_layout.addStretch(1)
         self.setAcceptDrops(True)
         self.initDropOverlay()
-        self.setStyleSheet("background: transparent")
+        self._apply_material_style()
+        cfg.themeChanged.connect(self._apply_material_style)
         # set events
         events.refresh_projects.connect(self.refresh_projects)
         events.refresh_list.connect(self.refresh_list)
         events.show_info_bar.connect(self.show_info_bar)
 
+    def _apply_material_style(self, *_args):
+        current = material_palette()
+        self.setStyleSheet(f"""
+            #ProjectsPage {{
+                background-color: {current.surface};
+            }}
+        """)
+        if hasattr(self, "drop_overlay"):
+            self.drop_overlay.setStyleSheet(f"""
+                QLabel {{
+                    background-color: {current.scrim};
+                    color: {current.primary};
+                    font-size: 26px;
+                    font-weight: 700;
+                    border: 3px dashed {current.primary};
+                    border-radius: 30px;
+                }}
+            """)
+
     def initDropOverlay(self):
         """Creates a hidden, full-window overlay that alerts 'Drop Here' on drag move."""
         self.drop_overlay = QLabel(self.tr("Drop Here"), self)
         self.drop_overlay.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        # Modern semi-transparent dark tint design with a high-contrast accent border
-        self.drop_overlay.setStyleSheet("""
-            QLabel {
-                background-color: rgba(28, 28, 28, 0.85);
-                color: #0078d4;
-                font-size: 24px;
-                font-weight: bold;
-                border: 2px dashed #0078d4;
-                border-radius: 12px;
-            }
-        """)
         self.drop_overlay.hide()
 
     def resizeEvent(self, event):
@@ -1467,24 +1477,84 @@ class ProjectsPage(QFrame):
             self.format_task = GenericTaskWorker(self.conversion, src, dst, files)
             self.start_job(self.format_task)
 
-    def make_erofs(self):
-        dialog = MakeErofsMessageBox(self)
+    def mkfs_erofs(self):
+        dialog = MkfsErofsMessageBox(self)
         if dialog.exec_():
-            input_dir, output_path, algo, level, old_kernel = dialog.get_result()
-            self.make_erofs_task = GenericTaskWorker(
-                self.make_erofs_exec, input_dir, output_path, algo, level, old_kernel)
-            self.start_job(self.make_erofs_task)
+            options = dialog.get_result()
+            self.mkfs_erofs_task = GenericTaskWorker(self.mkfs_erofs_exec, **options)
+            self.start_job(self.mkfs_erofs_task)
 
-    def make_erofs_exec(self, input_dir: str, output_path: str, format_: str, level: int,
-                        old_kernel: bool = False, UTC: int = None) -> int:
+    def mkfs_erofs_exec(self, input_dir: str, output_path: str, algorithm: str,
+                        level: int, mount_point: str = "", label: str = "",
+                        old_kernel: bool = False, all_root: bool = True,
+                        compact_inodes: bool = False, fs_config: str = "",
+                        file_contexts: str = "", block_size: int = 4096,
+                        UTC: int | None = None) -> int:
         if not UTC:
             UTC = int(time.time())
-        name = os.path.basename(os.path.normpath(input_dir)) or 'erofs'
-        # mkfs.erofs usa -z<algoritmo>[,<nível>]; o algoritmo lz4 não aceita nível.
-        extra_ = f'{format_},{level}' if format_ != 'lz4' else format_
-        other_ = ['-E', 'legacy-compress'] if old_kernel else []
-        cmd = ['mkfs.erofs', *other_, f'-z{extra_}', '-T', f'{UTC}',
-               f'--mount-point=/{name}', output_path, input_dir]
+        if not os.path.isdir(input_dir):
+            self.show_info_bar(self.tr("Error"), self.tr("Input folder is invalid."), 1, 3000)
+            return 1
+        if erofs_output_inside_source(input_dir, output_path):
+            self.show_info_bar(
+                self.tr("Error"),
+                self.tr("The output image cannot be inside the input folder."),
+                1,
+                4000,
+            )
+            return 1
+        for optional_file in (fs_config, file_contexts):
+            if optional_file and not os.path.isfile(optional_file):
+                self.show_info_bar(
+                    self.tr("Error"),
+                    self.tr("Android metadata file not found: {}").format(optional_file),
+                    1,
+                    4000,
+                )
+                return 1
+
+        try:
+            repaired = repair_erofs_symlinks(input_dir)
+        except (OSError, ValueError) as error:
+            events.append_log.emit("ERROR", f'[erofs] Cannot pack {input_dir}: {error}')
+            return 1
+        if repaired:
+            print(f'[erofs] Restored {repaired} Windows symlink markers in {input_dir}', flush=True)
+
+        # Remove stale output first so a failed run cannot be reported as a
+        # success just because an older image is still present.
+        if os.path.exists(output_path):
+            try:
+                os.remove(output_path)
+            except OSError as error:
+                self.show_info_bar(
+                    self.tr("Error"),
+                    self.tr("Cannot overwrite the output image: {}").format(error),
+                    1,
+                    4000,
+                )
+                return 1
+
+        try:
+            cmd = build_mkfs_erofs_command(
+                input_dir,
+                output_path,
+                algorithm=algorithm,
+                level=level,
+                mount_point=mount_point or None,
+                label=label or None,
+                old_kernel=old_kernel,
+                all_root=all_root and not fs_config,
+                compact_inodes=compact_inodes,
+                fs_config=fs_config or None,
+                file_contexts=file_contexts or None,
+                timestamp=UTC,
+                block_size=block_size,
+            )
+        except (ValueError, OSError) as error:
+            self.show_info_bar(self.tr("Error"), str(error), 1, 4000)
+            return 1
+
         if call(cmd, out=True) == 0 and os.access(output_path, os.F_OK):
             self.show_info_bar(self.tr("Success"),
                                self.tr("Pack Done！Output：%s") % output_path, 3, 3000)
@@ -1628,11 +1698,13 @@ class ProjectsPage(QFrame):
         self.super_btn.clicked.connect(self.pack_super)
         self.format_conv_btn = PushButton(self.tr("Format convertion"), container, FIF.EMBED)
         self.format_conv_btn.clicked.connect(self.convert_image)
-        self.make_erofs_btn = PushButton(self.tr("Make EROFS"), container, FIF.FOLDER)
-        self.make_erofs_btn.clicked.connect(self.make_erofs)
+        self.mkfs_erofs_btn = PushButton(self.tr("MKFS_EROFS"), container, FIF.ZIP_FOLDER)
+        self.mkfs_erofs_btn.setToolTip(
+            self.tr("Pack a folder into an Android-compatible EROFS image with mkfs.erofs"))
+        self.mkfs_erofs_btn.clicked.connect(self.mkfs_erofs)
 
-        for btn in [self.super_btn, self.format_conv_btn, self.make_erofs_btn]:
-            btn.setMinimumWidth(105)
+        for btn in [self.super_btn, self.format_conv_btn, self.mkfs_erofs_btn]:
+            btn.setMinimumWidth(115)
             tools_layout.addWidget(btn)
 
         tools_layout.addStretch(1)
@@ -1714,21 +1786,34 @@ class ProjectsPage(QFrame):
     def mkerofs(self, name: str, format_, work, work_output, level, old_kernel: bool = False, UTC: int = None):
         if not UTC:
             UTC = int(time.time())
+        input_dir = os.path.join(work, name)
         try:
-            repaired = repair_erofs_symlinks(os.path.join(work, name))
+            repaired = repair_erofs_symlinks(input_dir)
         except (OSError, ValueError) as error:
             events.append_log.emit("ERROR", f'[erofs] Cannot repack {name}: {error}')
             return 1
         if repaired:
             print(f'[erofs] Restored {repaired} Windows symlink markers in {name}', flush=True)
-        print("[erofs] Repacking %s - %s" % (name, f'{format_},{level}'))
-        extra_ = f'{format_},{level}' if format_ != 'lz4' else format_
-        other_ = ['-E', 'legacy-compress'] if old_kernel else []
-        cmd = ['mkfs.erofs', *other_, f'-z{extra_}', '-T', f'{UTC}', f'--mount-point=/{name}',
-               f'--product-out={work}',
-               f'--fs-config-file={work}/config/{name}_fs_config',
-               f'--file-contexts={work}/config/{name}_file_contexts',
-               f'{work_output}/{name}.img', f'{work}/{name}/']
+
+        fs_config = os.path.join(work, "config", f"{name}_fs_config")
+        file_contexts = os.path.join(work, "config", f"{name}_file_contexts")
+        fs_config = fs_config if os.path.isfile(fs_config) else None
+        file_contexts = file_contexts if os.path.isfile(file_contexts) else None
+        print("[erofs] Repacking %s - %s,%s" % (name, format_, level))
+        cmd = build_mkfs_erofs_command(
+            input_dir,
+            f'{work_output}/{name}.img',
+            algorithm=str(format_),
+            level=int(level),
+            mount_point=f'/{name}',
+            label=name,
+            old_kernel=old_kernel,
+            all_root=not fs_config,
+            fs_config=fs_config,
+            file_contexts=file_contexts,
+            product_out=work,
+            timestamp=UTC,
+        )
         return call(cmd, out=True)
 
     def make_ext4fs(self, name: str, work: str, work_output, sparse: bool = False, size: int = 0, UTC: int = None,
