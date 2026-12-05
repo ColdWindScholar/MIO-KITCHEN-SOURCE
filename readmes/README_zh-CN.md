@@ -44,6 +44,7 @@ python3 -m pip install -U --force-reinstall pip
 pip install -r requirements.txt
 sudo apt update -y && sudo apt install python3-tk -y
 ````
+Wayland 会话下默认使用 Qt 原生 `wayland` 后端；如需手动选择其他后端，可在启动前设置 `QT_QPA_PLATFORM`。
 
 </details>
 

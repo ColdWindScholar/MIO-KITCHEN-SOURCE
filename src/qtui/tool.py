@@ -34,9 +34,6 @@ from src.qtui.plugins import PluginPage
 from src.qtui.projects import ProjectsPage
 from src.qtui.settings import SettingsPage
 from src.qtui.settings_cfg import cfg
-if sys.platform == "linux" or sys.platform == "linux2":
-    if os.environ.get("XDG_SESSION_TYPE") == "wayland":
-        os.environ["QT_QPA_PLATFORM"] = "xcb"
 is_pro = False
 try:
     from src.pro.sn import v as verify

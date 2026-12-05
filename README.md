@@ -197,4 +197,4 @@ python3 -m venv .venv
 
 Em distribuições que exigem os cabeçalhos do LZO, instale também o pacote de desenvolvimento correspondente antes do `pip install` (por exemplo, `liblzo2-dev` no Debian/Ubuntu). O inicializador muda para a pasta do projeto antes de abrir o programa, preservando os caminhos relativos de `bin/`.
 
-Em sessões Wayland, o Qt agora escolhe o plugin de plataforma disponível; o programa não força mais o backend X11 `xcb`.
+Em sessões Wayland, o aplicativo usa o plugin nativo `wayland` do Qt por padrão. Para selecionar outro backend manualmente, defina `QT_QPA_PLATFORM` antes de iniciar o programa.
