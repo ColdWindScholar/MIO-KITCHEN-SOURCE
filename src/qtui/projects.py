@@ -1503,31 +1503,6 @@ class ProjectsPage(QFrame):
             self.format_task = GenericTaskWorker(self.conversion, src, dst, files)
             self.start_job(self.format_task)
 
-    def make_erofs(self):
-        dialog = MakeErofsMessageBox(self)
-        if dialog.exec_():
-            input_dir, output_path, algo, level, old_kernel = dialog.get_result()
-            self.make_erofs_task = GenericTaskWorker(
-                self.make_erofs_exec, input_dir, output_path, algo, level, old_kernel)
-            self.start_job(self.make_erofs_task)
-
-    def make_erofs_exec(self, input_dir: str, output_path: str, format_: str, level: int,
-                        old_kernel: bool = False, UTC: int = None) -> int:
-        if not UTC:
-            UTC = int(time.time())
-        name = os.path.basename(os.path.normpath(input_dir)) or 'erofs'
-        # mkfs.erofs usa -z<algoritmo>[,<nível>]; o algoritmo lz4 não aceita nível.
-        extra_ = f'{format_},{level}' if format_ != 'lz4' else format_
-        other_ = ['-E', 'legacy-compress'] if old_kernel else []
-        cmd = ['mkfs.erofs', *other_, f'-z{extra_}', '-T', f'{UTC}',
-               f'--mount-point=/{name}', output_path, input_dir]
-        if call(cmd, out=True) == 0 and os.access(output_path, os.F_OK):
-            self.show_info_bar(self.tr("Success"),
-                               self.tr("Pack Done！Output：%s") % output_path, 3, 3000)
-        else:
-            self.show_info_bar(self.tr("Error"), self.tr("Failed to pack EROFS!"), 1, 3000)
-        return 1
-
     def pack_super(self):
         if not project_manger.exist(cfg.currentProjectName.value):
             self.show_info_bar(self.tr("Warning"), self.tr("project's not exist"), 2)
