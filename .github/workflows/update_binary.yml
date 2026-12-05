@@ -20,6 +20,13 @@ jobs:
           python-version: "3.13"
       - name: Install updater dependency
         run: python -m pip install requests
+      - name: Smoke test (EROFS helpers)
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m py_compile src/core/erofs.py src/qtui/widgets.py src/qtui/projects.py
+          python -c "from src.core.erofs import build_mkfs_erofs_command; print(build_mkfs_erofs_command('/tmp/in','/tmp/out.img',algorithm='lz4hc',level=9)[1])"
+
       - name: Update bundled binaries
         run: python config upbin
       - name: Commit and push changes

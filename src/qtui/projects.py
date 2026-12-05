@@ -55,9 +55,11 @@ from src.core import ext4
 from src.core import imgextractor
 from src.core import lpunpack
 from src.core import splituapp
+from src.core.erofs import build_mkfs_erofs_command, erofs_output_inside_source
 from src.core import utils
 from src.core.payload_extract import extract_partitions_from_payload
 from src.core.pygpt.gpt_reader import GPTReader
+from src.qtui.material_theme import material_palette
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
     PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker
@@ -628,6 +630,25 @@ class ProjectsPage(QFrame):
         events.refresh_projects.connect(self.refresh_projects)
         events.refresh_list.connect(self.refresh_list)
         events.show_info_bar.connect(self.show_info_bar)
+
+    def _apply_material_style(self, *_args):
+        current = material_palette()
+        self.setStyleSheet(f"""
+            #ProjectsPage {{
+                background-color: {current.surface};
+            }}
+        """)
+        if hasattr(self, "drop_overlay"):
+            self.drop_overlay.setStyleSheet(f"""
+                QLabel {{
+                    background-color: {current.scrim};
+                    color: {current.primary};
+                    font-size: 26px;
+                    font-weight: 700;
+                    border: 3px dashed {current.primary};
+                    border-radius: 30px;
+                }}
+            """)
 
     def initDropOverlay(self):
         """Creates a hidden, full-window overlay that alerts 'Drop Here' on drag move."""
@@ -1705,21 +1726,34 @@ class ProjectsPage(QFrame):
     def mkerofs(self, name: str, format_, work, work_output, level, old_kernel: bool = False, UTC: int = None):
         if not UTC:
             UTC = int(time.time())
+        input_dir = os.path.join(work, name)
         try:
-            repaired = repair_erofs_symlinks(os.path.join(work, name))
+            repaired = repair_erofs_symlinks(input_dir)
         except (OSError, ValueError) as error:
             events.append_log.emit("ERROR", f'[erofs] Cannot repack {name}: {error}')
             return 1
         if repaired:
             print(f'[erofs] Restored {repaired} Windows symlink markers in {name}', flush=True)
-        print("[erofs] Repacking %s - %s" % (name, f'{format_},{level}'))
-        extra_ = f'{format_},{level}' if format_ != 'lz4' else format_
-        other_ = ['-E', 'legacy-compress'] if old_kernel else []
-        cmd = ['mkfs.erofs', *other_, f'-z{extra_}', '-T', f'{UTC}', f'--mount-point=/{name}',
-               f'--product-out={work}',
-               f'--fs-config-file={work}/config/{name}_fs_config',
-               f'--file-contexts={work}/config/{name}_file_contexts',
-               f'{work_output}/{name}.img', f'{work}/{name}/']
+
+        fs_config = os.path.join(work, "config", f"{name}_fs_config")
+        file_contexts = os.path.join(work, "config", f"{name}_file_contexts")
+        fs_config = fs_config if os.path.isfile(fs_config) else None
+        file_contexts = file_contexts if os.path.isfile(file_contexts) else None
+        print("[erofs] Repacking %s - %s,%s" % (name, format_, level))
+        cmd = build_mkfs_erofs_command(
+            input_dir,
+            f'{work_output}/{name}.img',
+            algorithm=str(format_),
+            level=int(level),
+            mount_point=f'/{name}',
+            label=name,
+            old_kernel=old_kernel,
+            all_root=not fs_config,
+            fs_config=fs_config,
+            file_contexts=file_contexts,
+            product_out=work,
+            timestamp=UTC,
+        )
         return call(cmd, out=True)
 
     def make_ext4fs(self, name: str, work: str, work_output, sparse: bool = False, size: int = 0, UTC: int = None,

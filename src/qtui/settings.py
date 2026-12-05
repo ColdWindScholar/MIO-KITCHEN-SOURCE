@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QVBoxLayout, QWidget, QScrollArea, QFrame, QFileDialog
 from qfluentwidgets import (
     TitleLabel, SwitchSettingCard, FluentIcon, OptionsSettingCard, ComboBoxSettingCard,
-    PushSettingCard, PrimaryPushSettingCard, ExpandGroupSettingCard, setTheme
+    PushSettingCard, PrimaryPushSettingCard, ExpandGroupSettingCard
 )
 
 from src.core.utils import temp, re_folder, hum_convert
@@ -46,8 +46,8 @@ class SettingsPage(QScrollArea):
         self.theme_card = OptionsSettingCard(
             qconfig.themeMode,
             FluentIcon.BRUSH,
-            self.tr("Theme"),
-            self.tr("Set Theme"),
+            self.tr("Material 3 Theme"),
+            self.tr("Material 3 Expressive · Android 17"),
             texts=[self.tr("Light"), self.tr("Dark"), self.tr("Follow System Settings")]
         )
         self.toolSettings.addGroupWidget(self.theme_card)
@@ -139,10 +139,6 @@ class SettingsPage(QScrollArea):
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setFrameShape(QFrame.NoFrame)
         self.viewport().setStyleSheet("background: transparent")
-        cfg.themeChanged.connect(self.onThemeChanged)
-
-    def onThemeChanged(self, theme):
-        setTheme(theme)
 
     def change_working_folder(self):
         if not (folder := QFileDialog.getExistingDirectory()):

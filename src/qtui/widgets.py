@@ -23,6 +23,14 @@ from qfluentwidgets import (SwitchButton, Slider,
                             CaptionLabel)
 
 from src.core import utils
+from src.core.erofs import (
+    EROF_DEFAULT_LEVELS,
+    EROF_SLIDER_RANGES,
+    SUPPORTED_BLOCK_SIZES,
+    available_erofs_compressors,
+    erofs_level_text,
+    erofs_output_inside_source,
+)
 from src.core.utils import gettype
 
 
@@ -371,8 +379,11 @@ class PackSettingsDialog(MessageBoxBase):
         erofs_form.setColumnStretch(1, 1)
         self.compress_algo_label = BodyLabel(self.tr("Compression Method:"), erofs_card)
         self.compress_algo_combo = ComboBox(erofs_card)
-        self.compress_algo_combo.addItems(["lz4", "lz4hc", "lzma", "deflate", "zstd"])
-        self.compress_algo_combo.setText("lz4hc")
+        compressors = list(available_erofs_compressors())
+        self.compress_algo_combo.addItems(compressors)
+        if "lz4hc" in compressors:
+            self.compress_algo_combo.setCurrentText("lz4hc")
+        self.compress_algo_combo.currentTextChanged.connect(self._on_erofs_algorithm_changed)
         self.support_old_kernel_switch = SwitchButton(parent=erofs_card)
         self.support_old_kernel_switch.setOffText("")
         self.support_old_kernel_switch.setOnText("")
@@ -380,18 +391,15 @@ class PackSettingsDialog(MessageBoxBase):
         erofs_form.addWidget(self.compress_algo_label, 0, 0)
         erofs_form.addWidget(self.compress_algo_combo, 0, 1, 1, 2)
 
-        self.erofs_level_label = BodyLabel(self.tr("EROFS Level: 8"), erofs_card)
+        self.erofs_level_label = BodyLabel(self.tr("Compression Level:"), erofs_card)
         self.erofs_slider = Slider(Qt.Orientation.Horizontal, erofs_card)
-        self.erofs_slider.setRange(0, 20)
-        self.erofs_slider.setValue(8)
-        self.erofs_slider.valueChanged.connect(
-            lambda value: self.erofs_level_label.setText(
-                self.tr("EROFS Level: {}").format(value)))
+        self.erofs_slider.valueChanged.connect(self._refresh_erofs_level_label)
         erofs_form.addWidget(self.erofs_level_label, 1, 0)
         erofs_form.addWidget(self.erofs_slider, 1, 1, 1, 2)
         erofs_form.addWidget(self.support_old_kernel_switch, 2, 0)
         erofs_form.addWidget(self.support_old_kernel_label, 2, 1, 1, 2)
         erofs_layout.addLayout(erofs_form)
+        self._on_erofs_algorithm_changed(self.compress_algo_combo.currentText())
 
         f2fs_card, f2fs_layout = self._create_section(self.tr("F2FS Settings"))
         f2fs_options = QGridLayout()
@@ -496,6 +504,21 @@ class PackSettingsDialog(MessageBoxBase):
         self.src_fs_combo.setVisible(is_checked)
         self.fs_conversion_arrow.setVisible(is_checked)
         self.dest_fs_combo.setVisible(is_checked)
+
+    def _on_erofs_algorithm_changed(self, algorithm: str):
+        low, high = EROF_SLIDER_RANGES.get(algorithm, (0, 22))
+        self.erofs_slider.setRange(low, high)
+        self.erofs_slider.setValue(EROF_DEFAULT_LEVELS.get(algorithm, low))
+        self.erofs_slider.setEnabled(algorithm != "lz4")
+        self._refresh_erofs_level_label()
+
+    def _refresh_erofs_level_label(self, *_args):
+        algorithm = self.compress_algo_combo.currentText()
+        if algorithm == "lz4":
+            self.erofs_level_label.setText(self.tr("Compression Level: default"))
+        else:
+            level = erofs_level_text(algorithm, self.erofs_slider.value())
+            self.erofs_level_label.setText(self.tr("Compression Level: {}").format(level))
 
 
 
