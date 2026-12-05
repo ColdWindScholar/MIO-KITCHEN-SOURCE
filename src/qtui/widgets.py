@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QLabel
 from PySide6.QtWidgets import QListWidgetItem
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QGridLayout, QHBoxLayout,
                                QButtonGroup, QTableWidgetItem, QHeaderView,
-                               QAbstractItemView, QFileDialog)
+                               QAbstractItemView)
 from qfluentwidgets import ListWidget, CheckBox, LineEdit, ComboBox, SubtitleLabel, \
     RadioButton, PushButton, BodyLabel, EditableComboBox, CardWidget, FluentIcon, \
     ToolButton, TableWidget
@@ -498,121 +498,6 @@ class PackSettingsDialog(MessageBoxBase):
         self.dest_fs_combo.setVisible(is_checked)
 
 
-class MakeErofsMessageBox(MessageBoxBase):
-    """Empacota uma pasta escolhida em uma imagem EROFS usando mkfs.erofs."""
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-
-        self.titleLabel = SubtitleLabel(self.tr("Make EROFS"), self)
-        self.yesButton.setText(self.tr("Pack"))
-        self.cancelButton.setText(self.tr("Cancel"))
-
-        # Pasta de entrada e imagem de saida
-        self.input_label = BodyLabel(self.tr("Input Folder:"), self)
-        self.input_edit = LineEdit(self)
-        self.input_edit.setPlaceholderText(self.tr("Choose a folder to pack"))
-        self.input_edit.setClearButtonEnabled(True)
-        self.input_browse_btn = PushButton(self.tr("Browse"), self)
-        self.input_browse_btn.setFixedWidth(90)
-        self.input_browse_btn.clicked.connect(self.browse_input)
-
-        self.output_label = BodyLabel(self.tr("Output Image:"), self)
-        self.output_edit = LineEdit(self)
-        self.output_edit.setPlaceholderText(self.tr("Output .img path"))
-        self.output_edit.setClearButtonEnabled(True)
-        self.output_browse_btn = PushButton(self.tr("Browse"), self)
-        self.output_browse_btn.setFixedWidth(90)
-        self.output_browse_btn.clicked.connect(self.browse_output)
-
-        # Configuracoes EROFS
-        self.compress_algo_label = BodyLabel(self.tr("Compression Method:"), self)
-        self.compress_algo_combo = ComboBox(self)
-        self.compress_algo_combo.addItems(["lz4", "lz4hc", "lzma", "deflate", "zstd"])
-        self.compress_algo_combo.setCurrentText("lz4hc")
-
-        self.erofs_level_label = BodyLabel(self.tr("EROFS Level: 8"), self)
-        self.erofs_slider = Slider(Qt.Orientation.Horizontal, self)
-        self.erofs_slider.setRange(0, 20)
-        self.erofs_slider.setValue(8)
-        self.erofs_slider.valueChanged.connect(
-            lambda value: self.erofs_level_label.setText(
-                self.tr("EROFS Level: {}").format(value)))
-
-        self.support_old_kernel_switch = SwitchButton(parent=self)
-        self.support_old_kernel_switch.setOffText("")
-        self.support_old_kernel_switch.setOnText("")
-        self.support_old_kernel_label = BodyLabel(self.tr("Support old kernel"), self)
-
-        self.errorLabel = CaptionLabel(self.tr("Invalid input"), self)
-        self.errorLabel.setTextColor("#cf1010", QColor(255, 28, 32))
-        self.errorLabel.hide()
-
-        form = QGridLayout()
-        form.setHorizontalSpacing(10)
-        form.setVerticalSpacing(10)
-        form.setColumnStretch(1, 1)
-        form.addWidget(self.input_label, 0, 0)
-        form.addWidget(self.input_edit, 0, 1)
-        form.addWidget(self.input_browse_btn, 0, 2)
-        form.addWidget(self.output_label, 1, 0)
-        form.addWidget(self.output_edit, 1, 1)
-        form.addWidget(self.output_browse_btn, 1, 2)
-        form.addWidget(self.compress_algo_label, 2, 0)
-        form.addWidget(self.compress_algo_combo, 2, 1, 1, 2)
-        form.addWidget(self.erofs_level_label, 3, 0)
-        form.addWidget(self.erofs_slider, 3, 1, 1, 2)
-        form.addWidget(self.support_old_kernel_switch, 4, 0)
-        form.addWidget(self.support_old_kernel_label, 4, 1, 1, 2)
-
-        self.viewLayout.addWidget(self.titleLabel)
-        self.viewLayout.addLayout(form)
-        self.viewLayout.addWidget(self.errorLabel)
-        self.widget.setMinimumWidth(540)
-
-    def browse_input(self):
-        folder = QFileDialog.getExistingDirectory(self, self.tr("Select Input Folder"), "")
-        if folder:
-            self.input_edit.setText(folder)
-            if not self.output_edit.text():
-                name = os.path.basename(os.path.normpath(folder)) or "image"
-                self.output_edit.setText(os.path.join(folder, f"{name}.img"))
-
-    def browse_output(self):
-        start_dir = self.input_edit.text().strip()
-        name = os.path.basename(os.path.normpath(start_dir)) if start_dir else "image"
-        default_path = os.path.join(start_dir, f"{name or 'image'}.img") if start_dir else f"{name}.img"
-        path, _ = QFileDialog.getSaveFileName(
-            self, self.tr("Select Output Image"), default_path, "IMG (*.img);;All Files (*)")
-        if path:
-            self.output_edit.setText(path)
-
-    def _show_error(self, message: str):
-        self.errorLabel.setText(message)
-        self.errorLabel.show()
-
-    def validate(self) -> bool:
-        input_dir = self.input_edit.text().strip()
-        output_path = self.output_edit.text().strip()
-        if not input_dir or not os.path.isdir(input_dir):
-            self._show_error(self.tr("Input folder is invalid."))
-            return False
-        if not output_path:
-            self._show_error(self.tr("Output image path is required."))
-            return False
-        output_dir = os.path.dirname(os.path.abspath(output_path))
-        if not os.path.isdir(output_dir):
-            self._show_error(self.tr("Output folder does not exist."))
-            return False
-        self.errorLabel.hide()
-        return True
-
-    def get_result(self):
-        return (self.input_edit.text().strip(),
-                self.output_edit.text().strip(),
-                self.compress_algo_combo.currentText(),
-                self.erofs_slider.value(),
-                self.support_old_kernel_switch.isChecked())
 
 
 class ClickableLabel(QLabel):
@@ -946,11 +831,12 @@ class PackSuperMessageBox(MessageBoxBase):
         parts_info = f"{self.work}/config/parts_info"
         if os.path.exists(parts_info):
             try:
-                data = utils.JsonEdit(parts_info).read().get('super_info')
+                data: dict = utils.JsonEdit(parts_info).read().get('super_info')
+                if data is None:
+                    raise AttributeError("super_info is not dict")
             except Exception:
                 logging.exception('PackSupper:read_parts_info')
-                data = None
-            if isinstance(data, dict):
+            else:
                 # get block device name
                 for i in data.get('block_devices', []):
                     self._block_device_name = i.get('name', 'super')

@@ -43,7 +43,7 @@ from shutil import rmtree
 from src.core.cpio import extract as cpio_extract
 from src.core.rsceutil import unpack as rsceutil_unpack
 
-from PySide6.QtCore import Qt, Signal, QObject, QPoint, QThread
+from PySide6.QtCore import Qt, Signal, QObject, QPoint, QThread, QEvent
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout, QWidget, QTableWidgetItem, QLabel, \
     QHeaderView, QFrame, QAbstractItemView
 from qfluentwidgets import CheckBox, ComboBox, RadioButton, PushButton, ScrollArea, \
@@ -622,6 +622,7 @@ class ProjectsPage(QFrame):
         self.scroll_layout.addStretch(1)
         self.setAcceptDrops(True)
         self.initDropOverlay()
+        self._installDropTargets(self)
         self.setStyleSheet("background: transparent")
         # set events
         events.refresh_projects.connect(self.refresh_projects)
@@ -632,11 +633,13 @@ class ProjectsPage(QFrame):
         """Creates a hidden, full-window overlay that alerts 'Drop Here' on drag move."""
         self.drop_overlay = QLabel(self.tr("Drop Here"), self)
         self.drop_overlay.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.drop_overlay.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.drop_overlay.setGeometry(self.rect())
 
         # Modern semi-transparent dark tint design with a high-contrast accent border
         self.drop_overlay.setStyleSheet("""
             QLabel {
-                background-color: rgba(28, 28, 28, 0.85);
+                background-color: rgba(28, 28, 28, 217);
                 color: #0078d4;
                 font-size: 24px;
                 font-weight: bold;
@@ -645,6 +648,30 @@ class ProjectsPage(QFrame):
             }
         """)
         self.drop_overlay.hide()
+
+    def _installDropTargets(self, widget):
+        """Route file drops from child widgets through the page's drop handlers."""
+        widget.setAcceptDrops(True)
+        widget.installEventFilter(self)
+        for child in widget.findChildren(QWidget):
+            child.setAcceptDrops(True)
+            child.installEventFilter(self)
+
+    def eventFilter(self, watched, event):
+        event_type = event.type()
+        if event_type == QEvent.Type.DragEnter:
+            self.dragEnterEvent(event)
+            return event.isAccepted()
+        if event_type == QEvent.Type.DragMove:
+            self.dragMoveEvent(event)
+            return event.isAccepted()
+        if event_type == QEvent.Type.DragLeave:
+            self.dragLeaveEvent(event)
+            return event.isAccepted()
+        if event_type == QEvent.Type.Drop:
+            self.dropEvent(event)
+            return event.isAccepted()
+        return super().eventFilter(watched, event)
 
     def resizeEvent(self, event):
         """Ensures the drop overlay always scales to cover the exact canvas area."""
@@ -655,9 +682,15 @@ class ProjectsPage(QFrame):
         """Triggers immediately when a file boundary crosses over the window application edge."""
         # Validate that the object being dragged actually contains external file paths
         if event.mimeData().hasUrls():
-            event.acceptProposedAction()  # Acknowledge copy/move acceptance
-            self.drop_overlay.show()  # Flash the visual 'Drop Here' target overlay
-            self.drop_overlay.raise_()  # Bring to front layer
+            event.acceptProposedAction()
+            self.drop_overlay.show()
+            self.drop_overlay.raise_()
+        else:
+            event.ignore()
+
+    def dragMoveEvent(self, event):
+        if event.mimeData().hasUrls():
+            event.acceptProposedAction()
         else:
             event.ignore()
 
