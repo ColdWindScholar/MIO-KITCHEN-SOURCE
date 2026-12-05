@@ -19,9 +19,9 @@ import subprocess
 import sys
 import threading
 
-from PySide6.QtCore import Qt, QSize, QTranslator, QObject
+from PySide6.QtCore import QEvent, Qt, QSize, QTranslator, QObject
 from PySide6.QtGui import QIcon, QGuiApplication
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QWidget
 from qfluentwidgets import (NavigationItemPosition, SplashScreen, FluentIcon as FIF, FluentWindow)
 
 from src.core.utils import prog_path, tool_self
@@ -101,6 +101,64 @@ class MainWindow(FluentWindow):
                 verify.verify(cfg.activeCode.value)
             if not verify.state:
                 Active(verify, self).gui()
+
+    def eventFilter(self, watched, event):
+        if (
+            not sys.platform.startswith("linux")
+            or event.type() not in (QEvent.Type.MouseMove, QEvent.Type.MouseButtonPress)
+        ):
+            return super().eventFilter(watched, event)
+
+        if (
+            not self._isResizeEnabled
+            or not isinstance(watched, QWidget)
+            or watched.window() is not self
+        ):
+            return False
+
+        # Wayland does not expose a reliable global window position; use widget-local
+        # coordinates so resize hit testing works consistently across platforms.
+        pos = watched.mapTo(self, event.position().toPoint())
+        edges = Qt.Edge(0)
+        border = self.BORDER_WIDTH
+        if pos.x() < border:
+            edges |= Qt.Edge.LeftEdge
+        if pos.x() >= self.width() - border:
+            edges |= Qt.Edge.RightEdge
+        if pos.y() < border:
+            edges |= Qt.Edge.TopEdge
+        if pos.y() >= self.height() - border:
+            edges |= Qt.Edge.BottomEdge
+
+        if event.type() == QEvent.Type.MouseMove:
+            if self.windowState() != Qt.WindowState.WindowNoState:
+                self.setCursor(Qt.CursorShape.ArrowCursor)
+            elif edges in (
+                Qt.Edge.LeftEdge | Qt.Edge.TopEdge,
+                Qt.Edge.RightEdge | Qt.Edge.BottomEdge,
+            ):
+                self.setCursor(Qt.CursorShape.SizeFDiagCursor)
+            elif edges in (
+                Qt.Edge.RightEdge | Qt.Edge.TopEdge,
+                Qt.Edge.LeftEdge | Qt.Edge.BottomEdge,
+            ):
+                self.setCursor(Qt.CursorShape.SizeBDiagCursor)
+            elif edges & (Qt.Edge.TopEdge | Qt.Edge.BottomEdge):
+                self.setCursor(Qt.CursorShape.SizeVerCursor)
+            elif edges & (Qt.Edge.LeftEdge | Qt.Edge.RightEdge):
+                self.setCursor(Qt.CursorShape.SizeHorCursor)
+            else:
+                self.setCursor(Qt.CursorShape.ArrowCursor)
+        elif (
+            edges
+            and event.button() == Qt.MouseButton.LeftButton
+            and self.windowState() == Qt.WindowState.WindowNoState
+        ):
+            handle = self.windowHandle()
+            if handle and handle.startSystemResize(edges):
+                return True
+
+        return False
 
     def load_language(self):
         app = QApplication.instance()
