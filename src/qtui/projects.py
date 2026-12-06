@@ -62,7 +62,7 @@ from src.core.pygpt.gpt_reader import GPTReader
 from src.qtui.material_theme import material_palette
 from src.qtui.settings import cfg
 from src.qtui.widgets import NewProjectDialog, PackSettingsDialog, ConvertImageMessageBox, \
-    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker
+    PackSuperMessageBox, RepackZipMessageBox, GenericTaskWorker, MkfsErofsMessageBox
 from src.core.romfs_parse import RomfsParse
 from src.core.splash_editor.src.logo_gen_decoder import process_splashimg
 from src.core.utils import gettype, call
@@ -1505,6 +1505,93 @@ class ProjectsPage(QFrame):
             self.format_task = GenericTaskWorker(self.conversion, src, dst, files)
             self.start_job(self.format_task)
 
+    def mkfs_erofs(self):
+        dialog = MkfsErofsMessageBox(self)
+        if dialog.exec_():
+            options = dialog.get_result()
+            self.mkfs_erofs_task = GenericTaskWorker(self.mkfs_erofs_exec, **options)
+            self.start_job(self.mkfs_erofs_task)
+
+    def mkfs_erofs_exec(self, input_dir: str, output_path: str, algorithm: str,
+                        level: int, mount_point: str = "", label: str = "",
+                        old_kernel: bool = False, all_root: bool = True,
+                        compact_inodes: bool = False, fs_config: str = "",
+                        file_contexts: str = "", block_size: int = 4096,
+                        fs_uuid: str = "", UTC: int | None = None) -> int:
+        if not UTC:
+            UTC = int(time.time())
+        if not os.path.isdir(input_dir):
+            self.show_info_bar(self.tr("Error"), self.tr("Input folder is invalid."), 1, 3000)
+            return 1
+        if erofs_output_inside_source(input_dir, output_path):
+            self.show_info_bar(
+                self.tr("Error"),
+                self.tr("The output image cannot be inside the input folder."),
+                1,
+                4000,
+            )
+            return 1
+        for optional_file in (fs_config, file_contexts):
+            if optional_file and not os.path.isfile(optional_file):
+                self.show_info_bar(
+                    self.tr("Error"),
+                    self.tr("Android metadata file not found: {}").format(optional_file),
+                    1,
+                    4000,
+                )
+                return 1
+
+        try:
+            repaired = repair_erofs_symlinks(input_dir)
+        except (OSError, ValueError) as error:
+            events.append_log.emit("ERROR", f'[erofs] Cannot pack {input_dir}: {error}')
+            return 1
+        if repaired:
+            print(f'[erofs] Restored {repaired} Windows symlink markers in {input_dir}', flush=True)
+
+        # Remove stale output first so a failed run cannot be reported as a
+        # success just because an older image is still present.
+        if os.path.exists(output_path):
+            try:
+                os.remove(output_path)
+            except OSError as error:
+                self.show_info_bar(
+                    self.tr("Error"),
+                    self.tr("Cannot overwrite the output image: {}").format(error),
+                    1,
+                    4000,
+                )
+                return 1
+
+        try:
+            cmd = build_mkfs_erofs_command(
+                input_dir,
+                output_path,
+                algorithm=algorithm,
+                level=level,
+                mount_point=mount_point or None,
+                label=label or None,
+                old_kernel=old_kernel,
+                all_root=all_root and not fs_config,
+                compact_inodes=compact_inodes,
+                fs_config=fs_config or None,
+                file_contexts=file_contexts or None,
+                timestamp=UTC,
+                block_size=block_size,
+                fs_uuid=fs_uuid or None,
+            )
+        except (ValueError, OSError) as error:
+            self.show_info_bar(self.tr("Error"), str(error), 1, 4000)
+            return 1
+
+        if call(cmd, out=True) == 0 and os.access(output_path, os.F_OK):
+            self.show_info_bar(self.tr("Success"),
+                               self.tr("Pack Done！Output：%s") % output_path, 3, 3000)
+        else:
+            self.show_info_bar(self.tr("Error"), self.tr("Failed to pack EROFS!"), 1, 3000)
+        return 1
+
+
     def pack_super(self):
         if not project_manger.exist(cfg.currentProjectName.value):
             self.show_info_bar(self.tr("Warning"), self.tr("project's not exist"), 2)
@@ -1642,9 +1729,13 @@ class ProjectsPage(QFrame):
         self.format_conv_btn = PushButton(self.tr("Format convertion"), container, FIF.EMBED)
         self.format_conv_btn.clicked.connect(self.convert_image)
 
+        self.mkfs_erofs_btn = PushButton(self.tr("MKFS_EROFS"), container, FIF.ZIP_FOLDER)
+        self.mkfs_erofs_btn.setToolTip(
+            self.tr("Pack a folder into an Android-compatible EROFS image with mkfs.erofs"))
+        self.mkfs_erofs_btn.clicked.connect(self.mkfs_erofs)
 
-        for btn in [self.super_btn, self.format_conv_btn]:
-            btn.setMinimumWidth(105)
+        for btn in [self.super_btn, self.format_conv_btn, self.mkfs_erofs_btn]:
+            btn.setMinimumWidth(115)
             tools_layout.addWidget(btn)
 
         tools_layout.addStretch(1)

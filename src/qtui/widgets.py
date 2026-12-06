@@ -521,6 +521,276 @@ class PackSettingsDialog(MessageBoxBase):
             self.erofs_level_label.setText(self.tr("Compression Level: {}").format(level))
 
 
+class MkfsErofsMessageBox(MessageBoxBase):
+    """Pack a folder into an Android-compatible EROFS image with mkfs.erofs."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+
+        self.titleLabel = SubtitleLabel(self.tr("MKFS_EROFS"), self)
+        self.yesButton.setText(self.tr("Pack EROFS"))
+        self.cancelButton.setText(self.tr("Cancel"))
+
+        self.hint_label = CaptionLabel(
+            self.tr("Uses mkfs.erofs with Android-friendly compression, "
+                    "ownership and timestamp options."), self)
+        self.hint_label.setWordWrap(True)
+
+        # Source / destination
+        self.input_label = BodyLabel(self.tr("Input Folder:"), self)
+        self.input_edit = LineEdit(self)
+        self.input_edit.setPlaceholderText(self.tr("Choose a folder to pack"))
+        self.input_edit.setClearButtonEnabled(True)
+        self.input_browse_btn = PushButton(self.tr("Browse"), self)
+        self.input_browse_btn.setFixedWidth(96)
+        self.input_browse_btn.clicked.connect(self.browse_input)
+
+        self.output_label = BodyLabel(self.tr("Output Image:"), self)
+        self.output_edit = LineEdit(self)
+        self.output_edit.setPlaceholderText(self.tr("Output .img path"))
+        self.output_edit.setClearButtonEnabled(True)
+        self.output_browse_btn = PushButton(self.tr("Browse"), self)
+        self.output_browse_btn.setFixedWidth(96)
+        self.output_browse_btn.clicked.connect(self.browse_output)
+
+        # Image identity
+        self.mount_label = BodyLabel(self.tr("Mount point:"), self)
+        self.mount_edit = LineEdit(self)
+        self.mount_edit.setPlaceholderText("/system")
+        self.mount_edit.setClearButtonEnabled(True)
+
+        self.volume_label = BodyLabel(self.tr("Volume label:"), self)
+        self.volume_edit = LineEdit(self)
+        self.volume_edit.setPlaceholderText(self.tr("Auto"))
+        self.volume_edit.setMaxLength(15)
+        self.volume_edit.setClearButtonEnabled(True)
+
+        self.uuid_label = BodyLabel(self.tr("Filesystem UUID:"), self)
+        self.uuid_edit = LineEdit(self)
+        self.uuid_edit.setPlaceholderText(self.tr("Optional (random/clear/UUID)"))
+        self.uuid_edit.setClearButtonEnabled(True)
+
+        # Compression
+        self.compress_algo_label = BodyLabel(self.tr("Compression Method:"), self)
+        self.compress_algo_combo = ComboBox(self)
+        compressors = list(available_erofs_compressors())
+        self.compress_algo_combo.addItems(compressors)
+        if "lz4hc" in compressors:
+            self.compress_algo_combo.setCurrentText("lz4hc")
+        self.compress_algo_combo.currentTextChanged.connect(self._on_algorithm_changed)
+
+        self.erofs_level_label = BodyLabel(self.tr("Compression Level:"), self)
+        self.erofs_slider = Slider(Qt.Orientation.Horizontal, self)
+        self.erofs_slider.valueChanged.connect(self._refresh_level_label)
+
+        self.block_label = BodyLabel(self.tr("Block size:"), self)
+        self.block_combo = ComboBox(self)
+        self.block_combo.addItems([str(size) for size in SUPPORTED_BLOCK_SIZES])
+        self.block_combo.setCurrentText("4096")
+
+        # Android metadata / compatibility switches
+        self.support_old_kernel_switch = SwitchButton(parent=self)
+        self.support_old_kernel_switch.setOffText("")
+        self.support_old_kernel_switch.setOnText("")
+        self.support_old_kernel_label = BodyLabel(self.tr("Legacy kernel compatibility"), self)
+
+        self.all_root_switch = SwitchButton(parent=self)
+        self.all_root_switch.setOffText("")
+        self.all_root_switch.setOnText("")
+        self.all_root_switch.setChecked(True)
+        self.all_root_label = BodyLabel(self.tr("Own all files as root"), self)
+
+        self.compact_inodes_switch = SwitchButton(parent=self)
+        self.compact_inodes_switch.setOffText("")
+        self.compact_inodes_switch.setOnText("")
+        self.compact_inodes_label = BodyLabel(self.tr("Compact inodes (advanced)"), self)
+
+        self.fs_config_label = BodyLabel(self.tr("FS config:"), self)
+        self.fs_config_edit = LineEdit(self)
+        self.fs_config_edit.setPlaceholderText(self.tr("Optional fs_config file"))
+        self.fs_config_edit.setClearButtonEnabled(True)
+        self.fs_config_browse_btn = PushButton(self.tr("Browse"), self)
+        self.fs_config_browse_btn.setFixedWidth(96)
+        self.fs_config_browse_btn.clicked.connect(self.browse_fs_config)
+
+        self.file_contexts_label = BodyLabel(self.tr("File contexts:"), self)
+        self.file_contexts_edit = LineEdit(self)
+        self.file_contexts_edit.setPlaceholderText(self.tr("Optional SELinux file_contexts"))
+        self.file_contexts_edit.setClearButtonEnabled(True)
+        self.file_contexts_browse_btn = PushButton(self.tr("Browse"), self)
+        self.file_contexts_browse_btn.setFixedWidth(96)
+        self.file_contexts_browse_btn.clicked.connect(self.browse_file_contexts)
+
+        self.errorLabel = CaptionLabel(self.tr("Invalid input"), self)
+        self.errorLabel.setTextColor("#cf1010", QColor(255, 28, 32))
+        self.errorLabel.hide()
+
+        form = QGridLayout()
+        form.setHorizontalSpacing(10)
+        form.setVerticalSpacing(10)
+        form.setColumnStretch(1, 1)
+        form.setColumnStretch(4, 1)
+        form.addWidget(self.input_label, 0, 0)
+        form.addWidget(self.input_edit, 0, 1, 1, 4)
+        form.addWidget(self.input_browse_btn, 0, 5)
+        form.addWidget(self.output_label, 1, 0)
+        form.addWidget(self.output_edit, 1, 1, 1, 4)
+        form.addWidget(self.output_browse_btn, 1, 5)
+        form.addWidget(self.mount_label, 2, 0)
+        form.addWidget(self.mount_edit, 2, 1, 1, 1)
+        form.addWidget(self.volume_label, 2, 3)
+        form.addWidget(self.volume_edit, 2, 4, 1, 2)
+        form.addWidget(self.compress_algo_label, 3, 0)
+        form.addWidget(self.compress_algo_combo, 3, 1, 1, 1)
+        form.addWidget(self.block_label, 3, 3)
+        form.addWidget(self.block_combo, 3, 4, 1, 2)
+        form.addWidget(self.erofs_level_label, 4, 0)
+        form.addWidget(self.erofs_slider, 4, 1, 1, 5)
+        form.addWidget(self.uuid_label, 5, 0)
+        form.addWidget(self.uuid_edit, 5, 1, 1, 5)
+        form.addWidget(self.fs_config_label, 6, 0)
+        form.addWidget(self.fs_config_edit, 6, 1, 1, 4)
+        form.addWidget(self.fs_config_browse_btn, 6, 5)
+        form.addWidget(self.file_contexts_label, 7, 0)
+        form.addWidget(self.file_contexts_edit, 7, 1, 1, 4)
+        form.addWidget(self.file_contexts_browse_btn, 7, 5)
+
+        switches = QHBoxLayout()
+        switches.setSpacing(8)
+        switches.addWidget(self.support_old_kernel_switch)
+        switches.addWidget(self.support_old_kernel_label)
+        switches.addSpacing(18)
+        switches.addWidget(self.all_root_switch)
+        switches.addWidget(self.all_root_label)
+        switches.addSpacing(18)
+        switches.addWidget(self.compact_inodes_switch)
+        switches.addWidget(self.compact_inodes_label)
+        switches.addStretch(1)
+        form.addLayout(switches, 8, 0, 1, 6)
+
+        self.viewLayout.addWidget(self.titleLabel)
+        self.viewLayout.addWidget(self.hint_label)
+        self.viewLayout.addLayout(form)
+        self.viewLayout.addWidget(self.errorLabel)
+        self.widget.setMinimumWidth(720)
+
+        self._on_algorithm_changed(self.compress_algo_combo.currentText())
+
+    def _on_algorithm_changed(self, algorithm: str):
+        low, high = EROF_SLIDER_RANGES.get(algorithm, (0, 22))
+        self.erofs_slider.setRange(low, high)
+        self.erofs_slider.setValue(EROF_DEFAULT_LEVELS.get(algorithm, low))
+        self.erofs_slider.setEnabled(algorithm != "lz4")
+        self._refresh_level_label()
+
+    def _refresh_level_label(self, *_args):
+        algorithm = self.compress_algo_combo.currentText()
+        if algorithm == "lz4":
+            self.erofs_level_label.setText(self.tr("Compression Level: default"))
+        else:
+            level = erofs_level_text(algorithm, self.erofs_slider.value())
+            self.erofs_level_label.setText(
+                self.tr("Compression Level: {}").format(level))
+
+    def _fill_android_metadata(self, folder: str):
+        name = os.path.basename(os.path.normpath(folder))
+        parent = os.path.dirname(os.path.normpath(folder))
+        config_dir = os.path.join(parent, "config")
+        fs_config = os.path.join(config_dir, f"{name}_fs_config")
+        file_contexts = os.path.join(config_dir, f"{name}_file_contexts")
+        if os.path.isfile(fs_config):
+            self.fs_config_edit.setText(fs_config)
+            self.all_root_switch.setChecked(False)
+        if os.path.isfile(file_contexts):
+            self.file_contexts_edit.setText(file_contexts)
+
+    def browse_input(self):
+        folder = QFileDialog.getExistingDirectory(self, self.tr("Select Input Folder"), "")
+        if not folder:
+            return
+        self.input_edit.setText(folder)
+        name = os.path.basename(os.path.normpath(folder)) or "image"
+        if not self.output_edit.text():
+            # Keep the image next to the source tree, never inside it, so it
+            # cannot be packed into itself.
+            parent = os.path.dirname(os.path.normpath(folder)) or "."
+            self.output_edit.setText(os.path.join(parent, f"{name}.img"))
+        if not self.mount_edit.text():
+            self.mount_edit.setText(f"/{name}")
+        if not self.volume_edit.text():
+            self.volume_edit.setText(name[:15])
+        self._fill_android_metadata(folder)
+
+    def browse_output(self):
+        start_dir = self.input_edit.text().strip()
+        name = os.path.basename(os.path.normpath(start_dir)) if start_dir else "image"
+        parent = os.path.dirname(os.path.normpath(start_dir)) if start_dir else ""
+        default_path = os.path.join(parent, f"{name or 'image'}.img") if parent else f"{name}.img"
+        path, _ = QFileDialog.getSaveFileName(
+            self, self.tr("Select Output Image"), default_path, "IMG (*.img);;All Files (*)")
+        if path:
+            self.output_edit.setText(path)
+
+    def browse_fs_config(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.tr("Select fs_config"), "", "All Files (*)")
+        if path:
+            self.fs_config_edit.setText(path)
+            self.all_root_switch.setChecked(False)
+
+    def browse_file_contexts(self):
+        path, _ = QFileDialog.getOpenFileName(
+            self, self.tr("Select file_contexts"), "", "All Files (*)")
+        if path:
+            self.file_contexts_edit.setText(path)
+
+    def _show_error(self, message: str):
+        self.errorLabel.setText(message)
+        self.errorLabel.show()
+
+    def validate(self) -> bool:
+        input_dir = self.input_edit.text().strip()
+        output_path = self.output_edit.text().strip()
+        if not input_dir or not os.path.isdir(input_dir):
+            self._show_error(self.tr("Input folder is invalid."))
+            return False
+        if not output_path:
+            self._show_error(self.tr("Output image path is required."))
+            return False
+        if erofs_output_inside_source(input_dir, output_path):
+            self._show_error(self.tr("The output image cannot be inside the input folder."))
+            return False
+        output_dir = os.path.dirname(os.path.abspath(output_path))
+        if not os.path.isdir(output_dir):
+            self._show_error(self.tr("Output folder does not exist."))
+            return False
+        for label, path in (
+                (self.tr("FS config"), self.fs_config_edit.text().strip()),
+                (self.tr("File contexts"), self.file_contexts_edit.text().strip())):
+            if path and not os.path.isfile(path):
+                self._show_error(self.tr("{} file does not exist: {}").format(label, path))
+                return False
+        self.errorLabel.hide()
+        return True
+
+    def get_result(self):
+        return {
+            "input_dir": self.input_edit.text().strip(),
+            "output_path": self.output_edit.text().strip(),
+            "algorithm": self.compress_algo_combo.currentText(),
+            "level": self.erofs_slider.value(),
+            "mount_point": self.mount_edit.text().strip(),
+            "label": self.volume_edit.text().strip(),
+            "fs_uuid": self.uuid_edit.text().strip(),
+            "old_kernel": self.support_old_kernel_switch.isChecked(),
+            "all_root": self.all_root_switch.isChecked(),
+            "compact_inodes": self.compact_inodes_switch.isChecked(),
+            "fs_config": self.fs_config_edit.text().strip(),
+            "file_contexts": self.file_contexts_edit.text().strip(),
+            "block_size": int(self.block_combo.currentText()),
+            "UTC": int(time.time()),
+        }
+
 
 
 class ClickableLabel(QLabel):
