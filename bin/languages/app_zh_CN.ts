@@ -4,57 +4,67 @@
 <context>
     <name>AboutPage</name>
     <message>
-        <location filename="../../src/qtui/about.py" line="214"/>
+        <location filename="../../src/qtui/about.py" line="442"/>
+        <source>Update check failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="475"/>
         <source>- Focus on Android ROM modification -</source>
         <translation>- 专注于Android ROM修改 -</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="234"/>
+        <location filename="../../src/qtui/about.py" line="495"/>
         <source>System Info</source>
         <translation>系统信息</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="239"/>
+        <location filename="../../src/qtui/about.py" line="500"/>
         <source>Tool Version</source>
         <translation>工具版本</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="240"/>
+        <location filename="../../src/qtui/about.py" line="501"/>
         <source>Python Version</source>
         <translation>Python版本</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="241"/>
+        <location filename="../../src/qtui/about.py" line="502"/>
         <source>Operating system</source>
         <translation>操作系统</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="242"/>
+        <location filename="../../src/qtui/about.py" line="503"/>
         <source>Architecture</source>
         <translation>架构</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="272"/>
+        <location filename="../../src/qtui/about.py" line="533"/>
         <source>Dependencies</source>
         <translation>依赖</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="306"/>
+        <location filename="../../src/qtui/about.py" line="567"/>
         <source>Chinese-Simplified By ColdWindScholar</source>
         <translation>简体中文由寒风居士翻译</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="309"/>
+        <location filename="../../src/qtui/about.py" line="570"/>
         <source>Open Source / Free / faster</source>
         <translation>开源 / 自由 / 极速</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="314"/>
+        <location filename="../../src/qtui/about.py" line="575"/>
         <source>GitHub: MIO-KITCHEN-SOURCE</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/about.py" line="317"/>
+        <location filename="../../src/qtui/about.py" line="578"/>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="581"/>
         <source>© 2026 ColdWindScholar All Rights Reserved.</source>
         <translation>© 2026 ColdWindScholar 保留所有权利。</translation>
     </message>
@@ -427,7 +437,7 @@
 <context>
     <name>AppCardRich</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1029"/>
+        <location filename="../../src/qtui/plugins.py" line="1098"/>
         <source>Run</source>
         <translation>运行</translation>
     </message>
@@ -435,100 +445,100 @@
 <context>
     <name>BuiltInPlugins</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1264"/>
+        <location filename="../../src/qtui/plugins.py" line="1333"/>
         <source>Download ROM</source>
         <translation>下载ROM</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1265"/>
+        <location filename="../../src/qtui/plugins.py" line="1334"/>
         <source>Get File Info</source>
         <translation>获取文件信息</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1267"/>
+        <location filename="../../src/qtui/plugins.py" line="1336"/>
         <source>Byte Calculator</source>
         <translation>字节计算器</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1269"/>
+        <location filename="../../src/qtui/plugins.py" line="1338"/>
         <source>Allow Selinux Audit</source>
         <translation>允许Selinux审计</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1270"/>
+        <location filename="../../src/qtui/plugins.py" line="1339"/>
         <source>Disable avb in fstab</source>
         <translation>禁用FSTAB内的AVB</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1271"/>
+        <location filename="../../src/qtui/plugins.py" line="1340"/>
         <source>Disable Encryption</source>
         <translation>禁用DATA加密</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1272"/>
+        <location filename="../../src/qtui/plugins.py" line="1341"/>
         <source>Trim Raw Image</source>
         <translation>裁剪Raw镜像</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1273"/>
-        <location filename="../../src/qtui/plugins.py" line="1363"/>
-        <location filename="../../src/qtui/plugins.py" line="1365"/>
+        <location filename="../../src/qtui/plugins.py" line="1342"/>
+        <location filename="../../src/qtui/plugins.py" line="1432"/>
+        <location filename="../../src/qtui/plugins.py" line="1434"/>
         <source>Magisk Patch</source>
         <translation>面具修补</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1274"/>
+        <location filename="../../src/qtui/plugins.py" line="1343"/>
         <source>Merge Qualcomm Image</source>
         <translation>合并高通镜像</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1275"/>
+        <location filename="../../src/qtui/plugins.py" line="1344"/>
         <source>Merge Super</source>
         <translation>合并Super</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1276"/>
+        <location filename="../../src/qtui/plugins.py" line="1345"/>
         <source>Decrypt xtc xml</source>
         <translation>解密小天才XML</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1277"/>
+        <location filename="../../src/qtui/plugins.py" line="1346"/>
         <source>Mtk Port Tool</source>
         <translation>MTK移植工具</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1288"/>
+        <location filename="../../src/qtui/plugins.py" line="1357"/>
         <source>{plugin_id} is not callable!</source>
         <translation>{plugin_id}无法调用。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1298"/>
+        <location filename="../../src/qtui/plugins.py" line="1367"/>
         <source>Download complete</source>
         <translation>下载完成</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1299"/>
+        <location filename="../../src/qtui/plugins.py" line="1368"/>
         <source>ROM saved to {}</source>
         <translation>ROM保存到{}。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1365"/>
+        <location filename="../../src/qtui/plugins.py" line="1434"/>
         <source>Magisk patching process did not produce an output file.</source>
         <translation>Magisk补丁处理过程未生成输出文件。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1287"/>
-        <location filename="../../src/qtui/plugins.py" line="1388"/>
+        <location filename="../../src/qtui/plugins.py" line="1356"/>
+        <location filename="../../src/qtui/plugins.py" line="1457"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1401"/>
+        <location filename="../../src/qtui/plugins.py" line="1470"/>
         <source>Disabled encryption</source>
         <translation>已禁用加密</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1501"/>
+        <location filename="../../src/qtui/plugins.py" line="1570"/>
         <source>Success</source>
         <translation>成功</translation>
     </message>
@@ -536,24 +546,78 @@
 <context>
     <name>ConnectPage</name>
     <message>
-        <location filename="../../src/qtui/connect.py" line="194"/>
+        <location filename="../../src/qtui/connect.py" line="234"/>
         <source>Connect ImageStudio</source>
         <translation>连接 ImageStudio</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/connect.py" line="199"/>
+        <location filename="../../src/qtui/connect.py" line="239"/>
         <source>Scan via ImageStudio to manage your projects and images on your Android phone.</source>
         <translation>通过ImageStudio扫描，在Android手机上管理您的项目和映像。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/connect.py" line="231"/>
+        <location filename="../../src/qtui/connect.py" line="268"/>
         <source>Disconnect</source>
         <translation>断开连接</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/connect.py" line="315"/>
+        <location filename="../../src/qtui/connect.py" line="291"/>
+        <location filename="../../src/qtui/connect.py" line="334"/>
+        <location filename="../../src/qtui/connect.py" line="363"/>
+        <location filename="../../src/qtui/connect.py" line="378"/>
+        <source>Server: stopped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="292"/>
+        <location filename="../../src/qtui/connect.py" line="335"/>
+        <location filename="../../src/qtui/connect.py" line="364"/>
+        <location filename="../../src/qtui/connect.py" line="379"/>
+        <source>Start Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="294"/>
+        <source>Restart Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="303"/>
+        <location filename="../../src/qtui/connect.py" line="402"/>
+        <location filename="../../src/qtui/connect.py" line="417"/>
+        <source>MCP Server: stopped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="304"/>
+        <location filename="../../src/qtui/connect.py" line="403"/>
+        <location filename="../../src/qtui/connect.py" line="418"/>
+        <source>Start MCP Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="349"/>
+        <source>Server: Running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="350"/>
+        <source>Stop Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="407"/>
+        <source>MCP Server: running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/connect.py" line="408"/>
+        <source>Stop MCP Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Close websocket connect.</source>
-        <translation>关闭websocket连接。</translation>
+        <translation type="vanished">关闭websocket连接。</translation>
     </message>
 </context>
 <context>
@@ -735,12 +799,12 @@ or click to select a file</source>
 <context>
     <name>FileBytesMessageBox</name>
     <message>
-        <location filename="../../src/qtui/plugin_byte_calc.py" line="22"/>
+        <location filename="../../src/qtui/plugin_byte_calc.py" line="20"/>
         <source>Byte calculator</source>
         <translation>字节计算器</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugin_byte_calc.py" line="67"/>
+        <location filename="../../src/qtui/plugin_byte_calc.py" line="64"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -857,9 +921,139 @@ or click to select a file</source>
     </message>
 </context>
 <context>
+    <name>GuideWindow</name>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="59"/>
+        <source>Welcome to MIO-KITCHEN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="91"/>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="96"/>
+        <location filename="../../src/qtui/guide_window.py" line="413"/>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="116"/>
+        <source>Set Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="117"/>
+        <source>Choose your application language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="126"/>
+        <source>Application language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="128"/>
+        <source>Search languages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="192"/>
+        <source>Read Agreements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="193"/>
+        <source>Review and accept the licenses before continuing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="217"/>
+        <source>I have read and agree to the licenses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="237"/>
+        <source>Set Theme</source>
+        <translation type="unfinished">设置主题</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="238"/>
+        <source>Choose the appearance of MIO-KITCHEN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="244"/>
+        <source>Light</source>
+        <translation type="unfinished">亮色</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="245"/>
+        <source>Dark</source>
+        <translation type="unfinished">暗色</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="246"/>
+        <source>Follow System Settings</source>
+        <translation type="unfinished">跟随系统设置</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="311"/>
+        <source>Others</source>
+        <translation type="unfinished">其他</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="312"/>
+        <source>Configure optional application defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="322"/>
+        <location filename="../../src/qtui/guide_window.py" line="389"/>
+        <source>Working Folder</source>
+        <translation type="unfinished">工作目录</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="323"/>
+        <source>Choose</source>
+        <translation type="unfinished">选择</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="343"/>
+        <source>AI Engine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="344"/>
+        <source>Enable the built-in AI assistant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="351"/>
+        <source>Project Structure</source>
+        <translation type="unfinished">项目结构</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="366"/>
+        <source>Cpio Implement</source>
+        <translation type="unfinished">Cpio 实现</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="386"/>
+        <source>Unable to read this license file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/guide_window.py" line="413"/>
+        <source>Finish</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>HomePage</name>
     <message>
-        <location filename="../../src/qtui/home.py" line="225"/>
+        <location filename="../../src/qtui/home.py" line="224"/>
         <source>Hi! What can I do for you? ✨</source>
         <translation>你好呀！我能为你做什么？✨</translation>
     </message>
@@ -880,17 +1074,17 @@ or click to select a file</source>
         <translation type="vanished">社区与运动</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="538"/>
+        <location filename="../../src/qtui/home.py" line="537"/>
         <source>Good morning! ~_~</source>
         <translation>早上好！ ~_~</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="539"/>
+        <location filename="../../src/qtui/home.py" line="538"/>
         <source>Good afternoon! O^O</source>
         <translation>下午好！ O^O</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="540"/>
+        <location filename="../../src/qtui/home.py" line="539"/>
         <source>Good evening! Zzz~~</source>
         <translation>晚上好！ Zzz~~</translation>
     </message>
@@ -899,17 +1093,17 @@ or click to select a file</source>
         <translation type="vanished">{time_greeting} 需要我解包些分区吗? :&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="202"/>
+        <location filename="../../src/qtui/home.py" line="201"/>
         <source>Workspace</source>
         <translation>工作区</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="204"/>
+        <location filename="../../src/qtui/home.py" line="203"/>
         <source>summary</source>
         <translation>总结</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="245"/>
+        <location filename="../../src/qtui/home.py" line="244"/>
         <source>Click KeMiaoJiang to chat</source>
         <translation>点击KeMiaoJiang对话</translation>
     </message>
@@ -918,34 +1112,34 @@ or click to select a file</source>
         <translation type="vanished">扫描详细信息</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="272"/>
+        <location filename="../../src/qtui/home.py" line="271"/>
         <source>Projects</source>
         <translation>项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="273"/>
+        <location filename="../../src/qtui/home.py" line="272"/>
         <source>Project size</source>
         <translation>项目大小</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="274"/>
+        <location filename="../../src/qtui/home.py" line="273"/>
         <source>Disk space left</source>
         <translation>磁盘剩余</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="301"/>
+        <location filename="../../src/qtui/home.py" line="300"/>
         <source>Project</source>
         <translation>项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="310"/>
+        <location filename="../../src/qtui/home.py" line="309"/>
         <source>Partitions</source>
         <translation>分区</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="320"/>
-        <location filename="../../src/qtui/home.py" line="465"/>
-        <location filename="../../src/qtui/home.py" line="498"/>
+        <location filename="../../src/qtui/home.py" line="319"/>
+        <location filename="../../src/qtui/home.py" line="464"/>
+        <location filename="../../src/qtui/home.py" line="497"/>
         <source>Android device</source>
         <translation>安卓设备</translation>
     </message>
@@ -958,53 +1152,53 @@ or click to select a file</source>
         <translation type="vanished">正在刷新基本项目信息...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="398"/>
-        <location filename="../../src/qtui/home.py" line="401"/>
+        <location filename="../../src/qtui/home.py" line="397"/>
+        <location filename="../../src/qtui/home.py" line="400"/>
+        <location filename="../../src/qtui/home.py" line="404"/>
         <location filename="../../src/qtui/home.py" line="405"/>
-        <location filename="../../src/qtui/home.py" line="406"/>
-        <location filename="../../src/qtui/home.py" line="498"/>
+        <location filename="../../src/qtui/home.py" line="497"/>
         <source>Loading...</source>
         <translation>加载中...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="400"/>
-        <location filename="../../src/qtui/home.py" line="446"/>
+        <location filename="../../src/qtui/home.py" line="399"/>
+        <location filename="../../src/qtui/home.py" line="445"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="400"/>
-        <location filename="../../src/qtui/home.py" line="446"/>
+        <location filename="../../src/qtui/home.py" line="399"/>
+        <location filename="../../src/qtui/home.py" line="445"/>
         <source>No project selected</source>
         <translation>未选择项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="401"/>
-        <location filename="../../src/qtui/home.py" line="447"/>
+        <location filename="../../src/qtui/home.py" line="400"/>
+        <location filename="../../src/qtui/home.py" line="446"/>
         <source>Created time</source>
         <translation>创建时间</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="402"/>
-        <location filename="../../src/qtui/home.py" line="448"/>
+        <location filename="../../src/qtui/home.py" line="401"/>
+        <location filename="../../src/qtui/home.py" line="447"/>
         <source>Files</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="402"/>
+        <location filename="../../src/qtui/home.py" line="401"/>
         <source>Scanning...</source>
         <translation>正在扫描...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="402"/>
-        <location filename="../../src/qtui/home.py" line="435"/>
-        <location filename="../../src/qtui/home.py" line="449"/>
+        <location filename="../../src/qtui/home.py" line="401"/>
+        <location filename="../../src/qtui/home.py" line="434"/>
+        <location filename="../../src/qtui/home.py" line="448"/>
         <source>Not scanned</source>
         <translation>未扫描</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="403"/>
-        <location filename="../../src/qtui/home.py" line="451"/>
+        <location filename="../../src/qtui/home.py" line="402"/>
+        <location filename="../../src/qtui/home.py" line="450"/>
         <source>Path</source>
         <translation>路径</translation>
     </message>
@@ -1021,122 +1215,122 @@ or click to select a file</source>
         <translation type="vanished">基本信息已更新。扫描获得详细信息（文件数目，大小，设备详情）。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="436"/>
+        <location filename="../../src/qtui/home.py" line="435"/>
         <source>No project</source>
         <translation>没有项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="443"/>
+        <location filename="../../src/qtui/home.py" line="442"/>
         <source>Unavailable</source>
         <translation>不可用</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="459"/>
+        <location filename="../../src/qtui/home.py" line="458"/>
         <source>No partition metadata available</source>
         <translation>没有分区元数据可用</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="465"/>
+        <location filename="../../src/qtui/home.py" line="464"/>
         <source>Scan detailed info to find build.prop</source>
         <translation>扫描详细信息去找到build.prop</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="487"/>
+        <location filename="../../src/qtui/home.py" line="486"/>
         <source>Model</source>
         <translation>型号</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="488"/>
+        <location filename="../../src/qtui/home.py" line="487"/>
         <source>Manufacturer</source>
         <translation>制造商</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="489"/>
+        <location filename="../../src/qtui/home.py" line="488"/>
         <source>Codename</source>
         <translation>代号</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="490"/>
+        <location filename="../../src/qtui/home.py" line="489"/>
         <source>SoC / Board</source>
         <translation>Soc / 板号</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="491"/>
+        <location filename="../../src/qtui/home.py" line="490"/>
         <source>Android</source>
         <translation>安卓</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="492"/>
+        <location filename="../../src/qtui/home.py" line="491"/>
         <source>API</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="493"/>
+        <location filename="../../src/qtui/home.py" line="492"/>
         <source>Security patch</source>
         <translation>安全补丁</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="494"/>
+        <location filename="../../src/qtui/home.py" line="493"/>
         <source>Build</source>
         <translation>构建</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="500"/>
+        <location filename="../../src/qtui/home.py" line="499"/>
         <source>Build.prop</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="500"/>
+        <location filename="../../src/qtui/home.py" line="499"/>
         <source>No build.prop found</source>
         <translation>build.prop不存在</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="544"/>
+        <location filename="../../src/qtui/home.py" line="543"/>
         <source>{} Need me to unpack some partitions? :&gt;</source>
         <translation>{} 需要我解包什么分区呀? :&gt;</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="545"/>
+        <location filename="../../src/qtui/home.py" line="544"/>
         <source>Master, let&apos;s patch some fresh fs_config mappings! w^w</source>
         <translation>主人，我们修补些新的fs_config映射吧！</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="546"/>
+        <location filename="../../src/qtui/home.py" line="545"/>
         <source>MIO-KITCHEN is active! Let&apos;s build something awesome today! Pin~</source>
         <translation>MIO-KITCHEN 已启动！今天让我们一起创造非凡！动起来~</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="547"/>
+        <location filename="../../src/qtui/home.py" line="546"/>
         <source>Your ROM kitchen helper KeMiaoJiang is ready for commands! OwO</source>
         <translation>你的ROM厨房助手：kemiaojiang 随时待命！ OwO</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="548"/>
+        <location filename="../../src/qtui/home.py" line="547"/>
         <source>What can i do for ya~ :)</source>
         <translation>我能为你做什么呀～：）</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="549"/>
+        <location filename="../../src/qtui/home.py" line="548"/>
         <source>QwQ, I don&apos;t recognise this format!</source>
         <translation>QwQ，我不认识这个格式！</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="550"/>
+        <location filename="../../src/qtui/home.py" line="549"/>
         <source>Unpacking roms...</source>
         <translation>正在解包ROM...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="551"/>
+        <location filename="../../src/qtui/home.py" line="550"/>
         <source>My binaries are the latest (￣▽￣)~* </source>
         <translation>我的二进制都是最新的 (￣▽￣)~* </translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="559"/>
+        <location filename="../../src/qtui/home.py" line="558"/>
         <source>Wahh! Poke limit exceeded! Stop it, it tickles too much~! ヽ(≧Д≦)ノ</source>
         <translation>哇！别戳我了！快停下， 太痒了！ ヽ(≧Д≦)ノ</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/home.py" line="555"/>
+        <location filename="../../src/qtui/home.py" line="554"/>
         <source>System Overload! Going to sleep... 💤</source>
         <translation>系统过载！准备休眠...💤</translation>
     </message>
@@ -1167,60 +1361,60 @@ or click to select a file</source>
 <context>
     <name>InstallMpk</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="885"/>
+        <location filename="../../src/qtui/plugins.py" line="954"/>
         <source>Ready</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="888"/>
+        <location filename="../../src/qtui/plugins.py" line="957"/>
         <source>Install</source>
         <translation>安装</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="900"/>
-        <location filename="../../src/qtui/plugins.py" line="905"/>
-        <location filename="../../src/qtui/plugins.py" line="933"/>
+        <location filename="../../src/qtui/plugins.py" line="969"/>
+        <location filename="../../src/qtui/plugins.py" line="974"/>
+        <location filename="../../src/qtui/plugins.py" line="1002"/>
         <source>Done</source>
         <translation>完成</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="920"/>
+        <location filename="../../src/qtui/plugins.py" line="989"/>
         <source>Unsupported System {}</source>
         <translation>不支持的系统： {}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="923"/>
+        <location filename="../../src/qtui/plugins.py" line="992"/>
         <source>%s Depends on %s，but %s not installed</source>
         <translation>%s 依赖于 %s，但是 %s 没有安装</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="924"/>
-        <location filename="../../src/qtui/plugins.py" line="928"/>
+        <location filename="../../src/qtui/plugins.py" line="993"/>
+        <location filename="../../src/qtui/plugins.py" line="997"/>
         <source>Retry</source>
         <translation>就绪</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="927"/>
+        <location filename="../../src/qtui/plugins.py" line="996"/>
         <source>The plugin&apos;s broken.</source>
         <translation>该插件已损坏。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="932"/>
+        <location filename="../../src/qtui/plugins.py" line="1001"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="976"/>
+        <location filename="../../src/qtui/plugins.py" line="1045"/>
         <source>Author：{}</source>
         <translation>作者：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="977"/>
+        <location filename="../../src/qtui/plugins.py" line="1046"/>
         <source>Version：{}</source>
         <translation>版本：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="984"/>
+        <location filename="../../src/qtui/plugins.py" line="1053"/>
         <source>PLease select a plugin</source>
         <translation>请选择一个插件</translation>
     </message>
@@ -1295,37 +1489,37 @@ or click to select a file</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../src/qtui/tool.py" line="128"/>
+        <location filename="../../src/qtui/tool.py" line="187"/>
         <source>Home</source>
         <translation>主页</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="129"/>
+        <location filename="../../src/qtui/tool.py" line="188"/>
         <source>Project</source>
         <translation>项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="130"/>
+        <location filename="../../src/qtui/tool.py" line="189"/>
         <source>Plugins</source>
         <translation>插件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="131"/>
+        <location filename="../../src/qtui/tool.py" line="190"/>
         <source>Connect</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="132"/>
+        <location filename="../../src/qtui/tool.py" line="191"/>
         <source>ApkManager</source>
         <translation>Apk管理器</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="133"/>
+        <location filename="../../src/qtui/tool.py" line="192"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/tool.py" line="134"/>
+        <location filename="../../src/qtui/tool.py" line="193"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
@@ -1410,40 +1604,40 @@ or click to select a file</source>
 <context>
     <name>ModuleManager</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="319"/>
-        <location filename="../../src/qtui/plugins.py" line="324"/>
+        <location filename="../../src/qtui/plugins.py" line="380"/>
+        <location filename="../../src/qtui/plugins.py" line="385"/>
         <source>Run Plugin</source>
         <translation>运行插件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="319"/>
+        <location filename="../../src/qtui/plugins.py" line="380"/>
         <source>Please set a project</source>
         <translation>请设置一个项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="324"/>
+        <location filename="../../src/qtui/plugins.py" line="385"/>
         <source>id is invalid</source>
         <translation>id无效</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="333"/>
-        <location filename="../../src/qtui/plugins.py" line="407"/>
-        <location filename="../../src/qtui/plugins.py" line="409"/>
+        <location filename="../../src/qtui/plugins.py" line="394"/>
+        <location filename="../../src/qtui/plugins.py" line="476"/>
+        <location filename="../../src/qtui/plugins.py" line="478"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="333"/>
+        <location filename="../../src/qtui/plugins.py" line="394"/>
         <source>Plugin {name} configuration is missing.</source>
         <translation>插件{name}的配置缺失。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="407"/>
+        <location filename="../../src/qtui/plugins.py" line="476"/>
         <source>{} is not installed or broken.</source>
         <translation>{} 未安装或已损坏。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="409"/>
+        <location filename="../../src/qtui/plugins.py" line="478"/>
         <source>{} is not executable</source>
         <translation>{} 不可执行</translation>
     </message>
@@ -1791,37 +1985,37 @@ or click to select a file</source>
 <context>
     <name>ParseMessageBox</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="83"/>
+        <location filename="../../src/qtui/plugins.py" line="144"/>
         <source>JSON load failed</source>
         <translation>JSON加载失败</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="92"/>
+        <location filename="../../src/qtui/plugins.py" line="153"/>
         <source>Dynamic Panel</source>
         <translation>动态面</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="103"/>
+        <location filename="../../src/qtui/plugins.py" line="164"/>
         <source>Group Panel</source>
         <translation>组面</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="131"/>
+        <location filename="../../src/qtui/plugins.py" line="192"/>
         <source>Run</source>
         <translation>运行</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="159"/>
+        <location filename="../../src/qtui/plugins.py" line="220"/>
         <source>Choose</source>
         <translation>选择</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="165"/>
+        <location filename="../../src/qtui/plugins.py" line="226"/>
         <source>Choose a file</source>
         <translation>选择一个文件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="232"/>
+        <location filename="../../src/qtui/plugins.py" line="293"/>
         <source>Unsupported Widget：{}</source>
         <translation>不支持的控件：{}</translation>
     </message>
@@ -1829,52 +2023,52 @@ or click to select a file</source>
 <context>
     <name>PartitionDetailsDialog</name>
     <message>
-        <location filename="../../src/qtui/projects.py" line="499"/>
+        <location filename="../../src/qtui/projects.py" line="501"/>
         <source>Partition details</source>
         <translation>分区详情</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="502"/>
+        <location filename="../../src/qtui/projects.py" line="504"/>
         <source>Image and filesystem metadata for this partition.</source>
         <translation>此分区的映像和文件系统元数据。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="509"/>
+        <location filename="../../src/qtui/projects.py" line="511"/>
         <source>Overview</source>
         <translation>概况</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="512"/>
+        <location filename="../../src/qtui/projects.py" line="514"/>
         <source>Ext4 filesystem</source>
         <translation>EXT4 文件系统</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="515"/>
+        <location filename="../../src/qtui/projects.py" line="517"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="533"/>
+        <location filename="../../src/qtui/projects.py" line="535"/>
         <source>Property</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="533"/>
+        <location filename="../../src/qtui/projects.py" line="535"/>
         <source>Value</source>
         <translation>值</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="560"/>
+        <location filename="../../src/qtui/projects.py" line="562"/>
         <source>Copy cell</source>
         <translation>复制值</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="566"/>
+        <location filename="../../src/qtui/projects.py" line="568"/>
         <source>Copy property and value</source>
         <translation>复制属性和值</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="573"/>
+        <location filename="../../src/qtui/projects.py" line="575"/>
         <source>Copy selected rows</source>
         <translation>复制这一列</translation>
     </message>
@@ -1906,7 +2100,7 @@ or click to select a file</source>
 <context>
     <name>PluginPage</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1544"/>
+        <location filename="../../src/qtui/plugins.py" line="1621"/>
         <source>Plugin</source>
         <translation>插件</translation>
     </message>
@@ -1915,7 +2109,7 @@ or click to select a file</source>
         <translation type="vanished">管理你的扩展组件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1557"/>
+        <location filename="../../src/qtui/plugins.py" line="1634"/>
         <source>Install</source>
         <translation>安装</translation>
     </message>
@@ -1924,103 +2118,134 @@ or click to select a file</source>
         <translation type="vanished">Mpk Store</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1552"/>
+        <location filename="../../src/qtui/plugins.py" line="1629"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1553"/>
+        <location filename="../../src/qtui/plugins.py" line="1630"/>
         <source>Repo</source>
         <translation>仓库</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1564"/>
+        <location filename="../../src/qtui/plugins.py" line="1641"/>
         <source>Search plugins...</source>
         <translation>搜索插件...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1660"/>
+        <location filename="../../src/qtui/plugins.py" line="1737"/>
         <source>Built-In Plugin</source>
         <translation>内置插件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1693"/>
+        <location filename="../../src/qtui/plugins.py" line="1770"/>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1695"/>
+        <location filename="../../src/qtui/plugins.py" line="1772"/>
         <source>Export</source>
         <translation>导出</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1697"/>
+        <location filename="../../src/qtui/plugins.py" line="1774"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1725"/>
+        <location filename="../../src/qtui/plugins.py" line="1802"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1725"/>
+        <location filename="../../src/qtui/plugins.py" line="1802"/>
         <source>Reinstall</source>
         <translation>重装</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1774"/>
+        <location filename="../../src/qtui/plugins.py" line="1851"/>
         <source>Success</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1775"/>
+        <location filename="../../src/qtui/plugins.py" line="1852"/>
         <source>{} installed successfully.</source>
         <translation>{} 已成功安装。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1788"/>
+        <location filename="../../src/qtui/plugins.py" line="1865"/>
         <source>Dependency cycle detected while installing {}.</source>
         <translation>安装 {} 时检测到依赖循环。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1794"/>
+        <location filename="../../src/qtui/plugins.py" line="1871"/>
         <source>Downloading...</source>
         <translation>正在下载...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1787"/>
-        <location filename="../../src/qtui/plugins.py" line="1803"/>
-        <location filename="../../src/qtui/plugins.py" line="1828"/>
-        <location filename="../../src/qtui/plugins.py" line="1837"/>
+        <location filename="../../src/qtui/plugins.py" line="1969"/>
+        <source>Running plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="1970"/>
+        <source>{} is running...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="1989"/>
+        <location filename="../../src/qtui/plugins.py" line="2058"/>
+        <source>Plugin is running...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="2022"/>
+        <source>Plugin exited with status {}.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="2039"/>
+        <source>Plugin done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="2040"/>
+        <source>{} finished.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/plugins.py" line="1864"/>
+        <location filename="../../src/qtui/plugins.py" line="1880"/>
+        <location filename="../../src/qtui/plugins.py" line="1905"/>
+        <location filename="../../src/qtui/plugins.py" line="1914"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1804"/>
+        <location filename="../../src/qtui/plugins.py" line="1881"/>
         <source>Dependency {} for {} is not available in the plugin repository.</source>
         <translation>插件存储库中没有依赖项{},{}。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1828"/>
+        <location filename="../../src/qtui/plugins.py" line="1905"/>
         <source>Failed to download {}, reason: {}</source>
         <translation>下载{}失败，原因：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1808"/>
-        <location filename="../../src/qtui/plugins.py" line="1812"/>
-        <location filename="../../src/qtui/plugins.py" line="1830"/>
-        <location filename="../../src/qtui/plugins.py" line="1841"/>
+        <location filename="../../src/qtui/plugins.py" line="1885"/>
+        <location filename="../../src/qtui/plugins.py" line="1889"/>
+        <location filename="../../src/qtui/plugins.py" line="1907"/>
+        <location filename="../../src/qtui/plugins.py" line="1918"/>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1838"/>
+        <location filename="../../src/qtui/plugins.py" line="1915"/>
         <source>Failed to install {}: {}</source>
         <translation>无法安装{}：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1880"/>
+        <location filename="../../src/qtui/plugins.py" line="1957"/>
         <source>Choose a mpk file</source>
         <translation>选择一个MPK插件</translation>
     </message>
@@ -2028,124 +2253,124 @@ or click to select a file</source>
 <context>
     <name>ProjectsPage</name>
     <message>
-        <location filename="../../src/qtui/projects.py" line="637"/>
+        <location filename="../../src/qtui/projects.py" line="634"/>
         <source>Drop Here</source>
         <translation>拖入到这里</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="891"/>
+        <location filename="../../src/qtui/projects.py" line="903"/>
         <source>No Such Folder.</source>
         <translation>没有这样的文件夹</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="948"/>
+        <location filename="../../src/qtui/projects.py" line="960"/>
         <source>file not exist</source>
         <translation>文件不存在</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="884"/>
-        <location filename="../../src/qtui/projects.py" line="976"/>
-        <location filename="../../src/qtui/projects.py" line="979"/>
-        <location filename="../../src/qtui/projects.py" line="984"/>
+        <location filename="../../src/qtui/projects.py" line="896"/>
+        <location filename="../../src/qtui/projects.py" line="988"/>
+        <location filename="../../src/qtui/projects.py" line="991"/>
         <location filename="../../src/qtui/projects.py" line="996"/>
-        <location filename="../../src/qtui/projects.py" line="1014"/>
-        <location filename="../../src/qtui/projects.py" line="1040"/>
-        <location filename="../../src/qtui/projects.py" line="1128"/>
-        <location filename="../../src/qtui/projects.py" line="1250"/>
-        <location filename="../../src/qtui/projects.py" line="1469"/>
+        <location filename="../../src/qtui/projects.py" line="1008"/>
+        <location filename="../../src/qtui/projects.py" line="1026"/>
+        <location filename="../../src/qtui/projects.py" line="1051"/>
+        <location filename="../../src/qtui/projects.py" line="1138"/>
+        <location filename="../../src/qtui/projects.py" line="1260"/>
         <location filename="../../src/qtui/projects.py" line="1479"/>
-        <location filename="../../src/qtui/projects.py" line="1564"/>
-        <location filename="../../src/qtui/projects.py" line="1570"/>
-        <location filename="../../src/qtui/projects.py" line="2036"/>
-        <location filename="../../src/qtui/projects.py" line="2123"/>
-        <location filename="../../src/qtui/projects.py" line="2243"/>
-        <location filename="../../src/qtui/projects.py" line="2283"/>
-        <location filename="../../src/qtui/projects.py" line="2336"/>
-        <location filename="../../src/qtui/projects.py" line="2348"/>
-        <location filename="../../src/qtui/projects.py" line="2352"/>
+        <location filename="../../src/qtui/projects.py" line="1489"/>
+        <location filename="../../src/qtui/projects.py" line="1593"/>
+        <location filename="../../src/qtui/projects.py" line="1599"/>
+        <location filename="../../src/qtui/projects.py" line="2064"/>
+        <location filename="../../src/qtui/projects.py" line="2151"/>
+        <location filename="../../src/qtui/projects.py" line="2271"/>
+        <location filename="../../src/qtui/projects.py" line="2311"/>
+        <location filename="../../src/qtui/projects.py" line="2364"/>
+        <location filename="../../src/qtui/projects.py" line="2376"/>
+        <location filename="../../src/qtui/projects.py" line="2380"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="897"/>
+        <location filename="../../src/qtui/projects.py" line="909"/>
         <source>The same project exists already.</source>
         <translation>同一项目已存在。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="976"/>
+        <location filename="../../src/qtui/projects.py" line="988"/>
         <source>Please select a project.</source>
         <translation>请选择一个项目。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="979"/>
-        <location filename="../../src/qtui/projects.py" line="984"/>
+        <location filename="../../src/qtui/projects.py" line="991"/>
         <location filename="../../src/qtui/projects.py" line="996"/>
+        <location filename="../../src/qtui/projects.py" line="1008"/>
         <source>Cannot open folder:
 {}</source>
         <translation>无法打开文件夹：
 {}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1001"/>
+        <location filename="../../src/qtui/projects.py" line="1013"/>
         <source>New Project</source>
         <translation>新建项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1014"/>
-        <location filename="../../src/qtui/projects.py" line="1040"/>
+        <location filename="../../src/qtui/projects.py" line="1026"/>
+        <location filename="../../src/qtui/projects.py" line="1051"/>
         <source>Select a project first</source>
         <translation>请先选择一个项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1018"/>
+        <location filename="../../src/qtui/projects.py" line="1030"/>
         <source>Rename Project</source>
         <translation>重命名项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1044"/>
-        <location filename="../../src/qtui/projects.py" line="1254"/>
+        <location filename="../../src/qtui/projects.py" line="1055"/>
+        <location filename="../../src/qtui/projects.py" line="1264"/>
         <source>Confirm Delete</source>
         <translation>确认删除</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1045"/>
+        <location filename="../../src/qtui/projects.py" line="1056"/>
         <source>Remove &apos;{}&apos; ?</source>
         <translation>是否删除&apos;{}&apos; ?</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1054"/>
-        <location filename="../../src/qtui/projects.py" line="1546"/>
-        <location filename="../../src/qtui/projects.py" line="2359"/>
+        <location filename="../../src/qtui/projects.py" line="1065"/>
+        <location filename="../../src/qtui/projects.py" line="1575"/>
+        <location filename="../../src/qtui/projects.py" line="2387"/>
         <source>Success</source>
         <translation>成功</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1054"/>
+        <location filename="../../src/qtui/projects.py" line="1065"/>
         <source>Project {} Removed.</source>
         <translation>项目 {} 已删除。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="736"/>
-        <location filename="../../src/qtui/projects.py" line="897"/>
-        <location filename="../../src/qtui/projects.py" line="1057"/>
-        <location filename="../../src/qtui/projects.py" line="1133"/>
-        <location filename="../../src/qtui/projects.py" line="1247"/>
-        <location filename="../../src/qtui/projects.py" line="1267"/>
-        <location filename="../../src/qtui/projects.py" line="1556"/>
-        <location filename="../../src/qtui/projects.py" line="1559"/>
-        <location filename="../../src/qtui/projects.py" line="1674"/>
-        <location filename="../../src/qtui/projects.py" line="1855"/>
-        <location filename="../../src/qtui/projects.py" line="1862"/>
-        <location filename="../../src/qtui/projects.py" line="1897"/>
-        <location filename="../../src/qtui/projects.py" line="2153"/>
-        <location filename="../../src/qtui/projects.py" line="2207"/>
-        <location filename="../../src/qtui/projects.py" line="2323"/>
-        <location filename="../../src/qtui/projects.py" line="2342"/>
+        <location filename="../../src/qtui/projects.py" line="749"/>
+        <location filename="../../src/qtui/projects.py" line="909"/>
+        <location filename="../../src/qtui/projects.py" line="1068"/>
+        <location filename="../../src/qtui/projects.py" line="1143"/>
+        <location filename="../../src/qtui/projects.py" line="1257"/>
+        <location filename="../../src/qtui/projects.py" line="1277"/>
+        <location filename="../../src/qtui/projects.py" line="1585"/>
+        <location filename="../../src/qtui/projects.py" line="1588"/>
+        <location filename="../../src/qtui/projects.py" line="1702"/>
+        <location filename="../../src/qtui/projects.py" line="1883"/>
+        <location filename="../../src/qtui/projects.py" line="1890"/>
+        <location filename="../../src/qtui/projects.py" line="1925"/>
+        <location filename="../../src/qtui/projects.py" line="2181"/>
+        <location filename="../../src/qtui/projects.py" line="2235"/>
+        <location filename="../../src/qtui/projects.py" line="2351"/>
+        <location filename="../../src/qtui/projects.py" line="2370"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1057"/>
+        <location filename="../../src/qtui/projects.py" line="1068"/>
         <source>Failed to remove peoject: {}</source>
         <translation>删除项目失败: {}</translation>
     </message>
@@ -2154,92 +2379,92 @@ or click to select a file</source>
         <translation type="vanished">项目管理</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1072"/>
+        <location filename="../../src/qtui/projects.py" line="1082"/>
         <source>No Project Available</source>
         <translation>没有可用项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1075"/>
+        <location filename="../../src/qtui/projects.py" line="1085"/>
         <source>Open</source>
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1084"/>
+        <location filename="../../src/qtui/projects.py" line="1094"/>
         <source>New</source>
         <translation>新建</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1085"/>
+        <location filename="../../src/qtui/projects.py" line="1095"/>
         <source>Refresh</source>
         <translation>刷新</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1086"/>
+        <location filename="../../src/qtui/projects.py" line="1096"/>
         <source>Rename</source>
         <translation>重命名</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1087"/>
+        <location filename="../../src/qtui/projects.py" line="1097"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1134"/>
+        <location filename="../../src/qtui/projects.py" line="1144"/>
         <source>Failed to refresh partition list: {}</source>
         <translation>无法刷新分区列表：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1146"/>
+        <location filename="../../src/qtui/projects.py" line="1156"/>
         <source>Partition(s)</source>
         <translation>分区</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1156"/>
+        <location filename="../../src/qtui/projects.py" line="1166"/>
         <source>Execute</source>
         <translation>执行</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1179"/>
+        <location filename="../../src/qtui/projects.py" line="1189"/>
         <source>Select All</source>
         <translation>全选</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1182"/>
+        <location filename="../../src/qtui/projects.py" line="1192"/>
         <source>Search partitions...</source>
         <translation>搜索分区...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1187"/>
+        <location filename="../../src/qtui/projects.py" line="1197"/>
         <source>NAME</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1187"/>
+        <location filename="../../src/qtui/projects.py" line="1197"/>
         <source>SIZE</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1187"/>
+        <location filename="../../src/qtui/projects.py" line="1197"/>
         <source>FS</source>
         <translation>文件系统</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1187"/>
+        <location filename="../../src/qtui/projects.py" line="1197"/>
         <source>IMAGE</source>
         <translation>镜像</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1187"/>
+        <location filename="../../src/qtui/projects.py" line="1197"/>
         <source>ATTRIBUTES</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1188"/>
+        <location filename="../../src/qtui/projects.py" line="1198"/>
         <source>Unpack</source>
         <translation>解包</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1189"/>
+        <location filename="../../src/qtui/projects.py" line="1199"/>
         <source>Repack</source>
         <translation>打包</translation>
     </message>
@@ -2252,138 +2477,138 @@ or click to select a file</source>
         <translation type="vanished">复制 &quot;{}&quot;</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1222"/>
+        <location filename="../../src/qtui/projects.py" line="1232"/>
         <source>View Details</source>
         <translation>查看详情</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1305"/>
+        <location filename="../../src/qtui/projects.py" line="1315"/>
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1305"/>
+        <location filename="../../src/qtui/projects.py" line="1315"/>
         <source>Size</source>
         <translation>大小</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1305"/>
+        <location filename="../../src/qtui/projects.py" line="1315"/>
         <source>File system</source>
         <translation>文件系统</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1306"/>
+        <location filename="../../src/qtui/projects.py" line="1316"/>
         <source>Image type</source>
         <translation>镜像类型</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1306"/>
+        <location filename="../../src/qtui/projects.py" line="1316"/>
         <source>Attributes</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1312"/>
+        <location filename="../../src/qtui/projects.py" line="1322"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1316"/>
+        <location filename="../../src/qtui/projects.py" line="1326"/>
         <source>Operation</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1327"/>
+        <location filename="../../src/qtui/projects.py" line="1337"/>
         <source>Metadata unavailable</source>
         <translation>元数据不可用</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1375"/>
-        <location filename="../../src/qtui/projects.py" line="1379"/>
-        <location filename="../../src/qtui/projects.py" line="1383"/>
-        <location filename="../../src/qtui/projects.py" line="1406"/>
-        <location filename="../../src/qtui/projects.py" line="1410"/>
-        <location filename="../../src/qtui/projects.py" line="1418"/>
-        <location filename="../../src/qtui/projects.py" line="1441"/>
-        <location filename="../../src/qtui/projects.py" line="1444"/>
+        <location filename="../../src/qtui/projects.py" line="1385"/>
+        <location filename="../../src/qtui/projects.py" line="1389"/>
+        <location filename="../../src/qtui/projects.py" line="1393"/>
+        <location filename="../../src/qtui/projects.py" line="1416"/>
+        <location filename="../../src/qtui/projects.py" line="1420"/>
+        <location filename="../../src/qtui/projects.py" line="1428"/>
+        <location filename="../../src/qtui/projects.py" line="1451"/>
+        <location filename="../../src/qtui/projects.py" line="1454"/>
         <source>Unpacking:</source>
         <translation>正在解包:</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1454"/>
+        <location filename="../../src/qtui/projects.py" line="1464"/>
         <source>Decompressing:</source>
         <translation>正在解压缩：</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1465"/>
+        <location filename="../../src/qtui/projects.py" line="1475"/>
         <source>Done!</source>
         <translation>完成！</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1469"/>
         <location filename="../../src/qtui/projects.py" line="1479"/>
-        <location filename="../../src/qtui/projects.py" line="1564"/>
-        <location filename="../../src/qtui/projects.py" line="1897"/>
+        <location filename="../../src/qtui/projects.py" line="1489"/>
+        <location filename="../../src/qtui/projects.py" line="1593"/>
+        <location filename="../../src/qtui/projects.py" line="1925"/>
         <source>project&apos;s not exist</source>
         <translation>项目不存在</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1546"/>
+        <location filename="../../src/qtui/projects.py" line="1575"/>
         <source>Pack Done！Output：%s</source>
         <translation>打包完成！输出：%s</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1556"/>
-        <location filename="../../src/qtui/projects.py" line="1559"/>
+        <location filename="../../src/qtui/projects.py" line="1585"/>
+        <location filename="../../src/qtui/projects.py" line="1588"/>
         <source>Failed to pack super!</source>
         <translation>打包Super出错！</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1570"/>
+        <location filename="../../src/qtui/projects.py" line="1599"/>
         <source>device code&apos;s empty</source>
         <translation>设备代号不能为空</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1587"/>
+        <location filename="../../src/qtui/projects.py" line="1615"/>
         <source>Others</source>
         <translation>其他</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1594"/>
+        <location filename="../../src/qtui/projects.py" line="1621"/>
         <source>Format convertion</source>
         <translation>格式转换</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1700"/>
+        <location filename="../../src/qtui/projects.py" line="1728"/>
         <source>make_ext4fs: file_context not found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1819"/>
+        <location filename="../../src/qtui/projects.py" line="1847"/>
         <source>Repack Rk resource...</source>
         <translation>重新打包Rk Resource...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1821"/>
+        <location filename="../../src/qtui/projects.py" line="1849"/>
         <source>Repack Rk resource successfully...</source>
         <translation>已成功打包Rk Resource...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1839"/>
+        <location filename="../../src/qtui/projects.py" line="1867"/>
         <source>Failed to pack Ramdisk...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1855"/>
+        <location filename="../../src/qtui/projects.py" line="1883"/>
         <source>Failed to repack ramdisk.</source>
         <translation>重新打包ramdisk失败。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1860"/>
+        <location filename="../../src/qtui/projects.py" line="1888"/>
         <source>Successfully packed Ramdisk..</source>
         <translation>已成功打包Ramdisk...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1862"/>
+        <location filename="../../src/qtui/projects.py" line="1890"/>
         <source>Failed to Pack boot...</source>
         <translation>打包Boot失败...</translation>
     </message>
@@ -2392,72 +2617,72 @@ or click to select a file</source>
         <translation type="vanished">图像Sparse，请先将其转换为RAW图像。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2123"/>
+        <location filename="../../src/qtui/projects.py" line="2151"/>
         <source>Project&apos;s not exist</source>
         <translation>项目不存在</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2153"/>
+        <location filename="../../src/qtui/projects.py" line="2181"/>
         <source>Cannot simg2img super.img</source>
         <translation>无法simg2img super.img</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2207"/>
+        <location filename="../../src/qtui/projects.py" line="2235"/>
         <source>transferfile of {} missing</source>
         <translation>{} 的transferfile丢失</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2353"/>
+        <location filename="../../src/qtui/projects.py" line="2381"/>
         <source>Unsupported file {}.img [{}]</source>
         <translation>不支持的文件{}.img [{}]</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1088"/>
+        <location filename="../../src/qtui/projects.py" line="1098"/>
         <source>Pack Zip</source>
         <translation>打包ZIP</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1214"/>
+        <location filename="../../src/qtui/projects.py" line="1224"/>
         <source>Unpack {}</source>
         <translation>解包 {}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1217"/>
+        <location filename="../../src/qtui/projects.py" line="1227"/>
         <source>Pack {}</source>
         <translation>打包 {}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1224"/>
+        <location filename="../../src/qtui/projects.py" line="1234"/>
         <source>Remove</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1229"/>
+        <location filename="../../src/qtui/projects.py" line="1239"/>
         <source>Partitions inside this container cannot be deleted individually</source>
         <translation>在此容器内的分区无法单独删除</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1247"/>
+        <location filename="../../src/qtui/projects.py" line="1257"/>
         <source>Invalid partition path</source>
         <translation>无效的分区路径</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1250"/>
+        <location filename="../../src/qtui/projects.py" line="1260"/>
         <source>File does not exist: {}</source>
         <translation>文件不存在：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1255"/>
+        <location filename="../../src/qtui/projects.py" line="1265"/>
         <source>Delete &apos;{}&apos; from disk?</source>
         <translation>从磁盘删除“{}”？</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1267"/>
+        <location filename="../../src/qtui/projects.py" line="1277"/>
         <source>Failed to delete &apos;{}&apos;: {}</source>
         <translation>无法删除 {}：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1592"/>
+        <location filename="../../src/qtui/projects.py" line="1619"/>
         <source>Pack Super</source>
         <translation>打包Super</translation>
     </message>
@@ -2478,13 +2703,13 @@ or click to select a file</source>
         <translation type="vanished">项目</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1616"/>
+        <location filename="../../src/qtui/projects.py" line="1644"/>
         <source>origin logo missing</source>
         <translation>原logo丢失</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1663"/>
-        <location filename="../../src/qtui/projects.py" line="1672"/>
+        <location filename="../../src/qtui/projects.py" line="1691"/>
+        <location filename="../../src/qtui/projects.py" line="1700"/>
         <source>Repacked %s Done</source>
         <translation>成功打包 %s</translation>
     </message>
@@ -2493,33 +2718,33 @@ or click to select a file</source>
         <translation type="vanished">警告：file_context 不存在</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1811"/>
+        <location filename="../../src/qtui/projects.py" line="1839"/>
         <source>Origin boot is lost.Cannot repack boot.img.</source>
         <translation>原boot丢失 无法打包boot.img</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1872"/>
+        <location filename="../../src/qtui/projects.py" line="1900"/>
         <source>Successfully packed Boot...</source>
         <translation>成功打包boot...</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1971"/>
+        <location filename="../../src/qtui/projects.py" line="1999"/>
         <source>Packed successfully: {}!</source>
         <translation>成功打包: {}!</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2011"/>
+        <location filename="../../src/qtui/projects.py" line="2039"/>
         <source>Failed to pack %s!</source>
         <translation>无法打包 %s!</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2023"/>
+        <location filename="../../src/qtui/projects.py" line="2051"/>
         <source>Packed {}</source>
         <translation>已打包 {}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="1300"/>
-        <location filename="../../src/qtui/projects.py" line="2090"/>
+        <location filename="../../src/qtui/projects.py" line="1310"/>
+        <location filename="../../src/qtui/projects.py" line="2118"/>
         <source>Origin Size</source>
         <translation>原大小</translation>
     </message>
@@ -2528,9 +2753,108 @@ or click to select a file</source>
         <translation type="vanished">transferfile 丢失</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/projects.py" line="2359"/>
+        <location filename="../../src/qtui/projects.py" line="2387"/>
         <source>Unpacking Done</source>
         <translation>解包完成</translation>
+    </message>
+</context>
+<context>
+    <name>ReleaseMessageBox</name>
+    <message>
+        <location filename="../../src/qtui/about.py" line="110"/>
+        <source>Check update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="131"/>
+        <source>Found new version: {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="133"/>
+        <source>Your version is already the latest!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="145"/>
+        <source>No release notes provided.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="157"/>
+        <source>Update now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="158"/>
+        <source>Cancel</source>
+        <translation type="unfinished">取消</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="161"/>
+        <source>You are already using the latest version.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="164"/>
+        <source>No download is available for this platform.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="178"/>
+        <source>The release asset has an invalid filename.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="186"/>
+        <source>Starting download…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="188"/>
+        <source>Downloading…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="189"/>
+        <source>Cancel download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="207"/>
+        <source>Downloading: {0} / {1} bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="212"/>
+        <source>Downloading: {0} bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="219"/>
+        <source>Downloaded to: {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="220"/>
+        <source>Downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="221"/>
+        <location filename="../../src/qtui/about.py" line="230"/>
+        <source>Close</source>
+        <translation type="unfinished">关闭</translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="227"/>
+        <source>Download failed: {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../src/qtui/about.py" line="239"/>
+        <source>Cancelling download…</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2569,105 +2893,105 @@ or click to select a file</source>
 <context>
     <name>RomDownloadDialog</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1121"/>
+        <location filename="../../src/qtui/plugins.py" line="1190"/>
         <source>Download ROM</source>
         <translation>下载ROM</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1127"/>
+        <location filename="../../src/qtui/plugins.py" line="1196"/>
         <source>Download a ROM from a direct HTTP or HTTPS link to your computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1133"/>
+        <location filename="../../src/qtui/plugins.py" line="1202"/>
         <source>Download URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1136"/>
+        <location filename="../../src/qtui/plugins.py" line="1205"/>
         <source>Direct HTTP or HTTPS ROM download URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1141"/>
+        <location filename="../../src/qtui/plugins.py" line="1210"/>
         <source>Save ROM as...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1142"/>
+        <location filename="../../src/qtui/plugins.py" line="1211"/>
         <source>Browse</source>
         <translation>浏览</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1146"/>
+        <location filename="../../src/qtui/plugins.py" line="1215"/>
         <source>Save location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1153"/>
+        <location filename="../../src/qtui/plugins.py" line="1222"/>
         <source>Enter a direct download URL and choose a destination.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1157"/>
-        <location filename="../../src/qtui/plugins.py" line="1240"/>
+        <location filename="../../src/qtui/plugins.py" line="1226"/>
+        <location filename="../../src/qtui/plugins.py" line="1309"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1159"/>
-        <location filename="../../src/qtui/plugins.py" line="1241"/>
+        <location filename="../../src/qtui/plugins.py" line="1228"/>
+        <location filename="../../src/qtui/plugins.py" line="1310"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1167"/>
+        <location filename="../../src/qtui/plugins.py" line="1236"/>
         <source>Save ROM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1167"/>
+        <location filename="../../src/qtui/plugins.py" line="1236"/>
         <source>ROM files (*.zip *.img);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1177"/>
+        <location filename="../../src/qtui/plugins.py" line="1246"/>
         <source>Enter a valid HTTP or HTTPS URL.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1180"/>
+        <location filename="../../src/qtui/plugins.py" line="1249"/>
         <source>Choose where to save the ROM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1195"/>
+        <location filename="../../src/qtui/plugins.py" line="1264"/>
         <source>Connecting...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1203"/>
+        <location filename="../../src/qtui/plugins.py" line="1272"/>
         <source>{} of {} downloaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1207"/>
+        <location filename="../../src/qtui/plugins.py" line="1276"/>
         <source>{} downloaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1220"/>
+        <location filename="../../src/qtui/plugins.py" line="1289"/>
         <source>Download failed: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1228"/>
+        <location filename="../../src/qtui/plugins.py" line="1297"/>
         <source>Download canceled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1247"/>
-        <location filename="../../src/qtui/plugins.py" line="1254"/>
+        <location filename="../../src/qtui/plugins.py" line="1316"/>
+        <location filename="../../src/qtui/plugins.py" line="1323"/>
         <source>Canceling download...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2850,47 +3174,47 @@ or click to select a file</source>
 <context>
     <name>UninstallMpk</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="672"/>
+        <location filename="../../src/qtui/plugins.py" line="741"/>
         <source>Unknown Plugin</source>
         <translation>未知插件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="675"/>
+        <location filename="../../src/qtui/plugins.py" line="744"/>
         <source>Please select a plugin!</source>
         <translation>请选择一个插件！</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="677"/>
+        <location filename="../../src/qtui/plugins.py" line="746"/>
         <source>Plugin &apos;{}&apos; not found or cannot be uninstalled.</source>
         <translation>插件 &apos;{}&apos; 未找到或无法被卸载。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="679"/>
+        <location filename="../../src/qtui/plugins.py" line="748"/>
         <source>Plugin &apos;{}&apos; is virtual and cannot be uninstalled this way.</source>
         <translation>虚拟插件 &apos;{}&apos; 无法被卸载。</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="681"/>
+        <location filename="../../src/qtui/plugins.py" line="750"/>
         <source>Are you sure you want to uninstall plugin &apos;{}&apos;?</source>
         <translation>确定要卸载  &apos;{}&apos; 吗?</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="691"/>
+        <location filename="../../src/qtui/plugins.py" line="760"/>
         <source>The following dependent plugins will also be removed:</source>
         <translation>以下依赖它的插件也将被卸载：</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="720"/>
+        <location filename="../../src/qtui/plugins.py" line="789"/>
         <source>Uninstall</source>
         <translation>卸载</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="780"/>
+        <location filename="../../src/qtui/plugins.py" line="849"/>
         <source>Uninstalling：{}</source>
         <translation>正在卸载：{}</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="816"/>
+        <location filename="../../src/qtui/plugins.py" line="885"/>
         <source>Uninstall {} Done！</source>
         <translation>卸载在 {} 完成！</translation>
     </message>
@@ -2898,7 +3222,7 @@ or click to select a file</source>
 <context>
     <name>self.master</name>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="283"/>
+        <location filename="../../src/qtui/plugins.py" line="344"/>
         <source>Manager</source>
         <translation>管理器</translation>
     </message>
@@ -2931,9 +3255,9 @@ or click to select a file</source>
         <translation type="vanished">裁剪Raw镜像</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1331"/>
-        <location filename="../../src/qtui/plugins.py" line="1336"/>
-        <location filename="../../src/qtui/plugins.py" line="1370"/>
+        <location filename="../../src/qtui/plugins.py" line="1400"/>
+        <location filename="../../src/qtui/plugins.py" line="1405"/>
+        <location filename="../../src/qtui/plugins.py" line="1439"/>
         <source>Magisk Patch</source>
         <translation>面具修补</translation>
     </message>
@@ -2954,23 +3278,23 @@ or click to select a file</source>
         <translation type="vanished">MTK移植工具</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1412"/>
+        <location filename="../../src/qtui/plugins.py" line="1481"/>
         <source>Disabled Avb</source>
         <translation>禁用AVB</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1437"/>
+        <location filename="../../src/qtui/plugins.py" line="1506"/>
         <source>Please choose a path.</source>
         <translation>请选择一个插件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1444"/>
-        <location filename="../../src/qtui/plugins.py" line="1467"/>
+        <location filename="../../src/qtui/plugins.py" line="1513"/>
+        <location filename="../../src/qtui/plugins.py" line="1536"/>
         <source>Processing File</source>
         <translation>正在处理文件</translation>
     </message>
     <message>
-        <location filename="../../src/qtui/plugins.py" line="1502"/>
+        <location filename="../../src/qtui/plugins.py" line="1571"/>
         <source>总共从文件末尾截去了 %d 个零字节(~ %s)</source>
         <translation type="unfinished"></translation>
     </message>
