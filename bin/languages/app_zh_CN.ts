@@ -6,7 +6,7 @@
     <message>
         <location filename="../../src/qtui/about.py" line="442"/>
         <source>Update check failed</source>
-        <translation type="unfinished"></translation>
+        <translation>检查更新失败</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="475"/>
@@ -61,7 +61,7 @@
     <message>
         <location filename="../../src/qtui/about.py" line="578"/>
         <source>Check for updates</source>
-        <translation type="unfinished"></translation>
+        <translation>检查更新</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="581"/>
@@ -269,12 +269,12 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="527"/>
         <source>{} APKs read</source>
-        <translation type="unfinished"></translation>
+        <translation>已读取{}个Apk</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="537"/>
         <source>APK scan failed: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Apk扫描失败:{}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="543"/>
@@ -320,7 +320,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="646"/>
         <source>Risk analysis is not available for APK files.</source>
-        <translation type="unfinished"></translation>
+        <translation>风险分析不适用于这些APk</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="683"/>
@@ -566,7 +566,7 @@
         <location filename="../../src/qtui/connect.py" line="363"/>
         <location filename="../../src/qtui/connect.py" line="378"/>
         <source>Server: stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>服务：关闭</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="292"/>
@@ -574,12 +574,12 @@
         <location filename="../../src/qtui/connect.py" line="364"/>
         <location filename="../../src/qtui/connect.py" line="379"/>
         <source>Start Server</source>
-        <translation type="unfinished"></translation>
+        <translation>开启服务</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="294"/>
         <source>Restart Server</source>
-        <translation type="unfinished"></translation>
+        <translation>重启服务</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="303"/>
@@ -925,129 +925,129 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="59"/>
         <source>Welcome to MIO-KITCHEN</source>
-        <translation type="unfinished"></translation>
+        <translation>欢迎来到MIO-KITCHEN</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="91"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>上一步</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="96"/>
         <location filename="../../src/qtui/guide_window.py" line="413"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>下一步</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="116"/>
         <source>Set Language</source>
-        <translation type="unfinished"></translation>
+        <translation>设置语言</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="117"/>
         <source>Choose your application language</source>
-        <translation type="unfinished"></translation>
+        <translation>选择您的语言</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="126"/>
         <source>Application language</source>
-        <translation type="unfinished"></translation>
+        <translation>应用语言</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="128"/>
         <source>Search languages</source>
-        <translation type="unfinished"></translation>
+        <translation>搜索语言</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="192"/>
         <source>Read Agreements</source>
-        <translation type="unfinished"></translation>
+        <translation>阅读协议</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="193"/>
         <source>Review and accept the licenses before continuing</source>
-        <translation type="unfinished"></translation>
+        <translation>阅读并同意这些协议以继续</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="217"/>
         <source>I have read and agree to the licenses</source>
-        <translation type="unfinished"></translation>
+        <translation>我已经阅读并同意这些协议</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="237"/>
         <source>Set Theme</source>
-        <translation type="unfinished">设置主题</translation>
+        <translation>设置主题</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="238"/>
         <source>Choose the appearance of MIO-KITCHEN</source>
-        <translation type="unfinished"></translation>
+        <translation>为MIO-KITCHEN选择一个外观</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="244"/>
         <source>Light</source>
-        <translation type="unfinished">亮色</translation>
+        <translation>亮色</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="245"/>
         <source>Dark</source>
-        <translation type="unfinished">暗色</translation>
+        <translation>暗色</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="246"/>
         <source>Follow System Settings</source>
-        <translation type="unfinished">跟随系统设置</translation>
+        <translation>跟随系统设置</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="311"/>
         <source>Others</source>
-        <translation type="unfinished">其他</translation>
+        <translation>其他</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="312"/>
         <source>Configure optional application defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>配置可选的程序默认值</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="322"/>
         <location filename="../../src/qtui/guide_window.py" line="389"/>
         <source>Working Folder</source>
-        <translation type="unfinished">工作目录</translation>
+        <translation>工作目录</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="323"/>
         <source>Choose</source>
-        <translation type="unfinished">选择</translation>
+        <translation>选择</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="343"/>
         <source>AI Engine</source>
-        <translation type="unfinished"></translation>
+        <translation>Ai引擎</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="344"/>
         <source>Enable the built-in AI assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>启用内置AI助手</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="351"/>
         <source>Project Structure</source>
-        <translation type="unfinished">项目结构</translation>
+        <translation>项目结构</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="366"/>
         <source>Cpio Implement</source>
-        <translation type="unfinished">Cpio 实现</translation>
+        <translation>Cpio 实现</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="386"/>
         <source>Unable to read this license file.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法读取这个协议文件</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="413"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>完成</translation>
     </message>
 </context>
 <context>
@@ -1429,7 +1429,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/log_box.py" line="29"/>
         <source>Export</source>
-        <translation type="unfinished">导出</translation>
+        <translation>导出</translation>
     </message>
 </context>
 <context>
@@ -1856,12 +1856,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="566"/>
         <source>Readonly</source>
-        <translation type="unfinished">只读</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="567"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="580"/>
@@ -1881,17 +1881,17 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="595"/>
         <source>Size in bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>字节大小</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="599"/>
         <source>Recalculate size for selected partitions</source>
-        <translation type="unfinished"></translation>
+        <translation>重新计算所选分区大小</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="600"/>
         <source>Recalculate super size</source>
-        <translation type="unfinished"></translation>
+        <translation>重新计算Super大小</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="607"/>
@@ -1901,38 +1901,38 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="611"/>
         <source>Search partitions...</source>
-        <translation type="unfinished">搜索分区...</translation>
+        <translation>搜索分区...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="615"/>
         <source>Select all</source>
-        <translation type="unfinished">全选</translation>
+        <translation>全选</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="620"/>
         <location filename="../../src/qtui/widgets.py" line="621"/>
         <source>Refresh partitions</source>
-        <translation type="unfinished"></translation>
+        <translation>刷新分区</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Name</source>
-        <translation type="unfinished">名称</translation>
+        <translation>名称</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>类型</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Size</source>
-        <translation type="unfinished">大小</translation>
+        <translation>大小</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="649"/>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>选项</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="653"/>
@@ -1949,7 +1949,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="800"/>
         <source>empty</source>
-        <translation type="unfinished"></translation>
+        <translation>空</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -2078,23 +2078,23 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="179"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>源</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="195"/>
         <source>Compressed</source>
-        <translation type="unfinished"></translation>
+        <translation>已压缩</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="196"/>
         <location filename="../../src/qtui/projects.py" line="197"/>
         <source>Unknown</source>
-        <translation type="unfinished">未知</translation>
+        <translation>未知</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="203"/>
         <source>The image is sparse, pls convert it to raw first.</source>
-        <translation type="unfinished">图像Sparse，请先将其转换为RAW图像。</translation>
+        <translation>图像Sparse，请先将其转换为RAW图像。</translation>
     </message>
 </context>
 <context>
@@ -2185,33 +2185,33 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1969"/>
         <source>Running plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>正在运行插件</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1970"/>
         <source>{} is running...</source>
-        <translation type="unfinished"></translation>
+        <translation>{} 正在运行...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1989"/>
         <location filename="../../src/qtui/plugins.py" line="2058"/>
         <source>Plugin is running...</source>
-        <translation type="unfinished"></translation>
+        <translation>插件正在运行...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2022"/>
         <source>Plugin exited with status {}.</source>
-        <translation type="unfinished"></translation>
+        <translation>插件以状态码{}退出</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2039"/>
         <source>Plugin done</source>
-        <translation type="unfinished"></translation>
+        <translation>插件完成</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2040"/>
         <source>{} finished.</source>
-        <translation type="unfinished"></translation>
+        <translation>{} 完毕.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1864"/>
@@ -2580,7 +2580,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1728"/>
         <source>make_ext4fs: file_context not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>make_ext4fs: file_context 未找到.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1847"/>
@@ -2595,7 +2595,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1867"/>
         <source>Failed to pack Ramdisk...</source>
-        <translation type="unfinished"></translation>
+        <translation>无法打包Ramdisk...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1883"/>
@@ -2763,12 +2763,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="110"/>
         <source>Check update</source>
-        <translation type="unfinished"></translation>
+        <translation>检查更新</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="131"/>
         <source>Found new version: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>发现新版本:{0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="133"/>
@@ -2783,12 +2783,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="157"/>
         <source>Update now</source>
-        <translation type="unfinished"></translation>
+        <translation>现在更新</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="158"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="161"/>
@@ -2838,13 +2838,13 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="220"/>
         <source>Downloaded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">下载</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="221"/>
         <location filename="../../src/qtui/about.py" line="230"/>
         <source>Close</source>
-        <translation type="unfinished">关闭</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="227"/>
