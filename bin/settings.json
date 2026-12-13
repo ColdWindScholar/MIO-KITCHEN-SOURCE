@@ -8,6 +8,7 @@
         "CpioImpl": "Python",
         "currentProjectName": "",
         "Language": "app_zh_CN.qm",
+        "oobeStep": "3",
         "pluginRepo": "https://raw.githubusercontent.com/ColdWindScholar/MPK_Plugins/main/",
         "ProjectStructure": "Single",
         "selinuxPatch": false,
@@ -20,6 +21,7 @@
             "Microsoft YaHei",
             "PingFang SC"
         ],
+        "ThemeColor": "#ff009faa",
         "ThemeMode": "Dark"
     }
 }

@@ -34,6 +34,7 @@ from src.qtui.plugins import PluginPage
 from src.qtui.projects import ProjectsPage
 from src.qtui.settings import SettingsPage
 from src.qtui.settings_cfg import cfg
+from src.qtui.guide_window import GuideWindow
 is_pro = False
 try:
     from src.pro.sn import v as verify
@@ -96,6 +97,9 @@ class MainWindow(FluentWindow):
         # Finish splash screen if it was created
         if self.splashScreen:
             self.splashScreen.finish()
+        if cfg.oobeStep.value != "3":
+            guide = GuideWindow(self)
+            guide.exec()
         if is_pro:
             if cfg.activeCode.value:
                 verify.verify(cfg.activeCode.value)
