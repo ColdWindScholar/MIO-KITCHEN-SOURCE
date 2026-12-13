@@ -180,7 +180,6 @@ class HomePage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("HomePage")
-        setThemeColor("#00B894")
         self._summary_threads = set()
         self._theme_styled_widgets = []
         self._init_ui()
