@@ -1163,6 +1163,17 @@ class RepoPluginCard(ExpandSettingCard):
         self.openButton = PushButton(self.tr("Download"), self)
         self.openButton.setFixedWidth(120)
         self.addWidget(self.openButton)
+        self.card.setFixedHeight(95)
+        self.card.setIconSize(48, 48)
+        self.card.expandButton.setFixedSize(58, 30)
+        self.setViewportMargins(0, self.card.height(), 0, 0)
+        self.setFixedHeight(self.card.height())
+        content_font = self.card.contentLabel.font()
+        content_font.setPixelSize(12)
+        self.card.contentLabel.setFont(content_font)
+        self.card.contentLabel.setStyleSheet(
+            self.card.contentLabel.styleSheet() + "\nfont-size: 12px;"
+        )
 
         self.details = CardWidget(self.view)
         self.details.setObjectName("RepositoryPluginDetails")
@@ -1228,7 +1239,7 @@ class RepoPluginCard(ExpandSettingCard):
             dependency_heading.setStyleSheet("font-weight: 600;")
             details_layout.addWidget(dependency_heading)
             dependency_list = BodyLabel(
-                "  ·  ".join(str(dependency) for dependency in dependencies),
+                " ".join(dependencies),
                 self.details,
             )
             dependency_list.setWordWrap(True)
