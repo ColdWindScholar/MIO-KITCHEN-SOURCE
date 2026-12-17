@@ -6,12 +6,12 @@
     <message>
         <location filename="../../src/qtui/about.py" line="442"/>
         <source>Update check failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка проверки обновления</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="475"/>
         <source>- Focus on Android ROM modification -</source>
-        <translation>Сосредоточьтесь на модификации ПЗУ Android</translation>
+        <translation>- Сосредоточьтесь на модификации ПЗУ Android -</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="495"/>
@@ -56,12 +56,12 @@
     <message>
         <location filename="../../src/qtui/about.py" line="575"/>
         <source>GitHub: MIO-KITCHEN-SOURCE</source>
-        <translation type="unfinished">GitHub: MIO-KITCHEN-SOURCE</translation>
+        <translation>GitHub: MIO-KITCHEN-SOURCE</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="578"/>
         <source>Check for updates</source>
-        <translation type="unfinished"></translation>
+        <translation>Проверить наличие обновлений</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="581"/>
@@ -119,7 +119,7 @@
         <location filename="../../src/qtui/apk_manager.py" line="228"/>
         <location filename="../../src/qtui/apk_manager.py" line="273"/>
         <source>Apps</source>
-        <translation>Apps</translation>
+        <translation>Приложения</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="233"/>
@@ -259,7 +259,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="483"/>
         <source>APK scan will start when this page is opened.</source>
-        <translation type="unfinished"></translation>
+        <translation>Сканирование APK начнется при открытии этой страницы.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="500"/>
@@ -294,7 +294,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="571"/>
         <source>App</source>
-        <translation>App</translation>
+        <translation>Приложение</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="572"/>
@@ -431,7 +431,7 @@
     <name>AppCard</name>
     <message>
         <source>Run</source>
-        <translation type="vanished">Запустить</translation>
+        <translation>Запустить</translation>
     </message>
 </context>
 <context>
@@ -566,7 +566,7 @@
         <location filename="../../src/qtui/connect.py" line="363"/>
         <location filename="../../src/qtui/connect.py" line="378"/>
         <source>Server: stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Сервер: остановлен</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="292"/>
@@ -574,50 +574,50 @@
         <location filename="../../src/qtui/connect.py" line="364"/>
         <location filename="../../src/qtui/connect.py" line="379"/>
         <source>Start Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Запустить сервер</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="294"/>
         <source>Restart Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Перезапустить сервер</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="303"/>
         <location filename="../../src/qtui/connect.py" line="402"/>
         <location filename="../../src/qtui/connect.py" line="417"/>
         <source>MCP Server: stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Сервер MCP: остановлен</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="304"/>
         <location filename="../../src/qtui/connect.py" line="403"/>
         <location filename="../../src/qtui/connect.py" line="418"/>
         <source>Start MCP Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Запустить сервер MCP</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="349"/>
         <source>Server: Running</source>
-        <translation type="unfinished"></translation>
+        <translation>Сервер: запущен</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="350"/>
         <source>Stop Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Остановить сервер</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="407"/>
         <source>MCP Server: running</source>
-        <translation type="unfinished"></translation>
+        <translation>Сервер MCP: запущен</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="408"/>
         <source>Stop MCP Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Остановить сервер MCP</translation>
     </message>
     <message>
         <source>Close websocket connect.</source>
-        <translation type="vanished">Закрыть соединение по веб-сокету.</translation>
+        <translation>Закрыть соединение по веб-сокету.</translation>
     </message>
 </context>
 <context>
@@ -658,7 +658,7 @@
     <message>
         <location filename="../../src/qtui/plugin_decrypt_xtc_xml.py" line="21"/>
         <source>Path</source>
-        <translation>Патч</translation>
+        <translation>Путь</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_decrypt_xtc_xml.py" line="27"/>
@@ -703,7 +703,7 @@ The tool will automatically find and edit the fstab files.</source>
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="48"/>
         <source>Name</source>
-        <translation>мяName</translation>
+        <translation>Имя</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_dis_avb_in_fstab.py" line="48"/>
@@ -884,7 +884,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugin_get_file_info.py" line="115"/>
         <source>Path:</source>
-        <translation>Патч:</translation>
+        <translation>Путь:</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugin_get_file_info.py" line="116"/>
@@ -925,129 +925,129 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="59"/>
         <source>Welcome to MIO-KITCHEN</source>
-        <translation type="unfinished"></translation>
+        <translation>Добро пожаловать в MIO-KITCHEN</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="91"/>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Предыдущий</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="96"/>
         <location filename="../../src/qtui/guide_window.py" line="413"/>
         <source>Next</source>
-        <translation type="unfinished"></translation>
+        <translation>Следующий</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="116"/>
         <source>Set Language</source>
-        <translation type="unfinished"></translation>
+        <translation>Установить язык</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="117"/>
         <source>Choose your application language</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите язык приложения</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="126"/>
         <source>Application language</source>
-        <translation type="unfinished"></translation>
+        <translation>Язык приложения</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="128"/>
         <source>Search languages</source>
-        <translation type="unfinished"></translation>
+        <translation>Поиск по языкам</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="192"/>
         <source>Read Agreements</source>
-        <translation type="unfinished"></translation>
+        <translation>Читать соглашения</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="193"/>
         <source>Review and accept the licenses before continuing</source>
-        <translation type="unfinished"></translation>
+        <translation>Ознакомьтесь с лицензиями и примите их, прежде чем продолжить</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="217"/>
         <source>I have read and agree to the licenses</source>
-        <translation type="unfinished"></translation>
+        <translation>Я прочитал и согласен с условиями лицензий</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="237"/>
         <source>Set Theme</source>
-        <translation type="unfinished">Установить тему</translation>
+        <translation>Установить тему</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="238"/>
         <source>Choose the appearance of MIO-KITCHEN</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите внешний вид MIO-KITCHEN</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="244"/>
         <source>Light</source>
-        <translation type="unfinished">Светлая</translation>
+        <translation>Светлая</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="245"/>
         <source>Dark</source>
-        <translation type="unfinished">Тёмная</translation>
+        <translation>Тёмная</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="246"/>
         <source>Follow System Settings</source>
-        <translation type="unfinished">Как в системе</translation>
+        <translation>Как в системе</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="311"/>
         <source>Others</source>
-        <translation type="unfinished">Другие</translation>
+        <translation>Другие</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="312"/>
         <source>Configure optional application defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Настроить дополнительные значения по умолчанию для приложений</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="322"/>
         <location filename="../../src/qtui/guide_window.py" line="389"/>
         <source>Working Folder</source>
-        <translation type="unfinished">Рабочая папка</translation>
+        <translation>Рабочая папка</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="323"/>
         <source>Choose</source>
-        <translation type="unfinished">Выбрать</translation>
+        <translation>Выбрать</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="343"/>
         <source>AI Engine</source>
-        <translation type="unfinished"></translation>
+        <translation>Движок ИИ</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="344"/>
         <source>Enable the built-in AI assistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Включить встроенного ИИ-помощника</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="351"/>
         <source>Project Structure</source>
-        <translation type="unfinished">Структура проекта</translation>
+        <translation>Структура проекта</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="366"/>
         <source>Cpio Implement</source>
-        <translation type="unfinished">Внедрение Cpio</translation>
+        <translation>Внедрение Cpio</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="386"/>
         <source>Unable to read this license file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось прочитать этот файл лицензии.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/guide_window.py" line="413"/>
         <source>Finish</source>
-        <translation type="unfinished"></translation>
+        <translation>Финиш</translation>
     </message>
 </context>
 <context>
@@ -1059,19 +1059,19 @@ or click to select a file</source>
     </message>
     <message>
         <source>Ambassador: KeMiaoJiang</source>
-        <translation type="vanished">Посол: КэМяоЦзян</translation>
+        <translation>Представитель: КэМяоЦзян</translation>
     </message>
     <message>
         <source>Painter: HY-惠</source>
-        <translation type="vanished">Художник: ПРИВЕТ-惠</translation>
+        <translation>Художник: ПРИВЕТ-惠</translation>
     </message>
     <message>
         <source>Welcome To MIO-KITCHEN</source>
-        <translation type="vanished">Добро пожаловать в MIO-KITCHEN</translation>
+        <translation>Добро пожаловать в MIO-KITCHEN</translation>
     </message>
     <message>
         <source>Campaign &amp; Community</source>
-        <translation type="vanished">Кампания &amp;amp; сообщество</translation>
+        <translation>Кампания &amp;amp; сообщество</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="537"/>
@@ -1090,7 +1090,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>{time_greeting} Need me to unpack some partitions? :&gt;</source>
-        <translation type="vanished">{time_greeting} Нужно распаковать какие-то разделы? :&amp;gt;</translation>
+        <translation>{time_greeting} Нужно распаковать какие-то разделы? :&amp;gt;</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="201"/>
@@ -1175,20 +1175,20 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/home.py" line="401"/>
         <source>Scanning...</source>
-        <translation type="unfinished"></translation>
+        <translation>Сканирование...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="401"/>
         <location filename="../../src/qtui/home.py" line="434"/>
         <location filename="../../src/qtui/home.py" line="448"/>
         <source>Not scanned</source>
-        <translation type="unfinished"></translation>
+        <translation>Не отсканировано</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="402"/>
         <location filename="../../src/qtui/home.py" line="450"/>
         <source>Path</source>
-        <translation>Патч</translation>
+        <translation>Путь</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="435"/>
@@ -1208,7 +1208,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/home.py" line="464"/>
         <source>Scan detailed info to find build.prop</source>
-        <translation type="unfinished"></translation>
+        <translation>Просканируйте подробную информацию, чтобы найти build.prop</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="486"/>
@@ -1293,7 +1293,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/home.py" line="549"/>
         <source>Unpacking roms...</source>
-        <translation>Распаковываю roms...</translation>
+        <translation>Распаковывка roms...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="550"/>
@@ -1303,7 +1303,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/home.py" line="558"/>
         <source>Wahh! Poke limit exceeded! Stop it, it tickles too much~! ヽ(≧Д≦)ノ</source>
-        <translation>Вааа! Лимит тычков превышен! Прекрати, щекотно же~! ヽ(≧Д≦)ノ</translation>
+        <translation>У-у-ух! Лимит тычков превышен! Прекрати, щекотно же~! ヽ(≧Д≦)ノ</translation>
     </message>
     <message>
         <location filename="../../src/qtui/home.py" line="554"/>
@@ -1405,7 +1405,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/log_box.py" line="29"/>
         <source>Export</source>
-        <translation type="unfinished">Экспорт</translation>
+        <translation>Экспорт</translation>
     </message>
 </context>
 <context>
@@ -1492,7 +1492,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/tool.py" line="192"/>
         <source>About</source>
-        <translation>Около</translation>
+        <translation>О программе</translation>
     </message>
     <message>
         <location filename="../../src/qtui/tool.py" line="193"/>
@@ -1704,7 +1704,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="324"/>
         <source>Pack</source>
-        <translation>Упаковка</translation>
+        <translation>Собрать</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="325"/>
@@ -1719,7 +1719,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="355"/>
         <source>Packing with:</source>
-        <translation>Упаковать с:</translation>
+        <translation>Собрать с:</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="358"/>
@@ -1832,12 +1832,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="566"/>
         <source>Readonly</source>
-        <translation type="unfinished">Только чтение</translation>
+        <translation>Только чтение</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="567"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Нет</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="580"/>
@@ -1857,17 +1857,17 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="595"/>
         <source>Size in bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>Размер в байтах</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="599"/>
         <source>Recalculate size for selected partitions</source>
-        <translation type="unfinished"></translation>
+        <translation>Пересчитать размер для выбранных разделов</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="600"/>
         <source>Recalculate super size</source>
-        <translation type="unfinished"></translation>
+        <translation>Пересчитать размер super</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="607"/>
@@ -1877,38 +1877,38 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="611"/>
         <source>Search partitions...</source>
-        <translation type="unfinished">Поиск разделов...</translation>
+        <translation>Поиск разделов...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="615"/>
         <source>Select all</source>
-        <translation type="unfinished">Выбрать все</translation>
+        <translation>Выбрать все</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="620"/>
         <location filename="../../src/qtui/widgets.py" line="621"/>
         <source>Refresh partitions</source>
-        <translation type="unfinished"></translation>
+        <translation>Обновить разделы</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Type</source>
-        <translation type="unfinished">Тип</translation>
+        <translation>Тип</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="628"/>
         <source>Size</source>
-        <translation type="unfinished">Размер</translation>
+        <translation>Размер</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="649"/>
         <source>Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Опции</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="653"/>
@@ -1925,11 +1925,11 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="800"/>
         <source>empty</source>
-        <translation type="unfinished"></translation>
+        <translation>пустой</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation type="vanished">Освежить</translation>
+        <translation>Освежить</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="665"/>
@@ -1940,7 +1940,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="673"/>
         <source>Pack</source>
-        <translation>Упаковка</translation>
+        <translation>Собрать</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="674"/>
@@ -1950,7 +1950,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/widgets.py" line="761"/>
         <source>Running</source>
-        <translation>Выполняющий</translation>
+        <translation>Запущенный</translation>
     </message>
     <message>
         <location filename="../../src/qtui/widgets.py" line="777"/>
@@ -2054,23 +2054,23 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="179"/>
         <source>Source</source>
-        <translation type="unfinished"></translation>
+        <translation>Исходный</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="195"/>
         <source>Compressed</source>
-        <translation type="unfinished"></translation>
+        <translation>Сжатый</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="196"/>
         <location filename="../../src/qtui/projects.py" line="197"/>
         <source>Unknown</source>
-        <translation type="unfinished">Неизвестный</translation>
+        <translation>Неизвестный</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="203"/>
         <source>The image is sparse, pls convert it to raw first.</source>
-        <translation type="unfinished">Изображение разреженное, пожалуйста, сначала конвертируйте его в RAW.</translation>
+        <translation>Изображение разреженное, пожалуйста, сначала конвертируйте его в RAW.</translation>
     </message>
 </context>
 <context>
@@ -2082,7 +2082,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>Manage your additions</source>
-        <translation type="vanished">Управление вашими дополнениями</translation>
+        <translation>Управление вашими дополнениями</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1634"/>
@@ -2091,7 +2091,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>Mpk Store</source>
-        <translation type="vanished">Магазин Mpk</translation>
+        <translation>Магазин Mpk</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1629"/>
@@ -2136,12 +2136,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1802"/>
         <source>Reinstall</source>
-        <translation>Переустановить</translation>
+        <translation>Установлено</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1851"/>
         <source>Success</source>
-        <translation>Успех</translation>
+        <translation>Успешно</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1852"/>
@@ -2197,33 +2197,33 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1969"/>
         <source>Running plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Запуск плагина</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1970"/>
         <source>{} is running...</source>
-        <translation type="unfinished"></translation>
+        <translation>{} выполняется...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1989"/>
         <location filename="../../src/qtui/plugins.py" line="2058"/>
         <source>Plugin is running...</source>
-        <translation type="unfinished"></translation>
+        <translation>Плагин запущен...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2022"/>
         <source>Plugin exited with status {}.</source>
-        <translation type="unfinished"></translation>
+        <translation>Плагин завершил работу со статусом {}.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2039"/>
         <source>Plugin done</source>
-        <translation type="unfinished"></translation>
+        <translation>Плагин готов</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="2040"/>
         <source>{} finished.</source>
-        <translation type="unfinished"></translation>
+        <translation>{} готово.</translation>
     </message>
 </context>
 <context>
@@ -2342,7 +2342,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>Project Manage</source>
-        <translation type="vanished">Менеджер Проекта</translation>
+        <translation>Менеджер Проекта</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1082"/>
@@ -2377,7 +2377,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1144"/>
         <source>Failed to refresh partition list: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось обновить список разделов: {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1156"/>
@@ -2436,15 +2436,15 @@ or click to select a file</source>
     </message>
     <message>
         <source>Unpack Image</source>
-        <translation type="vanished">Распаковать Image</translation>
+        <translation>Распаковать Image</translation>
     </message>
     <message>
         <source>Pack Image</source>
-        <translation type="vanished">Собрать Image</translation>
+        <translation>Собрать Image</translation>
     </message>
     <message>
         <source>Copy &quot;{}&quot;</source>
-        <translation type="vanished">Копировать &quot;{}&quot;</translation>
+        <translation>Копировать &quot;{}&quot;</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1232"/>
@@ -2453,7 +2453,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>Remove from List</source>
-        <translation type="vanished">Удалить из списка</translation>
+        <translation>Удалить из списка</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1310"/>
@@ -2560,7 +2560,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1728"/>
         <source>make_ext4fs: file_context not found.</source>
-        <translation type="unfinished"></translation>
+        <translation>make_ext4fs: file_context не найден.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1839"/>
@@ -2580,7 +2580,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1867"/>
         <source>Failed to pack Ramdisk...</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось упаковать Ramdisk...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1883"/>
@@ -2619,7 +2619,7 @@ or click to select a file</source>
     </message>
     <message>
         <source>The image is sparse, pls convert it to raw first.</source>
-        <translation type="vanished">Изображение разреженное, пожалуйста, сначала конвертируйте его в RAW.</translation>
+        <translation>Изображение разреженное, пожалуйста, сначала конвертируйте его в RAW.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="2151"/>
@@ -2659,42 +2659,42 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/projects.py" line="1224"/>
         <source>Unpack {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Распаковать {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1227"/>
         <source>Pack {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Собрать {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1234"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1239"/>
         <source>Partitions inside this container cannot be deleted individually</source>
-        <translation type="unfinished"></translation>
+        <translation>Разделы внутри этого контейнера нельзя удалить по отдельности</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1257"/>
         <source>Invalid partition path</source>
-        <translation type="unfinished"></translation>
+        <translation>Недопустимый путь к разделу</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1260"/>
         <source>File does not exist: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл не существует: {</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1265"/>
         <source>Delete &apos;{}&apos; from disk?</source>
-        <translation type="unfinished"></translation>
+        <translation>Удалить &apos;{}&apos; с диска?</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1277"/>
         <source>Failed to delete &apos;{}&apos;: {}</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось удалить &apos;{}&apos;: {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1619"/>
@@ -2703,19 +2703,19 @@ or click to select a file</source>
     </message>
     <message>
         <source>Format Convertion</source>
-        <translation type="vanished">Преобразование формата</translation>
+        <translation>Преобразование формата</translation>
     </message>
     <message>
         <source>APK Manager</source>
-        <translation type="vanished">Менеджер APK</translation>
+        <translation>Менеджер APK</translation>
     </message>
     <message>
         <source>Work path does not exist</source>
-        <translation type="vanished">Рабочий путь не существует</translation>
+        <translation>Рабочий путь не существует</translation>
     </message>
     <message>
         <source>Projects</source>
-        <translation type="vanished">Проекты</translation>
+        <translation>Проекты</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="1644"/>
@@ -2730,11 +2730,11 @@ or click to select a file</source>
     </message>
     <message>
         <source>Warning:file_context not found!!!</source>
-        <translation type="vanished">Предупреждение: file_context не найден!!!</translation>
+        <translation>Предупреждение: file_context не найден!!!</translation>
     </message>
     <message>
         <source>transferfile&apos;s missing</source>
-        <translation type="vanished">файл для передачи&amp;amp;apos;s отсутствует</translation>
+        <translation>файл для передачи&amp;amp;apos;s отсутствует</translation>
     </message>
     <message>
         <location filename="../../src/qtui/projects.py" line="2387"/>
@@ -2747,98 +2747,98 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="110"/>
         <source>Check update</source>
-        <translation type="unfinished"></translation>
+        <translation>Проверить обновление</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="131"/>
         <source>Found new version: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Обнаружена новая версия: {0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="133"/>
         <source>Your version is already the latest!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ваша версия уже последняя!</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="145"/>
         <source>No release notes provided.</source>
-        <translation type="unfinished"></translation>
+        <translation>Примечания к выпуску отсутствуют.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="157"/>
         <source>Update now</source>
-        <translation type="unfinished"></translation>
+        <translation>Обновить сейчас</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="158"/>
         <source>Cancel</source>
-        <translation type="unfinished">Отменить</translation>
+        <translation>Отменить</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="161"/>
         <source>You are already using the latest version.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вы уже используете последнюю версию.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="164"/>
         <source>No download is available for this platform.</source>
-        <translation type="unfinished"></translation>
+        <translation>Для этой платформы нет доступных загрузок.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="178"/>
         <source>The release asset has an invalid filename.</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя файла релиза имеет недопустимое значение.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="186"/>
         <source>Starting download…</source>
-        <translation type="unfinished"></translation>
+        <translation>Начинается загрузка…</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="188"/>
         <source>Downloading…</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка…</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="189"/>
         <source>Cancel download</source>
-        <translation type="unfinished"></translation>
+        <translation>Отменить загрузку</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="207"/>
         <source>Downloading: {0} / {1} bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка: {0} / {1} байт</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="212"/>
         <source>Downloading: {0} bytes</source>
-        <translation type="unfinished"></translation>
+        <translation>Загрузка: {0} байт</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="219"/>
         <source>Downloaded to: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Скачано на: {0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="220"/>
         <source>Downloaded</source>
-        <translation type="unfinished"></translation>
+        <translation>Загруженный</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="221"/>
         <location filename="../../src/qtui/about.py" line="230"/>
         <source>Close</source>
-        <translation type="unfinished">Закрыть</translation>
+        <translation>Закрыть</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="227"/>
         <source>Download failed: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка загрузки: {0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="239"/>
         <source>Cancelling download…</source>
-        <translation type="unfinished"></translation>
+        <translation>Отмена загрузки…</translation>
     </message>
 </context>
 <context>
@@ -3109,7 +3109,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/settings.py" line="118"/>
         <source>Unpack images directly.</source>
-        <translation>Распаковывайте изображения напрямую.</translation>
+        <translation>Распаковать изображения напрямую.</translation>
     </message>
     <message>
         <location filename="../../src/qtui/settings.py" line="125"/>
@@ -3203,31 +3203,31 @@ or click to select a file</source>
     <name>self.master</name>
     <message>
         <source>Download ROM</source>
-        <translation type="vanished">Скачать ПЗУ</translation>
+        <translation>Скачать ПЗУ</translation>
     </message>
     <message>
         <source>Get File Info</source>
-        <translation type="vanished">Получить информацию о файле</translation>
+        <translation>Получить информацию о файле</translation>
     </message>
     <message>
         <source>Byte Calculator</source>
-        <translation type="vanished">Калькулятор байтов</translation>
+        <translation>Калькулятор байтов</translation>
     </message>
     <message>
         <source>Allow Selinux Audit</source>
-        <translation type="vanished">Разрешить аудит Selinux</translation>
+        <translation>Разрешить аудит Selinux</translation>
     </message>
     <message>
         <source>Disable avb in fstab</source>
-        <translation type="vanished">Отключить avb в fstab</translation>
+        <translation>Отключить avb в fstab</translation>
     </message>
     <message>
         <source>Disable Encryption</source>
-        <translation type="vanished">Отключить шифрование</translation>
+        <translation>Отключить шифрование</translation>
     </message>
     <message>
         <source>Trim Raw Image</source>
-        <translation type="vanished">Обрезать необработанное изображение</translation>
+        <translation>Обрезать необработанное изображение</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="344"/>
@@ -3264,19 +3264,19 @@ or click to select a file</source>
     </message>
     <message>
         <source>Merge Qualcomm Image</source>
-        <translation type="vanished">Объединить изображение Qualcomm</translation>
+        <translation>Объединить изображение Qualcomm</translation>
     </message>
     <message>
         <source>Merge Super</source>
-        <translation type="vanished">Объеденить Super</translation>
+        <translation>Объеденить Super</translation>
     </message>
     <message>
         <source>Decrypt xtc xml</source>
-        <translation type="vanished">Расшифровать xtc xml</translation>
+        <translation>Расшифровать xtc xml</translation>
     </message>
     <message>
         <source>Mtk Port Tool</source>
-        <translation type="vanished">Инструмент Порт Mtk</translation>
+        <translation>Инструмент Порт Mtk</translation>
     </message>
 </context>
 </TS>
