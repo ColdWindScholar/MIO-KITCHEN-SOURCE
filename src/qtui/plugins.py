@@ -60,7 +60,7 @@ module_error_codes = ModuleErrorCodes
 
 class PluginShellWorker(QThread):
     output_received = Signal(str)
-    run_finished = Signal(bool, str)
+    run_finished = Signal(bool, int, str)
 
     def __init__(self, command: list[str], environment: dict[str, str]):
         super().__init__()
@@ -88,7 +88,7 @@ class PluginShellWorker(QThread):
             if process is not None and process.poll() is None:
                 process.terminate()
                 process.wait()
-            self.run_finished.emit(False, str(e) or repr(e))
+            self.run_finished.emit(False, -1, str(e) or repr(e))
             return
         finally:
             if process is not None:
@@ -97,42 +97,47 @@ class PluginShellWorker(QThread):
                 if process.stdout:
                     process.stdout.close()
 
-        self.run_finished.emit(
-            exit_code == 0,
-            "" if exit_code == 0 else f"Plugin exited with status {exit_code}."
-        )
+        self.run_finished.emit(exit_code == 0, exit_code, "")
 
 
 class PluginOutputDialog(MessageBoxBase):
     def __init__(self, name: str, parent=None):
         super().__init__(parent)
-        self.setWindowTitle(self.tr("Plugin output: {}").format(name))
-        progress_layout = QHBoxLayout()
+        self.setWindowTitle(name)
+        self.viewLayout.addWidget(SubtitleLabel(name, self))
         self.progress_ring = IndeterminateProgressRing(self)
         self.progress_ring.setFixedSize(20, 20)
-        self.status_label = BodyLabel(self.tr("Plugin is running..."), self)
-        progress_layout.addWidget(self.progress_ring)
-        progress_layout.addWidget(self.status_label)
-        progress_layout.addStretch()
-        self.viewLayout.addLayout(progress_layout)
 
         self.log_box = LogMessageBoxBase(self)
         self.log_box.text_edit.setMinimumHeight(260)
         self.viewLayout.addWidget(self.log_box)
-        self.cancelButton.setText(self.tr("Close"))
-        self.cancelButton.setEnabled(False)
-        self.yesButton.hide()
+        self.status_label = BodyLabel(self.tr("Plugin is running..."), self)
+        status_layout = QHBoxLayout()
+        status_layout.addWidget(self.status_label)
+        status_layout.addStretch()
+        status_layout.addWidget(self.progress_ring)
+        self.viewLayout.addLayout(status_layout)
+        self.yesButton.setText(self.tr("Close"))
+        self.yesButton.setEnabled(False)
+        self.cancelButton.hide()
         self.widget.setMinimumWidth(520)
 
     def append_log(self, text: str):
         self.log_box.append_log("INFO", text.rstrip("\r\n"))
 
-    def finish(self, success: bool):
+    def finish(self, success: bool, exit_code: int, message: str):
         self.progress_ring.hide()
-        self.status_label.setText(
-            self.tr("Plugin finished") if success else self.tr("Plugin failed")
-        )
-        self.cancelButton.setEnabled(True)
+        if success:
+            status = self.tr("Completed (exit code: {})").format(exit_code)
+            color = "#16a34a"
+        else:
+            status = self.tr("Failed (exit code: {})").format(exit_code)
+            if message:
+                status = f"{status}: {message}"
+            color = "#dc2626"
+        self.status_label.setText(status)
+        self.status_label.setStyleSheet(f"color: {color};")
+        self.yesButton.setEnabled(True)
 
 
 class ParseMessageBox(MessageBoxBase):
@@ -1605,7 +1610,7 @@ class Events(QObject):
 events = Events()
 class PluginPage(QWidget):
     plugin_output = Signal(str, str)
-    plugin_completed = Signal(str, bool, str)
+    plugin_completed = Signal(str, bool, int, str)
     plugin_worker_stopped = Signal(str)
 
     def __init__(self, parent=None):
@@ -2002,8 +2007,8 @@ class PluginPage(QWidget):
                     lambda text, run_id=run_id: self.plugin_output.emit(run_id, text)
                 )
                 result.run_finished.connect(
-                    lambda success, message, run_id=run_id: self.plugin_completed.emit(
-                        run_id, success, message
+                    lambda success, exit_code, message, run_id=run_id: self.plugin_completed.emit(
+                        run_id, success, exit_code, message
                     )
                 )
                 result.finished.connect(
@@ -2032,13 +2037,13 @@ class PluginPage(QWidget):
         if state["output_window"] and isValid(state["output_window"]):
             state["output_window"].append_log(text)
 
-    def _complete_plugin_run(self, run_id: str, success: bool, _message: str):
+    def _complete_plugin_run(self, run_id: str, success: bool, exit_code: int, message: str):
         state = self.plugin_runs.get(run_id)
         if not state or state["completed"]:
             return
         state["completed"] = True
         if isValid(state["output_window"]):
-            state["output_window"].finish(success)
+            state["output_window"].finish(success, exit_code, message)
         events.show_info_bar.emit(
             self.tr("Plugin done" if success else "Plugin failed"),
             self.tr("{} finished.").format(state["name"]),
