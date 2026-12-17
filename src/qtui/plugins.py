@@ -16,7 +16,7 @@ import requests
 from PySide6.QtCore import Qt, QObject, Signal, QThread
 from PySide6.QtGui import QColor
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout, QLabel, QPlainTextEdit
+from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout
 from PySide6.QtWidgets import QSizePolicy
 from PySide6.QtWidgets import QWidget, QFileDialog, QStackedWidget
 from shiboken6 import isValid
@@ -25,7 +25,7 @@ from qfluentwidgets import IconWidget, CardWidget, BodyLabel, FluentIcon, Scroll
     GroupHeaderCardWidget, LineEdit, SwitchButton, RadioButton, SegmentedWidget, InfoBarIcon
 from qfluentwidgets import (MessageBoxBase, SubtitleLabel, CaptionLabel, TextBrowser,
                             PushButton)
-from qfluentwidgets import (ProgressBar, ImageLabel)
+from qfluentwidgets import (ProgressBar, ImageLabel, IndeterminateProgressRing)
 
 from src.qtui.widgets import GenericTaskWorker
 from src.core import imp
@@ -50,6 +50,7 @@ from src.qtui.plugin_magisk_patch import MagiskPatchDialog
 from src.qtui.plugin_merge_qcom_partitions import MergeQualcommImageMessageBox
 from src.qtui.plugin_merge_super import MergeImageDialog
 from src.qtui.plugin_trim_raw_image import TrimRawImageMessageBox
+from src.qtui.log_box import LogMessageBoxBase
 from src.qtui.projects import project_manger
 from src.qtui.settings import cfg
 
@@ -106,20 +107,32 @@ class PluginOutputDialog(MessageBoxBase):
     def __init__(self, name: str, parent=None):
         super().__init__(parent)
         self.setWindowTitle(self.tr("Plugin output: {}").format(name))
-        self.status_label = QLabel(self.tr("Plugin is running..."), self)
-        self.output = QPlainTextEdit(self)
-        self.output.setReadOnly(True)
-        self.output.setMinimumHeight(260)
-        self.viewLayout.addWidget(self.status_label)
-        self.viewLayout.addWidget(self.output)
+        progress_layout = QHBoxLayout()
+        self.progress_ring = IndeterminateProgressRing(self)
+        self.progress_ring.setFixedSize(20, 20)
+        self.status_label = BodyLabel(self.tr("Plugin is running..."), self)
+        progress_layout.addWidget(self.progress_ring)
+        progress_layout.addWidget(self.status_label)
+        progress_layout.addStretch()
+        self.viewLayout.addLayout(progress_layout)
+
+        self.log_box = LogMessageBoxBase(self)
+        self.log_box.text_edit.setMinimumHeight(260)
+        self.viewLayout.addWidget(self.log_box)
         self.cancelButton.setText(self.tr("Close"))
+        self.cancelButton.setEnabled(False)
         self.yesButton.hide()
         self.widget.setMinimumWidth(520)
 
-    def set_output(self, text: str):
-        self.output.setPlainText(text)
-        scrollbar = self.output.verticalScrollBar()
-        scrollbar.setValue(scrollbar.maximum())
+    def append_log(self, text: str):
+        self.log_box.append_log("INFO", text.rstrip("\r\n"))
+
+    def finish(self, success: bool):
+        self.progress_ring.hide()
+        self.status_label.setText(
+            self.tr("Plugin finished") if success else self.tr("Plugin failed")
+        )
+        self.cancelButton.setEnabled(True)
 
 
 class ParseMessageBox(MessageBoxBase):
@@ -1970,8 +1983,6 @@ class PluginPage(QWidget):
     def exec_plugin(self, plugin_id):
         run_id = utils.v_code(10)
         name = module_manager.get_name(plugin_id)
-        output_window = None
-        run_log = StringIO()
         success = True
         try:
             result = module_manager.run(plugin_id, async_shell=True)
@@ -1984,7 +1995,6 @@ class PluginPage(QWidget):
                     "worker": result,
                     "output_window": output_window,
                     "name": name,
-                    "log": run_log,
                     "completed": False,
                     "stopped": False
                 }
@@ -2019,22 +2029,16 @@ class PluginPage(QWidget):
         state = self.plugin_runs.get(run_id)
         if not state or state["completed"]:
             return
-        log = state["log"]
-        log.write(text)
-        content = log.getvalue()
-        if len(content) > 4000:
-            content = content[-4000:]
-            log.seek(0)
-            log.truncate()
-            log.write(content)
         if state["output_window"] and isValid(state["output_window"]):
-            state["output_window"].set_output(content)
+            state["output_window"].append_log(text)
 
     def _complete_plugin_run(self, run_id: str, success: bool, _message: str):
         state = self.plugin_runs.get(run_id)
         if not state or state["completed"]:
             return
         state["completed"] = True
+        if isValid(state["output_window"]):
+            state["output_window"].finish(success)
         events.show_info_bar.emit(
             self.tr("Plugin done" if success else "Plugin failed"),
             self.tr("{} finished.").format(state["name"]),
