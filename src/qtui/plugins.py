@@ -762,8 +762,6 @@ class UninstallMpk(MessageBoxBase):
 
         # Build dynamic content warning strings
         plugin_name = self.value2 or self.value
-        if plugin_name is None:
-            plugin_name = self.tr("Unknown Plugin")
 
         if not self.value:
             message_text = self.tr("Please select a plugin!")
