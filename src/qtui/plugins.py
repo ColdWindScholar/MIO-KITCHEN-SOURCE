@@ -22,7 +22,8 @@ from PySide6.QtWidgets import QWidget, QFileDialog, QStackedWidget
 from shiboken6 import isValid
 from qfluentwidgets import IconWidget, CardWidget, BodyLabel, FluentIcon, ScrollArea, \
     SearchLineEdit, TitleLabel, TransparentDropDownToolButton, RoundMenu, Action, InfoBar, InfoBarPosition, \
-    GroupHeaderCardWidget, LineEdit, SwitchButton, RadioButton, SegmentedWidget, InfoBarIcon
+    GroupHeaderCardWidget, LineEdit, SwitchButton, RadioButton, SegmentedWidget, InfoBarIcon, \
+    ExpandSettingCard
 from qfluentwidgets import (MessageBoxBase, SubtitleLabel, CaptionLabel, TextBrowser,
                             PushButton)
 from qfluentwidgets import (ProgressBar, ImageLabel, IndeterminateProgressRing)
@@ -1148,6 +1149,55 @@ class AppCardRich(CardWidget):
         self.hBoxLayout.addWidget(self.moreButton, 0, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
 
+class RepoPluginCard(ExpandSettingCard):
+    """Collapsible Fluent card for a plugin repository entry."""
+
+    def __init__(self, plugin_info: dict, parent=None):
+        super().__init__(
+            FluentIcon.APPLICATION,
+            plugin_info.get("name", plugin_info.get("id", "")),
+            plugin_info.get("system", ""),
+            parent,
+        )
+        self.plugin_info = plugin_info
+        self.openButton = PushButton(self.tr("Download"), self)
+        self.openButton.setFixedWidth(120)
+        self.addWidget(self.openButton)
+
+        self.details = CardWidget(self.view)
+        details_layout = QVBoxLayout(self.details)
+        details_layout.setContentsMargins(14, 12, 14, 12)
+        details_layout.setSpacing(8)
+        self._add_detail(details_layout, self.tr("Author"), plugin_info.get("author", self.tr("Unknown")))
+        self._add_detail(details_layout, self.tr("Version"), plugin_info.get("version", self.tr("Unknown")))
+        self._add_detail(details_layout, self.tr("Supported system"), plugin_info.get("system", self.tr("Unknown")))
+        self._add_detail(details_layout, self.tr("Package size"), utils.hum_convert(plugin_info.get("size", 0)))
+        self._add_detail(details_layout, self.tr("Plugin ID"), plugin_info.get("id", self.tr("Unknown")))
+
+        description = BodyLabel(plugin_info.get("desc", ""), self.details)
+        description.setWordWrap(True)
+        details_layout.addWidget(description)
+        dependencies = plugin_info.get("depend", [])
+        if dependencies:
+            self._add_detail(
+                details_layout,
+                self.tr("Dependencies"),
+                ", ".join(str(dependency) for dependency in dependencies),
+            )
+
+        self.viewLayout.addWidget(self.details)
+        self._adjustViewSize()
+
+    def _add_detail(self, layout, title, value):
+        row = QHBoxLayout()
+        label = CaptionLabel(f"{title}:", self.details)
+        value_label = BodyLabel(str(value), self.details)
+        value_label.setWordWrap(True)
+        row.addWidget(label)
+        row.addWidget(value_label, 1)
+        layout.addLayout(row)
+
+
 class RomDownloadWorker(QThread):
     progress = Signal(int, int)
     completed = Signal(str)
@@ -1814,14 +1864,7 @@ class PluginPage(QWidget):
 
         if self.SegmentedWidget.currentRouteKey() == 'Repo':
             for item in self.get_repo_plugins():
-                card = AppCardRich(
-                    icon=FluentIcon.DOWNLOAD,
-                    title=item["name"],
-                    author=item['author'],
-                    parent=self.scroll_content_repo,
-                    description=item['desc'],
-                    tags=[item['system'], item['version'], utils.hum_convert(item['size'])]
-                )
+                card = RepoPluginCard(item, self.scroll_content_repo)
                 card.openButton.setText(
                     self.tr("Download") if not module_manager.is_installed(item['id']) else self.tr("Reinstall"))
                 card.openButton.clicked.connect(
