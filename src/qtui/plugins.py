@@ -23,7 +23,7 @@ from shiboken6 import isValid
 from qfluentwidgets import IconWidget, CardWidget, BodyLabel, FluentIcon, ScrollArea, \
     SearchLineEdit, TitleLabel, TransparentDropDownToolButton, RoundMenu, Action, InfoBar, InfoBarPosition, \
     GroupHeaderCardWidget, LineEdit, SwitchButton, RadioButton, SegmentedWidget, InfoBarIcon, \
-    ExpandSettingCard
+    ExpandSettingCard, HorizontalSeparator, InfoBadge
 from qfluentwidgets import (MessageBoxBase, SubtitleLabel, CaptionLabel, TextBrowser,
                             PushButton)
 from qfluentwidgets import (ProgressBar, ImageLabel, IndeterminateProgressRing)
@@ -1156,7 +1156,7 @@ class RepoPluginCard(ExpandSettingCard):
         super().__init__(
             FluentIcon.APPLICATION,
             plugin_info.get("name", plugin_info.get("id", "")),
-            plugin_info.get("system", ""),
+            plugin_info.get("desc", ""),
             parent,
         )
         self.plugin_info = plugin_info
@@ -1165,37 +1165,89 @@ class RepoPluginCard(ExpandSettingCard):
         self.addWidget(self.openButton)
 
         self.details = CardWidget(self.view)
+        self.details.setObjectName("RepositoryPluginDetails")
         details_layout = QVBoxLayout(self.details)
-        details_layout.setContentsMargins(14, 12, 14, 12)
-        details_layout.setSpacing(8)
-        self._add_detail(details_layout, self.tr("Author"), plugin_info.get("author", self.tr("Unknown")))
-        self._add_detail(details_layout, self.tr("Version"), plugin_info.get("version", self.tr("Unknown")))
-        self._add_detail(details_layout, self.tr("Supported system"), plugin_info.get("system", self.tr("Unknown")))
-        self._add_detail(details_layout, self.tr("Package size"), utils.hum_convert(plugin_info.get("size", 0)))
-        self._add_detail(details_layout, self.tr("Plugin ID"), plugin_info.get("id", self.tr("Unknown")))
+        details_layout.setContentsMargins(22, 18, 22, 20)
+        details_layout.setSpacing(14)
 
+        identity = QHBoxLayout()
+        identity.setSpacing(14)
+        app_icon = IconWidget(FluentIcon.APPLICATION, self.details)
+        app_icon.setFixedSize(56, 56)
+        identity.addWidget(app_icon, 0)
+
+        identity_text = QVBoxLayout()
+        identity_text.setContentsMargins(0, 0, 0, 0)
+        identity_text.setSpacing(4)
+        name = SubtitleLabel(plugin_info.get("name", plugin_info.get("id", "")), self.details)
+        author = CaptionLabel(
+            self.tr("By {}").format(plugin_info.get("author", self.tr("Unknown"))),
+            self.details,
+        )
+        identity_text.addWidget(name)
+        identity_text.addWidget(author)
+        identity.addLayout(identity_text, 1)
+
+        version = str(plugin_info.get("version", self.tr("Unknown")))
+        version_badge = InfoBadge.success(f"v{version}", self.details)
+        identity.addWidget(version_badge, 0, Qt.AlignmentFlag.AlignTop)
+        details_layout.addLayout(identity)
+
+        details_layout.addWidget(HorizontalSeparator(self.details))
+
+        description_heading = BodyLabel(self.tr("About this plugin"), self.details)
+        description_heading.setStyleSheet("font-weight: 600;")
+        details_layout.addWidget(description_heading)
         description = BodyLabel(plugin_info.get("desc", ""), self.details)
         description.setWordWrap(True)
         details_layout.addWidget(description)
+
+        metadata_layout = QHBoxLayout()
+        metadata_layout.setSpacing(10)
+        metadata_layout.addWidget(
+            self._metadata_card(self.tr("Supported system"), plugin_info.get("system", self.tr("Unknown"))),
+            1,
+        )
+        metadata_layout.addWidget(
+            self._metadata_card(
+                self.tr("Package size"),
+                utils.hum_convert(plugin_info.get("size", 0)),
+            ),
+            1,
+        )
+        metadata_layout.addWidget(
+            self._metadata_card(self.tr("Plugin ID"), plugin_info.get("id", self.tr("Unknown"))),
+            1,
+        )
+        details_layout.addLayout(metadata_layout)
+
         dependencies = plugin_info.get("depend", [])
         if dependencies:
-            self._add_detail(
-                details_layout,
-                self.tr("Dependencies"),
-                ", ".join(str(dependency) for dependency in dependencies),
+            details_layout.addWidget(HorizontalSeparator(self.details))
+            dependency_heading = BodyLabel(self.tr("Dependencies"), self.details)
+            dependency_heading.setStyleSheet("font-weight: 600;")
+            details_layout.addWidget(dependency_heading)
+            dependency_list = BodyLabel(
+                "  ·  ".join(str(dependency) for dependency in dependencies),
+                self.details,
             )
+            dependency_list.setWordWrap(True)
+            details_layout.addWidget(dependency_list)
 
         self.viewLayout.addWidget(self.details)
         self._adjustViewSize()
 
-    def _add_detail(self, layout, title, value):
-        row = QHBoxLayout()
-        label = CaptionLabel(f"{title}:", self.details)
-        value_label = BodyLabel(str(value), self.details)
+    def _metadata_card(self, title, value):
+        card = CardWidget(self.details)
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(12, 10, 12, 10)
+        layout.setSpacing(4)
+        label = CaptionLabel(title, card)
+        value_label = BodyLabel(str(value), card)
         value_label.setWordWrap(True)
-        row.addWidget(label)
-        row.addWidget(value_label, 1)
-        layout.addLayout(row)
+        layout.addWidget(label)
+        layout.addWidget(value_label)
+        return card
 
 
 class RomDownloadWorker(QThread):
