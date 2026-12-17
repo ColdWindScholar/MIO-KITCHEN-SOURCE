@@ -5,7 +5,6 @@ import platform
 import subprocess
 import tempfile
 import zipfile
-from contextlib import redirect_stderr, redirect_stdout
 from io import BytesIO
 from io import StringIO
 from shutil import rmtree
@@ -17,7 +16,7 @@ import requests
 from PySide6.QtCore import Qt, QObject, Signal, QThread
 from PySide6.QtGui import QColor
 from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout
+from PySide6.QtWidgets import QApplication, QVBoxLayout, QHBoxLayout, QLabel, QPlainTextEdit
 from PySide6.QtWidgets import QSizePolicy
 from PySide6.QtWidgets import QWidget, QFileDialog, QStackedWidget
 from shiboken6 import isValid
@@ -56,19 +55,6 @@ from src.qtui.settings import cfg
 
 module_exec = os.path.join(prog_path, 'bin', "exec.sh").replace(os.sep, '/')
 module_error_codes = ModuleErrorCodes
-
-
-class _PluginLogStream:
-    def __init__(self, write_callback):
-        self.write_callback = write_callback
-
-    def write(self, text):
-        if text:
-            self.write_callback(text)
-        return len(text)
-
-    def flush(self):
-        pass
 
 
 class PluginShellWorker(QThread):
@@ -114,6 +100,26 @@ class PluginShellWorker(QThread):
             exit_code == 0,
             "" if exit_code == 0 else f"Plugin exited with status {exit_code}."
         )
+
+
+class PluginOutputDialog(MessageBoxBase):
+    def __init__(self, name: str, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle(self.tr("Plugin output: {}").format(name))
+        self.status_label = QLabel(self.tr("Plugin is running..."), self)
+        self.output = QPlainTextEdit(self)
+        self.output.setReadOnly(True)
+        self.output.setMinimumHeight(260)
+        self.viewLayout.addWidget(self.status_label)
+        self.viewLayout.addWidget(self.output)
+        self.cancelButton.setText(self.tr("Close"))
+        self.yesButton.hide()
+        self.widget.setMinimumWidth(520)
+
+    def set_output(self, text: str):
+        self.output.setPlainText(text)
+        scrollbar = self.output.verticalScrollBar()
+        scrollbar.setValue(scrollbar.maximum())
 
 
 class ParseMessageBox(MessageBoxBase):
@@ -1964,40 +1970,19 @@ class PluginPage(QWidget):
     def exec_plugin(self, plugin_id):
         run_id = utils.v_code(10)
         name = module_manager.get_name(plugin_id)
-        running_bar = InfoBar.new(
-            icon=InfoBarIcon.INFORMATION,
-            title=self.tr("Running plugin"),
-            content=self.tr("{} is running...").format(name),
-            orient=Qt.Horizontal,
-            isClosable=True,
-            position=InfoBarPosition.TOP_RIGHT,
-            duration=-1,
-            parent=self.parent()
-        )
-        running_bar.repaint()
+        output_window = None
         run_log = StringIO()
-
-        def update_log(text):
-            run_log.write(text)
-            content = run_log.getvalue()
-            if len(content) > 4000:
-                content = content[-4000:]
-                run_log.seek(0)
-                run_log.truncate()
-                run_log.write(content)
-            if isValid(running_bar):
-                running_bar.contentLabel.setText(content or self.tr("Plugin is running..."))
-                running_bar.repaint()
-
         success = True
-        result_text = ""
         try:
-            with redirect_stdout(_PluginLogStream(update_log)), redirect_stderr(_PluginLogStream(update_log)):
-                result = module_manager.run(plugin_id, async_shell=True)
+            result = module_manager.run(plugin_id, async_shell=True)
             if isinstance(result, PluginShellWorker):
+                output_window = PluginOutputDialog(name, self)
+                output_window.show()
+                output_window.raise_()
+                output_window.activateWindow()
                 self.plugin_runs[run_id] = {
                     "worker": result,
-                    "bar": running_bar,
+                    "output_window": output_window,
                     "name": name,
                     "log": run_log,
                     "completed": False,
@@ -2019,25 +2004,17 @@ class PluginPage(QWidget):
                 return
             if isinstance(result, int) and not isinstance(result, bool) and result != 0:
                 success = False
-                result_text = self.tr("Plugin exited with status {}.").format(result)
-            elif result is not None:
-                result_text = str(result)
-        except Exception as e:
+        except Exception:
             logging.exception("Failed to run plugin %s", plugin_id)
             success = False
-            result_text = str(e) or repr(e)
 
-        self._finish_plugin_run(running_bar, name, run_log, success, result_text)
+        self._finish_plugin_run(name, success)
 
-    def _finish_plugin_run(self, running_bar, name: str, run_log: StringIO, success: bool, result: str):
-        if isValid(running_bar):
-            running_bar.close()
-        content = run_log.getvalue().strip()
-        if result:
-            content = "\n".join(part for part in (content, result) if part)
+    def _finish_plugin_run(self, name: str, success: bool):
+
         events.show_info_bar.emit(
             self.tr("Plugin done" if success else "Plugin failed"),
-            content or self.tr("{} finished.").format(name),
+            self.tr("{} finished.").format(name),
             3 if success else 1,
             5000
         )
@@ -2054,16 +2031,15 @@ class PluginPage(QWidget):
             log.seek(0)
             log.truncate()
             log.write(content)
-        if isValid(state["bar"]):
-            state["bar"].contentLabel.setText(content or self.tr("Plugin is running..."))
-            state["bar"].repaint()
+        if state["output_window"] and isValid(state["output_window"]):
+            state["output_window"].set_output(content)
 
-    def _complete_plugin_run(self, run_id: str, success: bool, result: str):
+    def _complete_plugin_run(self, run_id: str, success: bool, _message: str):
         state = self.plugin_runs.get(run_id)
         if not state or state["completed"]:
             return
         state["completed"] = True
-        self._finish_plugin_run(state["bar"], state["name"], state["log"], success, result)
+        self._finish_plugin_run(state["output_window"], state["name"], success)
         if state["stopped"]:
             self.plugin_runs.pop(run_id, None)
 
