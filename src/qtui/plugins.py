@@ -2008,10 +2008,6 @@ class PluginPage(QWidget):
             logging.exception("Failed to run plugin %s", plugin_id)
             success = False
 
-        self._finish_plugin_run(name, success)
-
-    def _finish_plugin_run(self, name: str, success: bool):
-
         events.show_info_bar.emit(
             self.tr("Plugin done" if success else "Plugin failed"),
             self.tr("{} finished.").format(name),
@@ -2039,7 +2035,12 @@ class PluginPage(QWidget):
         if not state or state["completed"]:
             return
         state["completed"] = True
-        self._finish_plugin_run(state["output_window"], state["name"], success)
+        events.show_info_bar.emit(
+            self.tr("Plugin done" if success else "Plugin failed"),
+            self.tr("{} finished.").format(state["name"]),
+            3 if success else 1,
+            5000
+        )
         if state["stopped"]:
             self.plugin_runs.pop(run_id, None)
 
