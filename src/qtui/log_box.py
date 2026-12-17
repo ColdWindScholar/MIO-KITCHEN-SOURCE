@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-from PySide6.QtCore import Slot
+from PySide6.QtCore import Qt, Slot
 from PySide6.QtGui import QColor, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from qfluentwidgets import PushButton, TextEdit
@@ -23,6 +23,7 @@ class LogMessageBoxBase(QWidget):
         self.layout = QVBoxLayout(self)
         self.text_edit = TextEdit(self)
         self.text_edit.setReadOnly(True)
+        self.text_edit.setAttribute(Qt.WidgetAttribute.WA_InputMethodEnabled, False)
         self.layout.addWidget(self.text_edit)
         self.button_layout = QHBoxLayout()
         self.clear_btn = PushButton(self.tr("Clear"), self)
