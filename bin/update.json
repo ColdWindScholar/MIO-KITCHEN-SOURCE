@@ -1,6 +1,7 @@
 {
     "erofs_utils": "v1.9.4-260905",
     "apftool": "v1.2.6",
+    "brotli": "1.2.1",
     "apftool-loongarch": "1.1.0",
     "ImgKit": "v1.2.7",
     "android-tools": "37.0.1"
