@@ -22,7 +22,6 @@ import sys
 import zipfile
 from platform import system
 import importlib.util
-from pip._internal.cli.main import main as _main
 
 class Builder:
     def __init__(self):
@@ -82,11 +81,11 @@ class Builder:
             f.write(f"Actor: {os.getenv('GITHUB_TRIGGERING_ACTOR')}\n")
             f.write(f"Repository: {os.getenv('GITHUB_REPOSITORY')}\n")
             f.write(f'Version: {ver}\n')
-            f.write(f'Changelog:\n')
-            f.write(f'```\n')
+            f.write('Changelog:\n')
+            f.write('```\n')
             head = self.run_command(['git', 'rev-parse', 'HEAD'], strip=True)
             f.write(self.run_command(['git', "log", "-1", "--pretty=%B", head]))
-            f.write(f'```\n')
+            f.write('```\n')
 
     def move_artifacts(self):
         with open('bin/settings.json', 'r', encoding='utf-8') as f:
@@ -116,13 +115,20 @@ class Builder:
             test_main(exit=False)
 
     def install_package(self):
-        with open('requirements.txt', 'r', encoding='utf-8') as l:
-            for i in l.read().split("\n"):
-                print(f"Installing {i}")
-                _main(['install', i])
+        # Use the public pip CLI (not pip._internal) and honor requirements files
+        # with comments, markers, extras and pinned transitive dependencies.
+        subprocess.run(
+            [sys.executable, '-m', 'pip', 'install',
+             '-r', 'requirements.txt', '-r', 'requirements-build.txt',
+             '-c', 'requirements.lock'],
+            check=True,
+        )
         for ext in os.listdir("src/c_extension"):
             print(f"[Ext] Installing {ext}")
-            _main(['install', f"src/c_extension/{ext}"])
+            subprocess.run(
+                [sys.executable, '-m', 'pip', 'install', f"src/c_extension/{ext}"],
+                check=True,
+            )
 
     def pyinstaller_build(self):
         import PyInstaller.__main__

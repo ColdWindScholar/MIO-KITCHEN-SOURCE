@@ -3,3 +3,5 @@ __pycache__/
 bin/configs.json
 bin/temp/
 .venv/
+.pytest_cache/
+.ruff_cache/

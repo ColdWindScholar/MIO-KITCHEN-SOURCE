@@ -122,7 +122,7 @@ python3 config chksupd
 
 ## Start To Use
 > [!NOTE]
-> Currently Only Support Python 3.9 and Newer!
+> Currently Only Support Python 3.11 and Newer!
 ### Prerequisites
 <details><summary>macOS</summary>
 
@@ -165,6 +165,34 @@ python tool.py
 python build.py
 ````
 ***
+## Dependency management
+
+Dependencies are split into four files (runtime requires Python >= 3.11):
+
+- `requirements.txt` — runtime packages, pinned to exact versions.
+- `requirements-build.txt` — build-only packages (PyInstaller for `python build.py`).
+- `requirements-dev.txt` — development/CI tools (pytest, ruff, pip-audit) plus the few runtime packages needed by the tests (the GUI stack is not installed in CI test jobs).
+- `requirements.lock` — fully resolved transitive lock, regenerated with `uv pip compile --universal --python-version 3.11 --strip-extras --upgrade requirements.txt requirements-build.txt requirements-dev.txt --output-file=requirements.lock`.
+
+Install runtime + build:
+
+```` shell
+python -m pip install -r requirements.txt -r requirements-build.txt -c requirements.lock
+````
+
+Install dev/CI tools (this does not pull the whole Qt stack):
+
+```` shell
+python -m pip install -r requirements-dev.txt -c requirements.lock
+````
+
+Local lint/test (configuration lives in `pyproject.toml`):
+
+```` shell
+ruff check config build.py tool.py src/core/cpio.py src/core/erofs.py src/core/plugin_sandbox.py src/qtui/plugins.py tests
+pytest
+````
+
 # Contact Us
 ***
 ### Developer's Email: 3590361911@qq.com

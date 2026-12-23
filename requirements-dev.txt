@@ -1,0 +1,8 @@
+# Development / CI dependencies. The test suite deliberately avoids importing
+# the Qt GUI stack, so only the runtime packages exercised by tests are listed
+# here (all versions are also constrained by requirements.lock).
+pytest==9.2.0
+ruff==0.17.8
+pip-audit==2.10.1
+requests==2.34.2
+tomli-w==1.2.0

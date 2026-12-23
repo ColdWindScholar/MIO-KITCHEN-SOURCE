@@ -1,4 +1,3 @@
-import ast
 import importlib.util
 import json
 import logging
@@ -31,6 +30,7 @@ from qfluentwidgets import (MessageBoxBase, SubtitleLabel, CaptionLabel, TextBro
 from qfluentwidgets import (ProgressBar, ImageLabel)
 
 from src.qtui.widgets import GenericTaskWorker
+from src.core.plugin_sandbox import _validate_plugin_command, safe_extract_zip_members
 from src.core import utils
 from src.core.Magisk import Magisk_patch
 from src.core.addon_register import loader, Entry
@@ -57,22 +57,6 @@ from src.qtui.settings import cfg
 
 module_exec = os.path.join(prog_path, 'bin', "exec.sh").replace(os.sep, '/')
 module_error_codes = ModuleErrorCodes
-
-
-def safe_extract_zip_members(zip_obj: zipfile.ZipFile, dest: str):
-    """Extract a plugin archive while rejecting path-traversal entries (zip-slip)."""
-    dest_abs = os.path.abspath(dest)
-    for member in zip_obj.infolist():
-        name = member.filename.replace("\\", "/")
-        target = os.path.abspath(os.path.join(dest_abs, name))
-        if target != dest_abs and not target.startswith(dest_abs + os.sep):
-            raise RuntimeError(f"Unsafe path in plugin package: {member.filename!r}")
-        if member.is_dir():
-            os.makedirs(target, exist_ok=True)
-            continue
-        os.makedirs(os.path.dirname(target), exist_ok=True)
-        with zip_obj.open(member) as src, open(target, "wb") as dst:
-            dst.write(src.read())
 
 
 class _PluginLogStream:
@@ -131,40 +115,6 @@ class PluginShellWorker(QThread):
             exit_code == 0,
             "" if exit_code == 0 else f"Plugin exited with status {exit_code}."
         )
-
-
-# ── Sandbox for plugin-panel button commands ──────────────────────────────────
-# Historically a JSON plugin panel button ran `exec(command, globals(), locals())`,
-# i.e. arbitrary Python from any installed plugin in the GUI process. The validator
-# below accepts only assignments/expressions on self.gavs and whitelisted calls;
-# imports, arbitrary calls, attribute access and builtins are rejected.
-_PLUGIN_PANEL_CALLS = {"info", "run_plugin", "clear"}
-
-
-class _PluginPanelCommandValidator(ast.NodeVisitor):
-    def visit_Import(self, node):
-        raise ValueError("import statements are not allowed in plugin commands")
-
-    def visit_ImportFrom(self, node):
-        raise ValueError("import statements are not allowed in plugin commands")
-
-    def visit_Call(self, node):
-        if isinstance(node.func, ast.Name) and node.func.id in _PLUGIN_PANEL_CALLS:
-            self.generic_visit(node)
-            return
-        raise ValueError(f"disallowed call in plugin command: {ast.unparse(node.func)}")
-
-    def visit_Attribute(self, node):
-        if isinstance(node.value, ast.Name) and node.value.id == "self" and node.attr == "gavs":
-            self.generic_visit(node)
-            return
-        raise ValueError("attribute access outside self.gavs is not allowed in plugin commands")
-
-
-def _validate_plugin_command(command: str):
-    tree = ast.parse(command, mode="exec")
-    _PluginPanelCommandValidator().visit(tree)
-    return tree
 
 
 class ParseMessageBox(MessageBoxBase):
@@ -554,7 +504,7 @@ class ModuleManager(QObject):
             call_result = call(["busybox", shell_command_prefix, '-c', full_shell_command], env=exports)
             return call_result
 
-        elif os.path.exists(main_py_path) and imp:
+        elif os.path.exists(main_py_path):
             if not self.addon_loader.is_registered(id_):
                 self.register_plugin(id_)
             self.addon_loader.run(id_, Entry.main, mapped_args=values)
@@ -716,7 +666,7 @@ class ModuleManager(QObject):
             if os.path.exists(install_target_path):
                 try:
                     rmtree(install_target_path)
-                except:
+                except Exception:
                     pass
             return module_error_codes.GenericError, f"IO Error: {e_io}"
         except Exception as e_extract:
@@ -725,7 +675,7 @@ class ModuleManager(QObject):
             if os.path.exists(install_target_path):
                 try:
                     rmtree(install_target_path)
-                except:
+                except Exception:
                     pass
             return module_error_codes.GenericError, f"Extraction error: {e_extract}"
 
@@ -1544,7 +1494,8 @@ class BuiltInPlugins(QObject):
             xml_path = result['xml_path']
             partition = result['partition']
             output_path = result['output_path']
-            if not os.path.exists(output_path): os.makedirs(output_path, exist_ok=True)
+            if not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
             try:
                 process_by_xml(xml_path, partition, output_path)
                 # I inform the user of success.
@@ -1652,7 +1603,8 @@ class BuiltInPlugins(QObject):
                             zeros_ = bytearray(n)
                         if buf != zeros_:
                             for i, b in enumerate(reversed(buf)):
-                                if b != 0: break
+                                if b != 0:
+                                    break
                             file_size -= i
                             break
                         file_size = file_size_

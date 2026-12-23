@@ -13,11 +13,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import os.path
+import tomllib
 from ctypes import sizeof, c_char, LittleEndianStructure, byref, memmove, string_at
 from enum import Enum
 
 from _ctypes import addressof
-from toml import dump, load
+from tomli_w import dump
+
 from .posix import symlink, readlink
 
 CPIO_TRAILER_NAME = "TRAILER!!!"
@@ -152,7 +154,7 @@ def extract(filename, outputdir, output_info, check_crc: bool = False):
 
                 raise
 
-            if not name in info.keys():
+            if name not in info.keys():
                 info[name] = {}
             # If In The End
             for i in ['c_ino', 'c_uid', 'c_gid', 'c_nlink', 'c_mtime', 'c_dev_maj', 'c_dev_min',
@@ -187,7 +189,7 @@ def extract(filename, outputdir, output_info, check_crc: bool = False):
             print(f"Extracted:{name}")
             if file_size % 4:
                 f.read(4 - (file_size % 4))
-        with open(output_info, 'w', encoding='utf-8', newline='\n') as con:
+        with open(output_info, 'wb') as con:
             dump(info, con)
             return None
 
@@ -213,8 +215,8 @@ def repack(input_dir, config_file, output_file: str, magic_type: CpioMagicFormat
     ino_sum = 0
     if not magic_type:
         magic_type = CpioMagicFormat.New.value
-    with open(config_file, 'r', encoding='utf-8', newline='\n') as con:
-        cpio_info = load(con)
+    with open(config_file, 'rb') as con:
+        cpio_info = tomllib.load(con)
     output_dirname = os.path.dirname(output_file)
 
     if not os.path.exists(output_dirname) and output_dirname:

@@ -1,0 +1,3 @@
+# Build-only dependencies (freezing the app with PyInstaller).
+# Not installed in CI unit-test jobs.
+pyinstaller==6.22.3

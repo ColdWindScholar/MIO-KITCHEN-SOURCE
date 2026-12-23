@@ -397,7 +397,8 @@ def update(args):
                     with tarfile.open(downloaded_file, "r:gz") as tar:
                         for t_info in tar.getmembers():
                             t_name = t_info.name
-                            if t_name == '.':continue
+                            if t_name == '.':
+                                continue
                             if content.get('rename_pattern'):
                                 real_name = content.get('name')
                                 if system == 'Windows' and not real_name.endswith('.exe'):

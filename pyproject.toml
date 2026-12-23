@@ -1,0 +1,17 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+# Focused baseline: expand once legacy modules are cleaned up (see todo.md).
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"config" = ["E731"]                 # module-level colored log helpers
+"tool.py" = ["F403", "F405"]        # legacy star import
+"src/tool_tester.py" = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

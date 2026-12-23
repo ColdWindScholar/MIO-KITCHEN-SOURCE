@@ -1,29 +1,25 @@
-Pillow>=10.0.1
-pycryptodome>=4.4.0
-Requests>2.31.0
-protobuf>=7.36.1
-pyinstaller
-future>=1.0.0
-pip>=26.3
-qrcode[pil]
-zstandard
-asn1crypto
-lxml
-wmi; sys_platform == 'win32'
-six
-httpx
-cryptography>=49.0.0
-toml
-lz4
-python-lzo; sys_platform == 'linux'
-pywin32; sys_platform == 'win32'
-configparser
-datetime
-androguard
-loguru
+# Runtime dependencies of MIO-KITCHEN (pinned direct requirements; Python >= 3.11).
+# Regenerate the cross-platform lock (requires uv) with:
+#   uv pip compile --universal --python-version 3.11 --strip-extras \
+#     --upgrade requirements.txt requirements-build.txt requirements-dev.txt \
+#     --output-file=requirements.lock
+Pillow==13.0.0
+pycryptodome==4.8.0
+requests==2.34.2
+protobuf==7.37.1
+qrcode[pil]==8.3.1
+zstandard==0.26.0
+httpx==0.29.0
+cryptography==51.0.1
+lz4==4.4.5
+python-lzo==1.17; sys_platform == 'linux'
+pywin32==312; sys_platform == 'win32'
+wmi==1.5.1; sys_platform == 'win32'
+androguard==4.1.4
+loguru==0.8.0
 PySide6-Fluent-Widgets[full]==1.11.3
-PySide6>=6.11.2
-flask
-simple-websocket
-flask-sock
-qrcode[pil]
+PySide6==6.12.1
+flask==3.1.3
+simple-websocket==1.2.2
+flask-sock==1.0.0
+tomli-w==1.2.0
