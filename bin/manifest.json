@@ -1,0 +1,457 @@
+{
+    "version": 1,
+    "files": {
+        "bin/Linux/aarch64/afptool": {
+            "sha256": "48fd495f75be441186a619ac84b7e887cf0d4daccafac2f7ee0ccacbe62118b7",
+            "size": 1265224
+        },
+        "bin/Linux/aarch64/brotli": {
+            "sha256": "6027303d3d5ca7e1121dfbb01ea47f8f7fc64a16cf08ced74268a9e9be1ce68c",
+            "size": 4016104
+        },
+        "bin/Linux/aarch64/busybox": {
+            "sha256": "e2f6cd9501fabedc23484c8979c9f266fa1f339947037155ab8f66a3233ddaac",
+            "size": 2102536
+        },
+        "bin/Linux/aarch64/delta_generator": {
+            "sha256": "b33f592020b8ebbd63f2b65f04be113feaa1c8354e102d34529f48eb55deaac9",
+            "size": 10621064
+        },
+        "bin/Linux/aarch64/dtc": {
+            "sha256": "13ff1e097df04f9ddaafdba8a099e76b98a3a1ecbd5ca14d69b1d4d3b28ef30f",
+            "size": 629632
+        },
+        "bin/Linux/aarch64/e2fsdroid": {
+            "sha256": "65f37ad51d0bc535ecc30692c9efe06dc55058cf2a842fd94bc5882a712248b9",
+            "size": 2504016
+        },
+        "bin/Linux/aarch64/extract.erofs": {
+            "sha256": "8b02f7ababe7859550215deb27848e02c9ed19d356056e9ad0c4040b4f5ece14",
+            "size": 1507232
+        },
+        "bin/Linux/aarch64/img2simg": {
+            "sha256": "42ddba8928a7397eca7efebe51026b0f085252e38f0a34383043250e1b4820ee",
+            "size": 647016
+        },
+        "bin/Linux/aarch64/imgkit": {
+            "sha256": "4df3eb7a259eec6a71718ec1a5ee8cea17c94b4b94c8d3fa1f1929b1f47cb97d",
+            "size": 2929680
+        },
+        "bin/Linux/aarch64/lpmake": {
+            "sha256": "77eae4798724400e14875ac528eef1b2d795dd14dfe43b23adb01d159a507aaf",
+            "size": 2599648
+        },
+        "bin/Linux/aarch64/magiskboot": {
+            "sha256": "f0acc380eff8faeaa79e085c26d3803c0479451b75485d5405f4cfa6b2096600",
+            "size": 825056
+        },
+        "bin/Linux/aarch64/make_ext4fs": {
+            "sha256": "8e5cbe6c404358a3307c797174e6f950f5859aa2bc64a65edab51310fe2915d9",
+            "size": 726352
+        },
+        "bin/Linux/aarch64/mke2fs": {
+            "sha256": "94ecb9b485c601f04a26f5b944eea8b687a1ba685055da68ba45ed82eb0c0bfc",
+            "size": 482104
+        },
+        "bin/Linux/aarch64/mkfs.erofs": {
+            "sha256": "79f78d6b22eee6b4d36021614ba5ad066a38158251613ee41728aa0b6d866318",
+            "size": 2061720
+        },
+        "bin/Linux/aarch64/zstd": {
+            "sha256": "717c1d85af3ef96f7daf95c99c0fcdd2e9f2a3467ebe4a9aad515a88e4c3f4e7",
+            "size": 1478552
+        },
+        "bin/Linux/loongarch64/afptool": {
+            "sha256": "08dcffa0f87f7b2a2efa4aff2f5614f2fcfe299f16d401409b3bfc711203c309",
+            "size": 1338816
+        },
+        "bin/Linux/loongarch64/brotli": {
+            "sha256": "2ee41cd98158099ce9f4bd0eb7bd76a1eef454e04497e69b399df0afe59b6f67",
+            "size": 1004480
+        },
+        "bin/Linux/loongarch64/busybox": {
+            "sha256": "41ed913c34da99a22f1922c4be6d7844bf7259cf9808b58e3268279bb0df1dee",
+            "size": 2433264
+        },
+        "bin/Linux/loongarch64/dtc": {
+            "sha256": "3c394bad4b4818e69a59efe74ecbd3c831d276f4953a88da088a5cb19b951450",
+            "size": 232216
+        },
+        "bin/Linux/loongarch64/e2fsdroid": {
+            "sha256": "5e05b60ad7d0517e18d1f79963f38591bc820c3b3d8b1439b197701bf910a7f1",
+            "size": 660504
+        },
+        "bin/Linux/loongarch64/extract.erofs": {
+            "sha256": "8557b2334eae2f9a1dc34b4b30b5c954c7f03542e2e637fe9d94ee482371c7a5",
+            "size": 1615648
+        },
+        "bin/Linux/loongarch64/img2simg": {
+            "sha256": "bd7339f8cb7efbf2507ea559f17b34c20d356f8dd56ccbab35419c9597f561ab",
+            "size": 80368
+        },
+        "bin/Linux/loongarch64/lpmake": {
+            "sha256": "a7e531821398af61d984fb932efa45db03a005ad7afaeb1b71776d75fe417b24",
+            "size": 7011032
+        },
+        "bin/Linux/loongarch64/make_ext4fs": {
+            "sha256": "3e5e8727452966a8cfac7b6fd613a655071659baec4c6bf372b842f9950721a6",
+            "size": 1056600
+        },
+        "bin/Linux/loongarch64/mke2fs.android": {
+            "sha256": "81adf6a24f579a6195f687a221c10669718426fc3b35fd6e6c9957ea791e3173",
+            "size": 733512
+        },
+        "bin/Linux/loongarch64/mkfs.erofs": {
+            "sha256": "9369288d64d98f9eb1fa13106306756e055a80b0f70f6910f0b7edb8945f8a37",
+            "size": 2225744
+        },
+        "bin/Linux/loongarch64/zstd": {
+            "sha256": "cad97b03967157350732cd832246acc06112fcd49de9cbee4fc120122b266ac9",
+            "size": 1179016
+        },
+        "bin/Linux/x86_64/afptool": {
+            "sha256": "3465572aedc2ebe860402db10967f6ed1a9f48b478ef6618a89d39c9925d7c37",
+            "size": 1306736
+        },
+        "bin/Linux/x86_64/brotli": {
+            "sha256": "401e8bda6f883dd568a6ab1390d27827b685a2706f8c8b21a53d1d25dcf91cb6",
+            "size": 1655792
+        },
+        "bin/Linux/x86_64/busybox": {
+            "sha256": "6b693ee764bfd04d6a724c9a29c61212af98486c23d811ea0104f8ffd3abe732",
+            "size": 2244512
+        },
+        "bin/Linux/x86_64/cpio": {
+            "sha256": "efe077c9b7fbfa20ccf79e0ab50afc5249189e9031ae3ac7b3cf5301754078e0",
+            "size": 1828208
+        },
+        "bin/Linux/x86_64/delta_generator": {
+            "sha256": "abd3823f127079a84f0154c00ac546cc09dd6062e99bbe0d2ec0ee7c06c8dc63",
+            "size": 12608000
+        },
+        "bin/Linux/x86_64/dtc": {
+            "sha256": "2b7a9efeb31231223c891071ede48d5d872d7c9a882af0004a85680b31461ca9",
+            "size": 953200
+        },
+        "bin/Linux/x86_64/e2fsdroid": {
+            "sha256": "2dfb4fa5fb8e0a0c7e80436529c95eccf8fb029e34b7c408a75c16d569669a06",
+            "size": 3232792
+        },
+        "bin/Linux/x86_64/extract.erofs": {
+            "sha256": "3746c94c5adb6a9389e362091050d0861931157cad99fdc8b4427c66c6d0dafe",
+            "size": 1874528
+        },
+        "bin/Linux/x86_64/extract.f2fs": {
+            "sha256": "14fc42b39a7d5640ce81bded9b38f920d3bf7b76a5d70191cc7f6e8108674919",
+            "size": 2392032
+        },
+        "bin/Linux/x86_64/img2simg": {
+            "sha256": "11d03911e46f2cce3f8f2f30f015699998b8157420e800c4ed09ee57e6c91f9a",
+            "size": 819296
+        },
+        "bin/Linux/x86_64/imgkit": {
+            "sha256": "4a710b9a123b13868b03d24fd29ef89e502645848ee9b872e7399c40c320a772",
+            "size": 3332848
+        },
+        "bin/Linux/x86_64/lpmake": {
+            "sha256": "4b7e806742d34f764ade5b86d34df505e830619f4a96c64f135767c25b02970b",
+            "size": 3673672
+        },
+        "bin/Linux/x86_64/magiskboot": {
+            "sha256": "6586c406b2a0fadf67ca24df17d2ce10c8b3f62952367a3ee10d7fa6973b0c60",
+            "size": 896544
+        },
+        "bin/Linux/x86_64/make_ext4fs": {
+            "sha256": "cd7f6622536ec90f067b0b9cf648a7e9471bcebc5fee4a83f161348c210dd5f3",
+            "size": 1292952
+        },
+        "bin/Linux/x86_64/mke2fs": {
+            "sha256": "d96fdbf9b828d5e0f189b402153b044b54aa5e5314d15083a14e00a6cf228a3d",
+            "size": 1681288
+        },
+        "bin/Linux/x86_64/mkfs.erofs": {
+            "sha256": "c84d85fe5ed6adb62283705d853ff33001e355967c183c75041f6b16ce9501b9",
+            "size": 2494112
+        },
+        "bin/Linux/x86_64/mkfs.f2fs": {
+            "sha256": "144d9896580185a042f8b9607c30901eb5bb1901d4b924ef12068c78c0e9243d",
+            "size": 1361816
+        },
+        "bin/Linux/x86_64/sload.f2fs": {
+            "sha256": "755877ff1fe675ddeefb9046f6114ce1b309ae303103701313b2aa325633626b",
+            "size": 1513184
+        },
+        "bin/Linux/x86_64/zstd": {
+            "sha256": "cfe62587e4019303ec1092366feb319562b25b993b3ab5045865c355d26a190d",
+            "size": 1810464
+        },
+        "bin/Windows/AMD64/afptool.exe": {
+            "sha256": "921139f1e3e7fe3434bac622b4a45a061d8eb563ff3ffe4069ab65f1e58bfd29",
+            "size": 859136
+        },
+        "bin/Windows/AMD64/brotli.exe": {
+            "sha256": "f6f3be3b92172d8075810b2f8b5ab0ab00d2001a7d5eab36044ac79b32491c83",
+            "size": 796672
+        },
+        "bin/Windows/AMD64/busybox.exe": {
+            "sha256": "1f0d55121c519d3f7fb3d1aad20c06a52035e40945829752774911d9a2e25f7b",
+            "size": 665088
+        },
+        "bin/Windows/AMD64/cpio.exe": {
+            "sha256": "4949e6d754084366b9a82f4f4fe71c17608d766f54bcdb58e70dc543f639e290",
+            "size": 1293824
+        },
+        "bin/Windows/AMD64/cygwin1.dll": {
+            "sha256": "ab77212a71c2e2e8b870452d2c32bc72a6708d6e963dd3ebe2ac1a946cffc242",
+            "size": 3012149
+        },
+        "bin/Windows/AMD64/dtc.exe": {
+            "sha256": "fec93e33add9f54b8d20901165f9eb79f024662b055cc473054189abf3867016",
+            "size": 138752
+        },
+        "bin/Windows/AMD64/e2fsdroid.exe": {
+            "sha256": "52beb66f375f1825c840d300313ea5de2ed6c38a525de05d0166e1e74988e58b",
+            "size": 3211776
+        },
+        "bin/Windows/AMD64/extract.erofs.exe": {
+            "sha256": "82386efd97b7f65ffed64233174e1dabf7283f417285a70317e30338bc992502",
+            "size": 3083264
+        },
+        "bin/Windows/AMD64/img2simg.exe": {
+            "sha256": "bdbf987d7f6d70edd03cd5daf8aaf22978f7607f230b2990979bf74b38ea956d",
+            "size": 261632
+        },
+        "bin/Windows/AMD64/imgkit.exe": {
+            "sha256": "eeb45f7fc7a3730f0cd388ed4fdd6e5677b700d65ee37647eb33b1a199ec7d4e",
+            "size": 3076608
+        },
+        "bin/Windows/AMD64/lpmake.exe": {
+            "sha256": "1b9974cb305f27a44ea688c8306395a36c088d8bc26738f4db242ca16c9fe26e",
+            "size": 3710976
+        },
+        "bin/Windows/AMD64/magiskboot.exe": {
+            "sha256": "d597dce02943df7631cb714d5faae2380d938715722a3d9f183f531d16dbdbec",
+            "size": 916480
+        },
+        "bin/Windows/AMD64/make_ext4fs.exe": {
+            "sha256": "79a85c1fe5b9f0d7621dc0284d8fc203a1da6d06e2ceac6b55564e1f8c23ea60",
+            "size": 262144
+        },
+        "bin/Windows/AMD64/mke2fs.exe": {
+            "sha256": "677532aaa20664bba145db0d906238507d1c4c0429cefffe019b333d6a4fca34",
+            "size": 809472
+        },
+        "bin/Windows/AMD64/mkfs.erofs.exe": {
+            "sha256": "3ae22df2c3ea1808c19cb097e81076ff5f7fbb74843a3b39ccc7e96a8f5424bf",
+            "size": 2084864
+        },
+        "bin/Windows/AMD64/mkfs.f2fs.exe": {
+            "sha256": "9a54ca450d3cd0b292b4a8b2dbfcc202bdf471aede98c25aa09728d6b8b1931d",
+            "size": 422400
+        },
+        "bin/Windows/AMD64/mv.exe": {
+            "sha256": "f246edb4101ef906e0ae07387f75e9ce1ea775fc3a3c473727d20e37d24b9836",
+            "size": 9216
+        },
+        "bin/Windows/AMD64/sload.f2fs.exe": {
+            "sha256": "3e3ef4b882befb42a1b351083e0e40fe4f90579b468421344fe257b94ef29fcd",
+            "size": 3369472
+        },
+        "bin/Windows/AMD64/zstd.exe": {
+            "sha256": "31a011833a9524ca7a199b0e3779f865651d5660154367bf06ef4a6f2248d8b8",
+            "size": 1545981
+        },
+        "bin/Darwin/arm64/afptool": {
+            "sha256": "b40aa101aa08f858a19d03345a84e33bc1c9e11c7eb3d2a715bec03bedcf4236",
+            "size": 1145760
+        },
+        "bin/Darwin/arm64/brotli": {
+            "sha256": "e328d2da175662e177e14a462e39639b0249206c73d6c35c55c4cd41384ce470",
+            "size": 961280
+        },
+        "bin/Darwin/arm64/busybox": {
+            "sha256": "4fe2c36aa1c07cfaca51428cddfa600eb5265625097a082f7a4ef28439b291e7",
+            "size": 394928
+        },
+        "bin/Darwin/arm64/cpio": {
+            "sha256": "6ed6928ec3eb7d35155522fd651dc824126a69b17948064900579eb75e862ded",
+            "size": 265216
+        },
+        "bin/Darwin/arm64/dtc": {
+            "sha256": "a555c81b7e0a721f589bc1a266b5102188f692d8a37279e6e992fba869372eeb",
+            "size": 223200
+        },
+        "bin/Darwin/arm64/e2fsdroid": {
+            "sha256": "ba6590c73de6464ae3eb92790a9b95cb99251a46eb16d083758b36192861eff5",
+            "size": 825152
+        },
+        "bin/Darwin/arm64/extract.erofs": {
+            "sha256": "f6a63cba8fa2d606ebe7c29954cd4d5bacb83f54d776b65256d7d9a3244e7839",
+            "size": 734736
+        },
+        "bin/Darwin/arm64/img2simg": {
+            "sha256": "4b3aea4f58b6f72dba21d7e88d730a92ec28f5fe605aea397fe0ddfaeb8b5340",
+            "size": 104632
+        },
+        "bin/Darwin/arm64/imgkit": {
+            "sha256": "55ba023d13a4ab948f94beb5757841724a6839d999b1fda4e6de006206b07624",
+            "size": 2300320
+        },
+        "bin/Darwin/arm64/lpmake": {
+            "sha256": "5e89757bcd71e34dbcc51b51a8942089d8185af91fbaa9b7b13f279040ed7d89",
+            "size": 2635592
+        },
+        "bin/Darwin/arm64/magiskboot": {
+            "sha256": "6fb59f6eaab45d3fcf8f46e7cb6fd8304d597353a7133976969a27de317c5a91",
+            "size": 1747991
+        },
+        "bin/Darwin/arm64/make_ext4fs": {
+            "sha256": "c31cec710ddb53cbba4fbec126107a6bb9df7f66be168a8b823f71e524f9f6b1",
+            "size": 198376
+        },
+        "bin/Darwin/arm64/mke2fs": {
+            "sha256": "4df1120767019e9c613850f6278a9ec65617f2b9bb922d893186b414528c4870",
+            "size": 470480
+        },
+        "bin/Darwin/arm64/mkfs.erofs": {
+            "sha256": "76a25376d4eb4a71b13c7a06509a4b2690f377298de58c53bc44f94545324fb6",
+            "size": 1184232
+        },
+        "bin/Darwin/arm64/mkfs.f2fs": {
+            "sha256": "4c3c2e2875c03d5711aa6edc57060d812660d27551bc229909963e910bdff337",
+            "size": 189520
+        },
+        "bin/Darwin/arm64/sload.f2fs": {
+            "sha256": "ebc3922f658373017431a0e75031649b2f988ca9fcbe7d5c538c760f2899e188",
+            "size": 894576
+        },
+        "bin/Darwin/arm64/zstd": {
+            "sha256": "88e4840f854a845b163d169809fab38b7bbc9ee0059d469615c352df7368fbbb",
+            "size": 978800
+        },
+        "bin/Darwin/universal/afptool": {
+            "sha256": "1646f4728faca91016bd1c826485c0de4eddddacf31955a0a79d76a293e2edcc",
+            "size": 2325408
+        },
+        "bin/Darwin/x86_64/afptool": {
+            "sha256": "17cc5655c0c0cf380bdf274e3bf5cea6f5f05f08819c0c33cdc23a92267bc690",
+            "size": 1174088
+        },
+        "bin/Darwin/x86_64/brotli": {
+            "sha256": "2c467f046752cb4bb572ef5d6dca6381ee1f2a56f0c2ca805350c207aaf85e8f",
+            "size": 1044100
+        },
+        "bin/Darwin/x86_64/busybox": {
+            "sha256": "cc86cfdeffd282ee12c1079db0983b5f42c15746df8cff84bf5faf60d74791c5",
+            "size": 316896
+        },
+        "bin/Darwin/x86_64/cpio": {
+            "sha256": "894e177485042bee139b93cee83f853cbafcef77ffb291e74f9af72d409e09e0",
+            "size": 179732
+        },
+        "bin/Darwin/x86_64/dtc": {
+            "sha256": "aacdad15a4f0992907c55a505830ec55a4f0bc0c32ea50a70a7dbd346c4c3a0a",
+            "size": 163936
+        },
+        "bin/Darwin/x86_64/e2fsdroid": {
+            "sha256": "dc4845f3c5b98fe984cb1120256583d73aa18925ed8a4dd6854dcda508ca5d59",
+            "size": 882188
+        },
+        "bin/Darwin/x86_64/extract.erofs": {
+            "sha256": "455f00b7b16d5579077cbff3998a66326b9c9136a1809410dfbd8fc328de54e3",
+            "size": 840224
+        },
+        "bin/Darwin/x86_64/img2simg": {
+            "sha256": "d3edd4bd9176df10f0313dc2d8cfed38a3ccf5f57d22a0379a299ec4bd83f75f",
+            "size": 80448
+        },
+        "bin/Darwin/x86_64/lpmake": {
+            "sha256": "d1f7b9289bb1616dd018d5dc5d491361aadef79831a848356839850d29ec0c38",
+            "size": 260600
+        },
+        "bin/Darwin/x86_64/magiskboot": {
+            "sha256": "aa7c40568dfd7202f26dd0e4664f3f1d7845d23cce68d198022e9fd52fb661bc",
+            "size": 1168992
+        },
+        "bin/Darwin/x86_64/make_ext4fs": {
+            "sha256": "d4460ff7bc73c60eb7dbc2e9209276f6e00eb763e3c7affd447566bca8b16085",
+            "size": 230304
+        },
+        "bin/Darwin/x86_64/mke2fs": {
+            "sha256": "0c569983de800435dd2c24a5154a815cd6a8eb0c7fdde1b391b518692fa43113",
+            "size": 464056
+        },
+        "bin/Darwin/x86_64/mkfs.erofs": {
+            "sha256": "f95e461ae04ddcc9f8907deeefdb588e8a99e5441e82a6f20cb3452ff2ec179f",
+            "size": 1315184
+        },
+        "bin/Darwin/x86_64/mkfs.f2fs": {
+            "sha256": "f31914cca8e55732c94f212d685113e37a6089c8324cdfe3dcaa9ccbf984ac26",
+            "size": 164076
+        },
+        "bin/Darwin/x86_64/sload.f2fs": {
+            "sha256": "446fb675e6405f835cdd094e5ca6f50d594b6350f1e49cd30b841a1cfb6fd4a6",
+            "size": 946692
+        },
+        "bin/Darwin/x86_64/zstd": {
+            "sha256": "0f770922ff862bafdccb8be5cb6cf44c6195c7d2a20a0fd95c8a9666c0217819",
+            "size": 1176716
+        },
+        "bin/Android/aarch64/brotli": {
+            "sha256": "b4955b9fca4a09ccc25c8b7296ed1c601adc2e52171b63f30e1248d9d637525d",
+            "size": 836264
+        },
+        "bin/Android/aarch64/busybox": {
+            "sha256": "84262d3fff90a244a8d8adf4e55428351c5f5afb07af5b15fe6d98938de40d17",
+            "size": 1478208
+        },
+        "bin/Android/aarch64/cpio": {
+            "sha256": "6ebe7b68ed17be9ef51217e3c3d8968c7e5b4115d8b33eae67c3f319ab3118bd",
+            "size": 45
+        },
+        "bin/Android/aarch64/dtc": {
+            "sha256": "c4fc3c04cfd6ce978b5edd8909edc131cee883fddad1f3a576f679ae9e3cc7eb",
+            "size": 44
+        },
+        "bin/Android/aarch64/e2fsdroid": {
+            "sha256": "579d1e1560b8946994e34b4bb39091dd3d234da959570712ed8a052076c6f586",
+            "size": 2254384
+        },
+        "bin/Android/aarch64/extract.erofs": {
+            "sha256": "66459c2c3fec9a816bfd69c4e919e6aa8fa754dfc859ddb2e3e5fbad65b70beb",
+            "size": 1098584
+        },
+        "bin/Android/aarch64/img2simg": {
+            "sha256": "043941d912cf0bcf80895c8e42b7dd58d08d29ec4bbc7ccd33ba7f4bd205afa1",
+            "size": 1050808
+        },
+        "bin/Android/aarch64/imgkit": {
+            "sha256": "644977aa23797605ccade916d0ff878bc784d4ed03325f4de876b2d970fca771",
+            "size": 2923112
+        },
+        "bin/Android/aarch64/lpmake": {
+            "sha256": "76e499bbd7c5048e1bf04a4f6d89b89f86162d278ba31ca003b00ba269c2782b",
+            "size": 2526464
+        },
+        "bin/Android/aarch64/magiskboot": {
+            "sha256": "7305a39426d9000399bf6fdde7b05e280541a4c7bf512867ee71402079a8a0a4",
+            "size": 1206976
+        },
+        "bin/Android/aarch64/make_ext4fs": {
+            "sha256": "c9becdb6bc439b43e5e2ed6956fc1e28f20993b24b89b99cd3fbc10b679757fc",
+            "size": 167248
+        },
+        "bin/Android/aarch64/mke2fs": {
+            "sha256": "b0b626ea3b9ecd80eb666e5bb02d093708a405807d43a654ab0c978142f3cb92",
+            "size": 1505520
+        },
+        "bin/Android/aarch64/mkfs.erofs": {
+            "sha256": "477057ddc619cf6cb7a31786b2562eacb9395310d9d8267e2fe3e44f5941571d",
+            "size": 1618136
+        },
+        "bin/Android/aarch64/zstd": {
+            "sha256": "b2b5618b51c0a9c5913b7d67a6fd2f50edc57293d8eb6a6c270cf994f9601720",
+            "size": 1390080
+        }
+    }
+}

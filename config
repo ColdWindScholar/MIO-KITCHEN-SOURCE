@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -67,6 +68,111 @@ class JsonEdit:
         self.write(data)
 
 
+# ── Integrity manifest (SHA-256) ──────────────────────────────────────────────
+# Every shipped executable under bin/<OS>/<arch>/ is recorded with size + SHA-256.
+# `config manifest` (re)generates this file; `config check` audits the local tree;
+# `config upbin` rejects a downloaded binary that mismatches a recorded entry.
+manifest_path = 'bin/manifest.json'
+MANIFEST_ROOTS = ['bin/Linux', 'bin/Windows', 'bin/Darwin', 'bin/Android']
+
+
+def manifest_rel(path):
+    return os.path.relpath(path, '.').replace(os.sep, '/')
+
+
+def _sha256_file(path, chunk=1 << 20):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(chunk), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_manifest() -> dict:
+    data = JsonEdit(manifest_path).read()
+    return data.get('files', {}) if isinstance(data, dict) else {}
+
+
+def generate_manifest():
+    files = {}
+    for root in MANIFEST_ROOTS:
+        if not os.path.isdir(root):
+            continue
+        for base, _, names in os.walk(root):
+            for name in names:
+                full = os.path.join(base, name)
+                if os.path.islink(full) or not os.path.isfile(full):
+                    continue
+                rel = manifest_rel(full)
+                files[rel] = {"sha256": _sha256_file(full), "size": os.path.getsize(full)}
+    JsonEdit(manifest_path).write({"version": 1, "files": files})
+    green(f"Manifest written: {manifest_path} ({len(files)} files)")
+
+
+def verify_file(path, remove_on_mismatch=True) -> bool:
+    """True when the file matches its manifest entry, or has no entry (new upstream build)."""
+    rel = manifest_rel(path)
+    entry = load_manifest().get(rel)
+    if not entry:
+        yellow(f"[manifest] No record for {rel} (unverified; may be a newer upstream build)")
+        return True
+    if not os.path.exists(path):
+        LOGE(f"[manifest] Missing recorded file: {rel}")
+        return False
+    if os.path.getsize(path) != entry.get('size'):
+        LOGE(f"[manifest] Size mismatch {rel}: expected {entry.get('size')}, got {os.path.getsize(path)}")
+        if remove_on_mismatch:
+            os.remove(path)
+        return False
+    if _sha256_file(path) != entry.get('sha256'):
+        LOGE(f"[manifest] SHA-256 mismatch {rel}")
+        if remove_on_mismatch:
+            os.remove(path)
+        return False
+    return True
+
+
+def verify_tree_manifest(dest_dir) -> bool:
+    entries = load_manifest()
+    bad = 0
+    for base, _, names in os.walk(dest_dir):
+        for name in names:
+            full = os.path.join(base, name)
+            rel = manifest_rel(full)
+            if rel not in entries or os.path.islink(full):
+                continue
+            if not verify_file(full):
+                bad += 1
+    if bad:
+        LOGE(f"[manifest] {bad} file(s) failed verification under {dest_dir}")
+    return bad == 0
+
+
+# ── Safe extraction (zip-slip / archive-traversal guard) ─────────────────────
+
+def _safe_member_target(dest, member_name):
+    dest_abs = os.path.abspath(dest)
+    target = os.path.abspath(os.path.join(dest_abs, member_name))
+    if target != dest_abs and not target.startswith(dest_abs + os.sep):
+        raise RuntimeError(f"Unsafe path in archive entry: {member_name!r}")
+    return target
+
+
+def safe_extract_zip_member(zf: zipfile.ZipFile, info: zipfile.ZipInfo, dest):
+    _safe_member_target(dest, info.filename)
+    zf.extract(info, path=dest)
+
+
+def safe_extract_tar_member(tar: tarfile.TarFile, member: tarfile.TarInfo, dest):
+    if member.isdev():
+        raise RuntimeError(f"Block/char device entry in archive: {member.name!r}")
+    _safe_member_target(dest, member.name)
+    try:
+        tar.extract(member, path=dest, filter='data')
+    except TypeError:
+        tar.extract(member, path=dest)
+
+
 # Links
 links = {
     "erofs_utils": {
@@ -114,7 +220,7 @@ def download_api(url, path=None, int_=True, size_=0, name: str | None = None):
     start_time = time()
     response = requests.Session().head(url)
     file_size = int(response.headers.get("Content-Length", 0))
-    response = requests.Session().get(url, stream=True, verify=False)
+    response = requests.Session().get(url, stream=True, verify=True)
     last_time = time()
     if file_size == 0 and size_:
         file_size = size_
@@ -266,8 +372,8 @@ def update(args):
                     continue
                 if content.get("is_binary", False):
                     z_name = name
+                    real_name = content.get('name', name)
                     if content.get('rename_pattern'):
-                        real_name = content.get('name')
                         if system == 'Windows' and not real_name.endswith('.exe'):
                             real_name += '.exe'
                         caught_name = re.search(content.get('rename_pattern', "*$"), z_name).groups()
@@ -276,11 +382,17 @@ def update(args):
                         caught_name = caught_name[0]
                         if caught_name:
                             log(f'Will rename {z_name} to {real_name}')
-                    if os.path.exists(f'bin/{system}/{arch}/{real_name}'):
-                        if os.path.exists(f'bin/{system}/{arch}/{real_name}'):
-                            os.remove(f'bin/{system}/{arch}/{real_name}')
-                        os.rename(downloaded_file, f'bin/{system}/{arch}/{real_name}')
-                        green(f"Update {z_name}")
+                    dest = f'bin/{system}/{arch}/{real_name}'
+                    entry = load_manifest().get(manifest_rel(dest))
+                    if entry:
+                        if os.path.getsize(downloaded_file) != entry.get('size') or \
+                                _sha256_file(downloaded_file) != entry.get('sha256'):
+                            LOGE(f"[manifest] {real_name} failed integrity check; previous binary kept, update skipped.")
+                            continue
+                    if os.path.exists(dest):
+                        os.remove(dest)
+                    os.rename(downloaded_file, dest)
+                    green(f"Update {z_name}")
                 elif downloaded_file.endswith(".tar.gz"):
                     with tarfile.open(downloaded_file, "r:gz") as tar:
                         for t_info in tar.getmembers():
@@ -300,15 +412,18 @@ def update(args):
                                     t_info.name = real_name
                             tt_name = t_name[2:]
                             if os.path.exists(f'bin/{system}/{arch}/{real_name}'):
-                                tar.extract(t_info, path=f'bin/{system}/{arch}')
+                                safe_extract_tar_member(tar, t_info, f'bin/{system}/{arch}')
                                 if os.path.exists(f'bin/{system}/{arch}/{tt_name}'):
                                     os.rename(f'bin/{system}/{arch}/{tt_name}', f'bin/{system}/{arch}/{real_name}')
                                     green(f"Renamed {t_name}")
                                 green(f"Update {t_name}")
+                    if not verify_tree_manifest(f'bin/{system}/{arch}'):
+                        LOGE("[manifest] Archive update left mismatched binaries; entries above were removed.")
                 else:
                     with zipfile.ZipFile(downloaded_file) as z:
                         for z_info in z.infolist():
                             z_name = z_info.filename
+                            _safe_member_target(f'bin/{system}/{arch}', z_name)
                             if content.get('rename_pattern'):
                                 real_name = content.get('name')
                                 if system == 'Windows' and not real_name.endswith('.exe'):
@@ -321,8 +436,10 @@ def update(args):
                                     log(f'Will rename {z_name} to {real_name}')
                                     z_info.filename = real_name
                             if os.path.exists(f'bin/{system}/{arch}/{z_name}'):
-                                z.extract(z_info, path=f'bin/{system}/{arch}')
+                                safe_extract_zip_member(z, z_info, f'bin/{system}/{arch}')
                                 green(f"Update {z_name}")
+                    if not verify_tree_manifest(f'bin/{system}/{arch}'):
+                        LOGE("[manifest] Archive update left mismatched binaries; entries above were removed.")
         JsonEdit(update_info).write(origin_info)
 
 
@@ -347,6 +464,27 @@ def check_supported(args):
             LOGE(f"But The Following Binary Were Lost:{lost_binary}")
     else:
         LOGE("Your Device Was Not supported Yet.")
+    audit_manifest()
+
+
+def audit_manifest():
+    entries = load_manifest()
+    if not entries:
+        yellow("[manifest] bin/manifest.json not found or empty; run `config manifest` to create it.")
+        return
+    bad = []
+    for rel, entry in entries.items():
+        if not os.path.exists(rel):
+            bad.append(f"{rel} (missing)")
+            continue
+        if os.path.getsize(rel) != entry.get('size') or _sha256_file(rel) != entry.get('sha256'):
+            bad.append(f"{rel} (tampered)")
+    if bad:
+        LOGE(f"[manifest] {len(bad)} recorded file(s) missing or modified:")
+        for item in bad[:20]:
+            LOGE(f"  - {item}")
+    else:
+        LOGS(f"[manifest] All {len(entries)} recorded binaries verified (SHA-256).")
 
 
 if __name__ == '__main__':
@@ -363,6 +501,9 @@ if __name__ == '__main__':
     get_tr_.set_defaults(func=get_tr)
     tr_to_qm_ =  subparser.add_parser('tr_qm', help='get all items for translation')
     tr_to_qm_.set_defaults(func=tr_to_qm)
+
+    manifest_cmd = subparser.add_parser('manifest', help='(re)generate bin/manifest.json with SHA-256 hashes')
+    manifest_cmd.set_defaults(func=lambda args: generate_manifest())
 
     help_support = subparser.add_parser('help', help='print help info')
     help_support.set_defaults(func=lambda *_: parser.print_help(
