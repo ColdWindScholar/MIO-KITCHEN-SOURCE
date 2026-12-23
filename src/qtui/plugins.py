@@ -1,3 +1,5 @@
+import ast
+import importlib.util
 import json
 import logging
 import os
@@ -29,7 +31,6 @@ from qfluentwidgets import (MessageBoxBase, SubtitleLabel, CaptionLabel, TextBro
 from qfluentwidgets import (ProgressBar, ImageLabel)
 
 from src.qtui.widgets import GenericTaskWorker
-from src.core import imp
 from src.core import utils
 from src.core.Magisk import Magisk_patch
 from src.core.addon_register import loader, Entry
@@ -56,6 +57,22 @@ from src.qtui.settings import cfg
 
 module_exec = os.path.join(prog_path, 'bin', "exec.sh").replace(os.sep, '/')
 module_error_codes = ModuleErrorCodes
+
+
+def safe_extract_zip_members(zip_obj: zipfile.ZipFile, dest: str):
+    """Extract a plugin archive while rejecting path-traversal entries (zip-slip)."""
+    dest_abs = os.path.abspath(dest)
+    for member in zip_obj.infolist():
+        name = member.filename.replace("\\", "/")
+        target = os.path.abspath(os.path.join(dest_abs, name))
+        if target != dest_abs and not target.startswith(dest_abs + os.sep):
+            raise RuntimeError(f"Unsafe path in plugin package: {member.filename!r}")
+        if member.is_dir():
+            os.makedirs(target, exist_ok=True)
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with zip_obj.open(member) as src, open(target, "wb") as dst:
+            dst.write(src.read())
 
 
 class _PluginLogStream:
@@ -114,6 +131,40 @@ class PluginShellWorker(QThread):
             exit_code == 0,
             "" if exit_code == 0 else f"Plugin exited with status {exit_code}."
         )
+
+
+# ── Sandbox for plugin-panel button commands ──────────────────────────────────
+# Historically a JSON plugin panel button ran `exec(command, globals(), locals())`,
+# i.e. arbitrary Python from any installed plugin in the GUI process. The validator
+# below accepts only assignments/expressions on self.gavs and whitelisted calls;
+# imports, arbitrary calls, attribute access and builtins are rejected.
+_PLUGIN_PANEL_CALLS = {"info", "run_plugin", "clear"}
+
+
+class _PluginPanelCommandValidator(ast.NodeVisitor):
+    def visit_Import(self, node):
+        raise ValueError("import statements are not allowed in plugin commands")
+
+    def visit_ImportFrom(self, node):
+        raise ValueError("import statements are not allowed in plugin commands")
+
+    def visit_Call(self, node):
+        if isinstance(node.func, ast.Name) and node.func.id in _PLUGIN_PANEL_CALLS:
+            self.generic_visit(node)
+            return
+        raise ValueError(f"disallowed call in plugin command: {ast.unparse(node.func)}")
+
+    def visit_Attribute(self, node):
+        if isinstance(node.value, ast.Name) and node.value.id == "self" and node.attr == "gavs":
+            self.generic_visit(node)
+            return
+        raise ValueError("attribute access outside self.gavs is not allowed in plugin commands")
+
+
+def _validate_plugin_command(command: str):
+    tree = ast.parse(command, mode="exec")
+    _PluginPanelCommandValidator().visit(tree)
+    return tree
 
 
 class ParseMessageBox(MessageBoxBase):
@@ -255,10 +306,42 @@ class ParseMessageBox(MessageBoxBase):
         v_box.addWidget(line_edit)
         layout.addLayout(v_box)
 
+    def _run_safe_command(self, command_str: str):
+        command_str = (command_str or "").strip()
+        if not command_str:
+            return
+        try:
+            tree = _validate_plugin_command(command_str)
+        except (SyntaxError, ValueError) as e:
+            logging.error("Blocked unsafe plugin panel command (%s): %r", e, command_str)
+            InfoBar.error(
+                self.tr("Security"),
+                self.tr("A plugin panel command was blocked by the security sandbox."),
+                parent=self,
+            )
+            return
+
+        def _info(text=""):
+            events.show_info_bar.emit(self.tr("Plugin"), str(text), 0, 3500)
+
+        scope = {
+            "__builtins__": {},
+            "self": self,
+            "gavs": self.gavs,
+            "info": _info,
+            "run_plugin": lambda plugin_id: module_manager.run(plugin_id),
+            "clear": self.gavs.clear,
+        }
+        try:
+            exec(compile(tree, "<plugin-panel-command>", "exec"), scope, scope)
+        except Exception:
+            logging.exception("Plugin panel command failed")
+            InfoBar.error(self.tr("Security"), self.tr("Plugin command failed."), parent=self)
+
     def _button(self, layout, config):
         btn = PushButton(config.get('text', 'Button'))
         command_str = config.get('command', '')
-        btn.clicked.connect(lambda: exec(command_str, globals(), locals()))
+        btn.clicked.connect(lambda: self._run_safe_command(command_str))
         layout.addWidget(btn)
 
     def _radio(self, layout, config):
@@ -331,9 +414,14 @@ class ModuleManager(QObject):
 
     def register_plugin(self, id_: str):
         script_path = f"{self.module_dir}/{id_}"
-        if os.path.exists(f"{script_path}/main.py") and imp:
+        main_py = f"{script_path}/main.py"
+        if os.path.exists(main_py):
             try:
-                module = imp.load_source(id_, f"{script_path}/main.py")
+                spec = importlib.util.spec_from_file_location(id_, main_py)
+                if spec is None or spec.loader is None:
+                    raise ImportError(f"Cannot build module loader for {main_py}")
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
                 if hasattr(module, 'entrances'):
                     for entry, func in module.entrances.items():
                         self.addon_loader.register(id_, entry, func)
@@ -579,12 +667,15 @@ class ModuleManager(QObject):
                 with mpk_zip_file_obj.open(resource_file_name_in_mpk, 'r') as inner_resource_zip_stream:
                     with zipfile.ZipFile(inner_resource_zip_stream, 'r') as resource_content_zip_obj:
                         os.makedirs(install_target_path, exist_ok=True)
+                        resource_names = resource_content_zip_obj.namelist()
                         logging.debug(
-                            f"ModuleManager.install: Contents of resource zip '{resource_file_name_in_mpk}': {resource_content_zip_obj.namelist()}")
-                        resource_content_zip_obj.extractall(install_target_path)
+                            f"ModuleManager.install: Contents of resource zip '{resource_file_name_in_mpk}': {resource_names}")
+                        safe_extract_zip_members(resource_content_zip_obj, install_target_path)
+                        ships_python_code = any(
+                            n.replace("\\", "/").endswith("main.py") for n in resource_names
+                        )
                         logging.info(
                             f"ModuleManager.install: Successfully extracted all contents of '{resource_file_name_in_mpk}' to '{install_target_path}'.")
-                        # Логирование извлеченных файлов
                         if logging.getLogger().isEnabledFor(logging.DEBUG):
                             extracted_items = []
                             for root_dir, _, files_in_dir in os.walk(install_target_path):
@@ -607,6 +698,14 @@ class ModuleManager(QObject):
                         with mpk_zip_file_obj.open('icon') as icon_stream:
                             f_icon.write(icon_stream.read())
                     logging.debug(f"ModuleManager.install: Extracted icon to '{icon_target_path}'")
+
+                if ships_python_code:
+                    note = ("This plugin ships Python code (main.py) and runs with the same local "
+                            "permissions as MIO-KITCHEN; install it only from a trusted source.")
+                    if self.master is not None:
+                        InfoBar.warning(self.master.tr("Plugin security"), self.master.tr(note), parent=self.master)
+                    else:
+                        logging.warning("Plugin '%s' ships Python code: %s", install_id, note)
 
         except zipfile.BadZipFile as e_zip:
             logging.exception(
