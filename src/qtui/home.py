@@ -18,7 +18,7 @@ import os
 import random
 import shutil
 
-from PySide6.QtCore import QThread, Qt, Signal
+from PySide6.QtCore import QSize, QThread, Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QFrame,
@@ -176,6 +176,45 @@ class _SummaryWorker(QThread):
         }
 
 
+class _WrapLabel(QLabel):
+    """Word-wrapped label that can shrink below the width of long unbreakable text."""
+
+    _BREAK_AFTER = "/\\_-+.,·"
+
+    def __init__(self, text=""):
+        super().__init__()
+        self.setWordWrap(True)
+        self.setText(text)
+
+    def setText(self, text):
+        for ch in self._BREAK_AFTER:
+            text = text.replace(ch, ch + "\u200b")
+        super().setText(text)
+
+    def minimumSizeHint(self):
+        hint = super().minimumSizeHint()
+        return QSize(min(hint.width(), 40), hint.height())
+
+
+class _ScalingAvatar(ClickableLabel):
+    """Avatar that scales to the available space instead of forcing a fixed size."""
+
+    def __init__(self, path):
+        super().__init__()
+        self._source = QPixmap(path)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setMinimumSize(40, 40)
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if not self._source.isNull():
+            self.setPixmap(self._source.scaled(
+                self.size(), Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            ))
+
+
 class HomePage(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -212,7 +251,7 @@ class HomePage(QWidget):
         content.setSpacing(16)
         companion_widget = QWidget()
         companion_widget.setObjectName("CompanionPanel")
-        companion_widget.setMinimumWidth(320)
+        companion_widget.setMinimumWidth(200)
         companion_widget.setSizePolicy(
             QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding
         )
@@ -232,18 +271,10 @@ class HomePage(QWidget):
             "border-radius: 12px; padding: 12px; font-size: 13px;",
         )
         companion.addWidget(self.lbl_msg)
-        avatar = ClickableLabel()
-        avatar.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        avatar_pixmap = QPixmap(os.path.join(prog_path, "bin", "kemiaojiang.png"))
-        if not avatar_pixmap.isNull():
-            avatar.setPixmap(avatar_pixmap.scaled(
-                280, 500, Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            ))
-        avatar.setFixedSize(280, 500)
+        avatar = _ScalingAvatar(os.path.join(prog_path, "bin", "kemiaojiang.png"))
         avatar.setToolTip(self.tr("Click KeMiaoJiang to chat"))
         avatar.clicked.connect(self.react)
-        companion.addWidget(avatar, 0, Qt.AlignmentFlag.AlignHCenter)
+        companion.addWidget(avatar, 1)
         companion_name = QLabel("KeMiaoJiang")
         companion_name.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._set_theme_style(
@@ -310,7 +341,7 @@ class HomePage(QWidget):
         self.partition_count_label = QLabel("—")
         self._set_theme_style(self.partition_count_label, "color: #F1F4F8;", "color: #20242C;", "font-size: 17px; font-weight: 700;")
         self.partitions_card.layout().addWidget(self.partition_count_label)
-        self.partition_names_label = QLabel("—")
+        self.partition_names_label = _WrapLabel("—")
         self.partition_names_label.setWordWrap(True)
         self._set_theme_style(self.partition_names_label, "color: #E7EBF1;", "color: #343B46;", "font-size: 13px;")
         self.partitions_card.layout().addWidget(self.partition_names_label)
@@ -474,7 +505,7 @@ class HomePage(QWidget):
             row, pair = divmod(index, 2)
             label_widget = QLabel(label)
             self._set_theme_style(label_widget, "color: #91A6B5;", "color: #30465C;", "font-size: 13px;")
-            value_widget = QLabel(value)
+            value_widget = _WrapLabel(value)
             value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._set_theme_style(value_widget, "color: #F1F4F8;", "color: #252A33;", "font-size: 13px; font-weight: 600;")
             value_widget.setWordWrap(True)
@@ -511,7 +542,7 @@ class HomePage(QWidget):
             row, pair = divmod(index, 2)
             label_widget = QLabel(label)
             self._set_theme_style(label_widget, "color: #91A6B5;", "color: #30465C;", "font-size: 13px;")
-            value_widget = QLabel(value)
+            value_widget = _WrapLabel(value)
             value_widget.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             self._set_theme_style(value_widget, "color: #F1F4F8;", "color: #252A33;", "font-size: 13px; font-weight: 600;")
             value_widget.setWordWrap(True)
