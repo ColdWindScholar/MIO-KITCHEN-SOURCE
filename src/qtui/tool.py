@@ -201,28 +201,18 @@ class MainWindow(FluentWindow):
         if not self.connect_page.stop_mcp_server():
             return
 
-        def _inner():
-            argv = [sys.executable]
-            if not pathlib.Path(tool_self).samefile(pathlib.Path(argv[0])):
-                # only needed when running within a Python intepreter
-                argv.append(tool_self)
-            argv.extend(sys.argv[1:])
-            p = subprocess.Popen(argv)
-            p.wait()
-            sys.exit(p.returncode)
-
-        er = QApplication.instance()
+        argv = [sys.executable]
+        if not pathlib.Path(tool_self).samefile(pathlib.Path(argv[0])):
+            # only needed when running within a Python intepreter
+            argv.append(tool_self)
+        argv.extend(sys.argv[1:])
         try:
-            for i in er.findChildren(QObject):
-                try:
-                    i.deleteLater()
-                except (ValueError, AttributeError):
-                    logging.exception('Restart')
-            er.deleteLater()
-        except (Exception, BaseException):
+            subprocess.Popen(argv)
+        except OSError:
             logging.exception('Restart')
-
-        threading.Thread(target=_inner).start()
+            return
+        # Quit the event loop normally; deleting every QObject by hand crashes (segfault).
+        QApplication.quit()
 
     def closeEvent(self, event):
         self.connect_page.stop_server()
