@@ -40,7 +40,7 @@ jobs:
           prerelease: true
           omitBodyDuringUpdate: true
           removeArtifacts: true
-          name: MIO-KITCHEN-${{ env.ver }}-Nightly
+          name: MIO-KITCHEN-${{ env.ver }}-${{ github.run_number }}-Nightly
           tag: NIGHTLY_BUILD_${{ github.run_number }}
           bodyFile: body.md
           artifacts: "*.zip,*.deb"
