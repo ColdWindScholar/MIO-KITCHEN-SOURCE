@@ -29,7 +29,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-from qfluentwidgets import FluentIcon, IconWidget, isDarkTheme, setThemeColor
+from qfluentwidgets import FluentIcon, IconWidget, isDarkTheme
 from shiboken6 import isValid
 
 from src.core import utils
@@ -203,7 +203,7 @@ class _ScalingAvatar(ClickableLabel):
         super().__init__()
         self._source = QPixmap(path)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.setMinimumSize(40, 40)
+        self.setMinimumSize(90, 90)
         self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Ignored)
 
     def resizeEvent(self, event):
