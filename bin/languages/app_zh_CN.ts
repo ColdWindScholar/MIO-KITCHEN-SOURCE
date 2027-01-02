@@ -284,7 +284,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="564"/>
         <source>root</source>
-        <translation type="unfinished"></translation>
+        <translation>根</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="569"/>
@@ -294,12 +294,12 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="571"/>
         <source>App</source>
-        <translation type="unfinished"></translation>
+        <translation>App</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="572"/>
         <source>APK</source>
-        <translation type="unfinished"></translation>
+        <translation>APK</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="636"/>
@@ -335,7 +335,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="703"/>
         <source>Restore APKs moved here from this project.</source>
-        <translation type="unfinished"></translation>
+        <translation>从该项目中移至此处的APK文件已恢复。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="713"/>
@@ -346,12 +346,12 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="714"/>
         <source>Move {} selected APK(s) to the restore area?</source>
-        <translation type="unfinished"></translation>
+        <translation>将选中的{} APK文件移动到恢复区域？</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="725"/>
         <source>APK is outside the current project.</source>
-        <translation type="unfinished"></translation>
+        <translation>APK文件位于当前项目外部。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="748"/>
@@ -382,7 +382,7 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="800"/>
         <source>Text files (*.txt *.list);;All files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>文本文件 (*.txt *.list);;All files (*)</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="814"/>
@@ -392,14 +392,14 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="834"/>
         <source>No APKs matched the imported list.</source>
-        <translation type="unfinished"></translation>
+        <translation>没有与导入列表匹配的APK。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="846"/>
         <location filename="../../src/qtui/apk_manager.py" line="868"/>
         <location filename="../../src/qtui/apk_manager.py" line="874"/>
         <source>Save selection</source>
-        <translation type="unfinished"></translation>
+        <translation>保存选择</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="847"/>
@@ -409,12 +409,12 @@
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="853"/>
         <source>Save selection list</source>
-        <translation type="unfinished"></translation>
+        <translation>保存选择列表</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="858"/>
         <source>Text files (*.txt)</source>
-        <translation type="unfinished"></translation>
+        <translation>文本文件 (*.txt)</translation>
     </message>
     <message>
         <location filename="../../src/qtui/apk_manager.py" line="869"/>
@@ -586,34 +586,34 @@
         <location filename="../../src/qtui/connect.py" line="402"/>
         <location filename="../../src/qtui/connect.py" line="417"/>
         <source>MCP Server: stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>MCP服务：关闭</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="304"/>
         <location filename="../../src/qtui/connect.py" line="403"/>
         <location filename="../../src/qtui/connect.py" line="418"/>
         <source>Start MCP Server</source>
-        <translation type="unfinished"></translation>
+        <translation>开启MCP服务</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="349"/>
         <source>Server: Running</source>
-        <translation type="unfinished"></translation>
+        <translation>服务：正在运行</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="350"/>
         <source>Stop Server</source>
-        <translation type="unfinished"></translation>
+        <translation>停止服务器</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="407"/>
         <source>MCP Server: running</source>
-        <translation type="unfinished"></translation>
+        <translation>MCP服务：正在运行</translation>
     </message>
     <message>
         <location filename="../../src/qtui/connect.py" line="408"/>
         <source>Stop MCP Server</source>
-        <translation type="unfinished"></translation>
+        <translation>停止MCP服务</translation>
     </message>
     <message>
         <source>Close websocket connect.</source>
@@ -2102,22 +2102,22 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="115"/>
         <source>Plugin is running...</source>
-        <translation type="unfinished">插件正在运行...</translation>
+        <translation>插件正在运行...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="121"/>
         <source>Close</source>
-        <translation type="unfinished">关闭</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="132"/>
         <source>Completed (exit code: {})</source>
-        <translation type="unfinished"></translation>
+        <translation>完成 (退出代码: {})</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="135"/>
         <source>Failed (exit code: {})</source>
-        <translation type="unfinished"></translation>
+        <translation>失败 (退出代码: {})</translation>
     </message>
 </context>
 <context>
@@ -2793,12 +2793,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="133"/>
         <source>Your version is already the latest!</source>
-        <translation type="unfinished"></translation>
+        <translation>你的版本已是最新！</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="145"/>
         <source>No release notes provided.</source>
-        <translation type="unfinished"></translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="157"/>
@@ -2813,7 +2813,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="161"/>
         <source>You are already using the latest version.</source>
-        <translation type="unfinished"></translation>
+        <translation>你正在使用最新版本！</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="164"/>
@@ -2853,12 +2853,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="219"/>
         <source>Downloaded to: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>已下载到:{0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="220"/>
         <source>Downloaded</source>
-        <translation type="unfinished">下载</translation>
+        <translation>已下载</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="221"/>
@@ -2869,12 +2869,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/about.py" line="227"/>
         <source>Download failed: {0}</source>
-        <translation type="unfinished"></translation>
+        <translation>下载失败: {0}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/about.py" line="239"/>
         <source>Cancelling download…</source>
-        <translation type="unfinished"></translation>
+        <translation>正在取消下载...</translation>
     </message>
 </context>
 <context>
@@ -2915,12 +2915,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1161"/>
         <source>Download</source>
-        <translation type="unfinished">下载</translation>
+        <translation>下载</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1193"/>
         <source>By {}</source>
-        <translation type="unfinished"></translation>
+        <translation>作者 {}</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1193"/>
@@ -2928,32 +2928,32 @@ or click to select a file</source>
         <location filename="../../src/qtui/plugins.py" line="1217"/>
         <location filename="../../src/qtui/plugins.py" line="1228"/>
         <source>Unknown</source>
-        <translation type="unfinished">未知</translation>
+        <translation>未知</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1207"/>
         <source>About this plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>关于该插件</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1217"/>
         <source>Supported system</source>
-        <translation type="unfinished"></translation>
+        <translation>支持的系统</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1222"/>
         <source>Package size</source>
-        <translation type="unfinished"></translation>
+        <translation>包大小</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1228"/>
         <source>Plugin ID</source>
-        <translation type="unfinished"></translation>
+        <translation>插件ID</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1236"/>
         <source>Dependencies</source>
-        <translation type="unfinished">依赖</translation>
+        <translation>依赖</translation>
     </message>
 </context>
 <context>
@@ -2966,12 +2966,12 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1331"/>
         <source>Download a ROM from a direct HTTP or HTTPS link to your computer.</source>
-        <translation type="unfinished"></translation>
+        <translation>从直接的HTTP或HTTPS链接下载ROM到您的计算机。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1337"/>
         <source>Download URL</source>
-        <translation type="unfinished"></translation>
+        <translation>下载链接</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1340"/>
@@ -2981,7 +2981,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1345"/>
         <source>Save ROM as...</source>
-        <translation type="unfinished"></translation>
+        <translation>将ROM另存为...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1346"/>
@@ -3013,7 +3013,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1371"/>
         <source>Save ROM</source>
-        <translation type="unfinished"></translation>
+        <translation>保存ROM</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1371"/>
@@ -3023,17 +3023,17 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1381"/>
         <source>Enter a valid HTTP or HTTPS URL.</source>
-        <translation type="unfinished"></translation>
+        <translation>输入一个有效的HTTP/HTTPS地址。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1384"/>
         <source>Choose where to save the ROM.</source>
-        <translation type="unfinished"></translation>
+        <translation>选择ROM保存位置。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1399"/>
         <source>Connecting...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在连接...</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1407"/>
@@ -3053,13 +3053,13 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1432"/>
         <source>Download canceled.</source>
-        <translation type="unfinished"></translation>
+        <translation>下载已取消。</translation>
     </message>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1451"/>
         <location filename="../../src/qtui/plugins.py" line="1458"/>
         <source>Canceling download...</source>
-        <translation type="unfinished"></translation>
+        <translation>正在取消下载...</translation>
     </message>
 </context>
 <context>
@@ -3361,7 +3361,7 @@ or click to select a file</source>
     <message>
         <location filename="../../src/qtui/plugins.py" line="1706"/>
         <source>总共从文件末尾截去了 %d 个零字节(~ %s)</source>
-        <translation type="unfinished"></translation>
+        <translation>总共从文件末尾截去了 %d 个零字节(~ %s)</translation>
     </message>
 </context>
 </TS>
