@@ -17,9 +17,8 @@ import pathlib
 import platform
 import subprocess
 import sys
-import threading
 
-from PySide6.QtCore import QEvent, Qt, QSize, QTranslator, QObject
+from PySide6.QtCore import QEvent, Qt, QSize, QTranslator
 from PySide6.QtGui import QIcon, QGuiApplication
 from PySide6.QtWidgets import QApplication, QWidget
 from qfluentwidgets import (NavigationItemPosition, SplashScreen, FluentIcon as FIF, FluentWindow)
@@ -29,12 +28,13 @@ from src.core.utils import tool_log
 from src.qtui.about import AboutPage
 from src.qtui.apk_manager import ApkManagerPage
 from src.qtui.connect import ConnectPage
+from src.qtui.guide_window import GuideWindow
 from src.qtui.home import HomePage
 from src.qtui.plugins import PluginPage
 from src.qtui.projects import ProjectsPage
 from src.qtui.settings import SettingsPage
 from src.qtui.settings_cfg import cfg
-from src.qtui.guide_window import GuideWindow
+
 is_pro = False
 try:
     from src.pro.sn import v as verify
