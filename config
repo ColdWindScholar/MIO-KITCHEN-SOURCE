@@ -198,6 +198,10 @@ def get_tr(args):
     os.system(f"pyside6-lupdate {files} {files2} -ts {languages}")
 
 @caller
+def linguist(args):
+    os.system(f"pyside6-linguist {' '.join(args)}")
+
+@caller
 def tr_to_qm(args):
     for f in os.listdir("bin/languages"):
         if not f.endswith('.ts'):
@@ -363,6 +367,8 @@ if __name__ == '__main__':
     get_tr_.set_defaults(func=get_tr)
     tr_to_qm_ =  subparser.add_parser('tr_qm', help='get all items for translation')
     tr_to_qm_.set_defaults(func=tr_to_qm)
+    linguist_ = subparser.add_parser('translate', help='launch linguist to translate')
+    linguist_.set_defaults(func=linguist)
 
     help_support = subparser.add_parser('help', help='print help info')
     help_support.set_defaults(func=lambda *_: parser.print_help(
