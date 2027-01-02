@@ -1,7 +1,7 @@
 Pillow>=10.0.1
-pycryptodome>=4.4.0
+pycryptodome>=4.8.1
 Requests>2.31.0
-protobuf>=7.36.1
+protobuf>=7.37.1
 pyinstaller
 future>=1.0.0
 pip>=26.3
@@ -12,18 +12,18 @@ lxml
 wmi; sys_platform == 'win32'
 six
 httpx
-cryptography>=49.0.0
+cryptography>=51.0.1
 toml
 lz4
-python-lzo; sys_platform == 'linux'
+python-lzo>=1.17; sys_platform == 'linux'
 pywin32; sys_platform == 'win32'
 configparser
 datetime
 androguard
 loguru
 PySide6-Fluent-Widgets[full]==1.11.3
-PySide6>=6.11.2
+PySide6>=6.12.1
 flask
 simple-websocket
-flask-sock
-qrcode[pil]
+flask-sock==0.7.0
+qrcode[pil]>=8.3.1
